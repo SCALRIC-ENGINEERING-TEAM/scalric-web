@@ -6,6 +6,8 @@ import { SITE } from '@/lib/site/config';
 import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { CookieConsent } from '@/components/layout/CookieConsent';
+import { CONSENT_BOOTSTRAP } from '@/lib/consent/consent';
 import '../globals.css';
 
 // Self-hosted at build time by next/font: no render-blocking request, no layout shift.
@@ -39,6 +41,10 @@ export default async function CountryLayout({
 
   return (
     <html lang={COUNTRIES[country].locale} className={manrope.variable}>
+      <head>
+        {/* Consent Mode v2: everything non-essential is denied before any tag can load. */}
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_BOOTSTRAP }} />
+      </head>
       <body>
         <a
           href="#main"
@@ -50,6 +56,7 @@ export default async function CountryLayout({
         <Header country={country} />
         <main id="main">{children}</main>
         <Footer country={country} />
+        <CookieConsent country={country} />
       </body>
     </html>
   );

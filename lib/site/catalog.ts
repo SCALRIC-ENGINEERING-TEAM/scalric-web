@@ -15,6 +15,8 @@ export interface Product {
 export interface Vertical {
   slug: string;
   name: string;
+  /** One line for menus and cards. */
+  blurb: string;
 }
 export interface Industry {
   slug: string;
@@ -48,9 +50,9 @@ export const INDUSTRIES: Industry[] = [
     icon: 'heart-pulse',
     promise: 'Fewer missed calls, fewer no-shows, less charting after hours.',
     verticals: [
-      { slug: 'dental-clinics', name: 'Dental clinics' },
-      { slug: 'womens-healthcare-ivf', name: "Women's healthcare, IVF and fertility" },
-      { slug: 'hair-transplant-cosmetic', name: 'Hair transplant and cosmetic surgery' },
+      { slug: 'dental-clinics', name: 'Dental clinics', blurb: 'Chair time, recalls and patient records' },
+      { slug: 'womens-healthcare-ivf', name: "Women's healthcare, IVF and fertility", blurb: 'Treatment journeys and patient follow-up' },
+      { slug: 'hair-transplant-cosmetic', name: 'Hair transplant and cosmetic surgery', blurb: 'Consultations, deposits and aftercare' },
     ],
     products: [
       saas('scalric-clinic', 'Scalric Clinic', 'Calendar, patient records and treatment plans in one place.'),
@@ -70,9 +72,9 @@ export const INDUSTRIES: Industry[] = [
     icon: 'graduation-cap',
     promise: 'Spend your time teaching, not chasing admin.',
     verticals: [
-      { slug: 'music-academies', name: 'Music academies' },
-      { slug: 'dance-academies', name: 'Dance academies' },
-      { slug: 'tutoring-test-prep', name: 'Tutoring and test prep' },
+      { slug: 'music-academies', name: 'Music academies', blurb: 'Lessons, make-ups and recitals' },
+      { slug: 'dance-academies', name: 'Dance academies', blurb: 'Classes, families and showcases' },
+      { slug: 'tutoring-test-prep', name: 'Tutoring and test prep', blurb: 'Bookings, practice and progress' },
     ],
     products: [
       saas('scalric-academy', 'Scalric Academy', 'Students, families and timetables in one system.'),
@@ -92,9 +94,9 @@ export const INDUSTRIES: Industry[] = [
     icon: 'dumbbell',
     promise: 'Keep new members past day 90.',
     verticals: [
-      { slug: 'gyms-yoga', name: 'Gyms and yoga' },
-      { slug: 'martial-arts', name: 'Martial arts' },
-      { slug: 'sports-academies', name: 'Sports academies' },
+      { slug: 'gyms-yoga', name: 'Gyms and yoga', blurb: 'Memberships, classes and retention' },
+      { slug: 'martial-arts', name: 'Martial arts', blurb: 'Gradings, belts and attendance' },
+      { slug: 'sports-academies', name: 'Sports academies', blurb: 'Courts, coaches, leagues and fees' },
     ],
     products: [
       saas('scalric-fit', 'Scalric Fit', 'Memberships, classes and billing in one system.'),
@@ -114,9 +116,9 @@ export const INDUSTRIES: Industry[] = [
     icon: 'plane',
     promise: 'More direct bookings and bigger guest spend.',
     verticals: [
-      { slug: 'resorts-boutique-hotels', name: 'Resorts and boutique hotels' },
-      { slug: 'vacation-rentals', name: 'Vacation rentals' },
-      { slug: 'adventure-tourism', name: 'Adventure tourism and tour operators' },
+      { slug: 'resorts-boutique-hotels', name: 'Resorts and boutique hotels', blurb: 'Rooms, guest journeys and upsells' },
+      { slug: 'vacation-rentals', name: 'Vacation rentals', blurb: 'Direct bookings and channel sync' },
+      { slug: 'adventure-tourism', name: 'Adventure tourism and tour operators', blurb: 'Availability, waivers and manifests' },
     ],
     products: [
       saas('scalric-stay', 'Scalric Stay', 'Rooms, rates and housekeeping for small hotels and resorts.'),
@@ -136,9 +138,9 @@ export const INDUSTRIES: Industry[] = [
     icon: 'house',
     promise: 'Answer faster, quote sooner, win the job.',
     verticals: [
-      { slug: 'landscaping', name: 'Landscaping' },
-      { slug: 'plumbing', name: 'Plumbing' },
-      { slug: 'roofing-construction', name: 'Roofing and construction' },
+      { slug: 'landscaping', name: 'Landscaping', blurb: 'Quotes, recurring jobs and crews' },
+      { slug: 'plumbing', name: 'Plumbing', blurb: 'Dispatch, emergency calls and invoices' },
+      { slug: 'roofing-construction', name: 'Roofing and construction', blurb: 'Fast quotes, projects and change orders' },
     ],
     products: [
       saas('field-service', 'Field Service', 'Jobs, dispatch and a technician app in one tool.'),
@@ -158,9 +160,9 @@ export const INDUSTRIES: Industry[] = [
     icon: 'utensils-crossed',
     promise: 'Fill tables, speed up orders, bring guests back.',
     verticals: [
-      { slug: 'bakeries', name: 'Bakeries and custom cakes' },
-      { slug: 'independent-restaurants', name: 'Independent restaurants' },
-      { slug: 'cafes-coffee-shops', name: 'Cafes and coffee shops' },
+      { slug: 'bakeries', name: 'Bakeries and custom cakes', blurb: 'Custom cakes, deposits and pre-orders' },
+      { slug: 'independent-restaurants', name: 'Independent restaurants', blurb: 'Tables, ordering and repeat guests' },
+      { slug: 'cafes-coffee-shops', name: 'Cafes and coffee shops', blurb: 'Order ahead, loyalty and passes' },
     ],
     products: [
       saas('order-online', 'Order Online', 'QR menus, table ordering and pay at table.'),
@@ -180,6 +182,8 @@ export const VERTICAL_COUNT = INDUSTRIES.reduce((n, i) => n + i.verticals.length
 
 export const productPath = (industry: Industry, product: Product) =>
   `/products/${industry.slug}/${product.slug}/`;
+/** Product index for one industry (route map: /products/{industry}/). */
+export const industryProductsPath = (industry: Industry) => `/products/${industry.slug}/`;
 export const industryPath = (industry: Industry) => `/industries/${industry.slug}/`;
 export const verticalPath = (industry: Industry, vertical: Vertical) =>
   `/industries/${industry.slug}/${vertical.slug}/`;

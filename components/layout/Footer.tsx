@@ -11,6 +11,7 @@ import { GitHubIcon, LinkedInIcon, XIcon, YouTubeIcon } from '@/components/ui/So
 import { CountrySwitcher } from './CountrySwitcher';
 import { Logo } from './Logo';
 import { NewsletterForm } from './NewsletterForm';
+import { CookieSettingsLink } from './CookieSettingsLink';
 
 const SOCIALS = [
   { label: 'Scalric on LinkedIn', href: SITE.social.linkedin, Icon: LinkedInIcon },
@@ -124,9 +125,13 @@ export function Footer({ country }: { country: CountryCode }) {
             <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {LEGAL_LINKS.map((l) => (
                 <li key={l.href}>
-                  <Link href={L(l.href)} className="hover:text-white hover:underline">
-                    {l.label}
-                  </Link>
+                  {l.href === '/legal/cookies/' ? (
+                    <CookieSettingsLink label={l.label} />
+                  ) : (
+                    <Link href={L(l.href)} className="hover:text-white hover:underline">
+                      {l.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
