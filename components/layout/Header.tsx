@@ -115,15 +115,17 @@ export function Header({ country }: { country: CountryCode }) {
           <Link
             href={localHref(country, '/search/')}
             aria-label="Search Scalric"
-            className="grid size-10 place-items-center rounded-lg text-ink-950 hover:bg-surface"
+            className="grid size-10 place-items-center rounded-lg text-ink-700 transition-colors hover:bg-surface hover:text-ink-950"
           >
-            <Search aria-hidden className="size-5" />
+            <Search aria-hidden strokeWidth={1.9} className="size-[1.15rem]" />
           </Link>
           <div className="hidden sm:block">
             <CountrySwitcher country={country} />
           </div>
+          {/* Hairline divider: utilities (search, country) on the left, actions on the right. */}
+          <span aria-hidden className="mx-1.5 hidden h-6 w-px bg-line sm:block" />
           <div className="hidden xl:block">
-            <LinkButton href={localHref(country, CTA.trial.href)} variant="outline" size="sm">
+            <LinkButton href={localHref(country, CTA.trial.href)} variant="outline-brand" size="sm">
               {CTA.trial.label}
             </LinkButton>
           </div>

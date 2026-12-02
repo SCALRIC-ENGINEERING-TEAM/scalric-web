@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Globe } from 'lucide-react';
 import { COUNTRIES, COUNTRY_CODES, countryPath, type CountryCode } from '@/lib/countries';
 import { stripCountry } from '@/lib/countries/href';
 
@@ -50,11 +50,12 @@ export function CountrySwitcher({
         className={`flex h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold ${
           tone === 'dark'
             ? 'border border-white/20 bg-white/10 text-white hover:bg-white/20'
-            : 'border border-line bg-white text-ink-950 shadow-sm hover:bg-surface'
+            : 'border border-line bg-white text-ink-700 transition-colors hover:border-ink-500/40 hover:bg-surface hover:text-ink-950'
         }`}
       >
+        <Globe aria-hidden strokeWidth={1.75} className="size-4 opacity-70" />
         <span>{country.toUpperCase()}</span>
-        <ChevronDown aria-hidden className={`size-4 transition-transform ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown aria-hidden className={`size-3.5 opacity-70 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
         <ul
