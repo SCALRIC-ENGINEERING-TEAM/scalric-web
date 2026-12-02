@@ -13,6 +13,7 @@ import {
   verticalPath,
 } from '@/lib/site/catalog';
 import { MAIN_NAV, CTA, type NavLink } from '@/lib/site/navigation';
+import { LATEST_INSIGHTS } from '@/lib/site/home-content';
 import { localHref } from '@/lib/countries/href';
 import { trackNavClick } from '@/lib/analytics/track';
 import type { CountryCode } from '@/lib/countries';
@@ -35,27 +36,27 @@ function Accordion({
 }) {
   const text =
     level === 0
-      ? 'text-lg font-bold text-ink-950'
+      ? 'text-xl font-medium text-ink-950'
       : level === 1
-        ? 'text-base font-semibold text-ink-900'
-        : 'text-sm font-bold uppercase tracking-wide text-ink-500';
+        ? 'text-lg font-medium text-ink-800'
+        : 'text-xs font-medium uppercase tracking-[0.2em] text-ink-500';
   return (
     <div>
       <button
         type="button"
         aria-expanded={open}
         onClick={onToggle}
-        className={`flex min-h-12 w-full items-center justify-between gap-3 py-2 text-left ${text}`}
+        className={`flex w-full items-center justify-between gap-3 py-3 text-left ${level === 0 ? 'min-h-14' : 'min-h-12'} ${text}`}
       >
         {label}
         <ChevronDown
           aria-hidden
-          className={`size-5 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}
+          className={`size-5 shrink-0 text-ink-400 transition-transform ${open ? 'rotate-180' : ''}`}
         />
       </button>
       <div
         hidden={!open}
-        className={level === 0 ? 'pb-2' : level === 1 ? 'border-l border-line pb-1 pl-3' : 'pb-1'}
+        className={level === 0 ? 'pb-3' : level === 1 ? 'border-l border-line pb-2 pl-4' : 'pb-1'}
       >
         {children}
       </div>
@@ -67,8 +68,11 @@ function MobileLink({
   link,
   menu,
   extra,
+  quiet = false,
 }: {
   link: { label: string; href: string; description?: string };
+  /** Utility link ("All products", "Pricing"): blue, medium weight, no description. */
+  quiet?: boolean;
   menu: string;
   extra?: { industry?: string; product?: string };
 }) {
@@ -78,11 +82,19 @@ function MobileLink({
       onClick={() =>
         trackNavClick({ menu: `mobile-${menu}`, label: link.label, href: link.href, ...extra })
       }
-      className="block min-h-11 rounded-md px-2 py-2 text-base text-ink-950 hover:bg-brand-50 hover:text-brand-700"
+      className="-mx-2 block min-h-11 rounded-lg px-2 py-3 hover:bg-surface focus-visible:bg-surface"
     >
-      {link.label}
+      <span
+        className={`block leading-snug ${
+          quiet ? 'text-base font-medium text-brand-700' : 'text-lg font-semibold text-ink-950'
+        }`}
+      >
+        {link.label}
+      </span>
       {link.description && (
-        <span className="block text-sm leading-snug text-ink-500">{link.description}</span>
+        <span className="mt-1 block text-sm font-normal leading-relaxed text-ink-700">
+          {link.description}
+        </span>
       )}
     </Link>
   );
@@ -115,7 +127,7 @@ export function MobileDrawer({ country, open }: { country: CountryCode; open: bo
       style={{ top }}
       className="fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-hidden bg-white lg:hidden"
     >
-      <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-4 py-2">
+      <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-6 py-2">
         <div className="divide-y divide-line">
           {MAIN_NAV.map((item) => (
             <Accordion
@@ -129,6 +141,7 @@ export function MobileDrawer({ country, open }: { country: CountryCode; open: bo
                   <MobileLink
                     link={{ label: 'All products', href: L('/products/') }}
                     menu="products"
+                    quiet
                   />
                   {INDUSTRIES.map((i) => (
                     <Accordion
@@ -144,9 +157,10 @@ export function MobileDrawer({ country, open }: { country: CountryCode; open: bo
                           href: L(industryProductsPath(i)),
                         }}
                         menu="products"
+                        quiet
                         extra={{ industry: i.slug }}
                       />
-                      <p className="px-2 pt-2 text-xs font-bold uppercase tracking-wide text-ink-500">
+                      <p className="mt-3 border-t border-line px-2 pb-1 pt-5 text-xs font-medium uppercase tracking-[0.2em] text-ink-500">
                         SaaS products
                       </p>
                       {saasOf(i).map((p) => (
@@ -161,7 +175,7 @@ export function MobileDrawer({ country, open }: { country: CountryCode; open: bo
                           extra={{ industry: i.slug, product: p.slug }}
                         />
                       ))}
-                      <p className="px-2 pt-2 text-xs font-bold uppercase tracking-wide text-ink-500">
+                      <p className="mt-3 border-t border-line px-2 pb-1 pt-5 text-xs font-medium uppercase tracking-[0.2em] text-ink-500">
                         AI-native products
                       </p>
                       {aiOf(i).map((p) => (
@@ -178,7 +192,11 @@ export function MobileDrawer({ country, open }: { country: CountryCode; open: bo
                       ))}
                     </Accordion>
                   ))}
-                  <MobileLink link={{ label: 'Pricing', href: L('/pricing/') }} menu="products" />
+                  <MobileLink
+                    link={{ label: 'Pricing', href: L('/pricing/') }}
+                    menu="products"
+                    quiet
+                  />
                 </>
               )}
               {item.menu.type === 'industries' && (
@@ -186,6 +204,7 @@ export function MobileDrawer({ country, open }: { country: CountryCode; open: bo
                   <MobileLink
                     link={{ label: 'All industries', href: L('/industries/') }}
                     menu="industries"
+                    quiet
                   />
                   {INDUSTRIES.map((i) => (
                     <Accordion
@@ -198,6 +217,7 @@ export function MobileDrawer({ country, open }: { country: CountryCode; open: bo
                       <MobileLink
                         link={{ label: `${i.shortName} overview`, href: L(industryPath(i)) }}
                         menu="industries"
+                        quiet
                         extra={{ industry: i.slug }}
                       />
                       {i.verticals.map((v) => (
@@ -218,9 +238,11 @@ export function MobileDrawer({ country, open }: { country: CountryCode; open: bo
               )}
               {item.menu.type === 'columns' && (
                 <>
-                  {item.menu.columns.map((c) => (
+                  {item.menu.columns.map((c, idx) => (
                     <div key={c.title}>
-                      <p className="px-2 pt-2 text-xs font-bold uppercase tracking-wide text-ink-500">
+                      <p
+                        className={`px-2 pb-1 text-xs font-medium uppercase tracking-[0.2em] text-ink-500 ${idx > 0 ? 'mt-3 border-t border-line pt-5' : 'pt-2'}`}
+                      >
                         {c.title}
                       </p>
                       {c.links.map((l: NavLink) => (
@@ -233,6 +255,45 @@ export function MobileDrawer({ country, open }: { country: CountryCode; open: bo
             </Accordion>
           ))}
         </div>
+        {LATEST_INSIGHTS.length > 0 && (
+          <section aria-label="Featured reads" className="pt-6">
+            <p className="pb-3 text-xs font-medium uppercase tracking-[0.2em] text-ink-500">
+              Featured reads
+            </p>
+            <ul className="space-y-3">
+              {LATEST_INSIGHTS.slice(0, 3).map((a) => (
+                <li key={a.href}>
+                  <Link
+                    href={L(a.href)}
+                    onClick={() =>
+                      trackNavClick({ menu: 'mobile-featured', label: a.title, href: a.href })
+                    }
+                    className="flex gap-4 rounded-xl border border-line p-3 transition hover:border-brand-600/40 focus-visible:border-brand-600/40"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element -- local SVG cover art, nothing to optimise */}
+                    <img
+                      src={a.image}
+                      alt=""
+                      width={128}
+                      height={80}
+                      loading="lazy"
+                      className="h-20 w-32 shrink-0 rounded-lg object-cover"
+                    />
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="text-[0.65rem] font-medium uppercase tracking-[0.16em] text-ink-500">
+                        {a.type} · {a.industry}
+                      </span>
+                      <span className="mt-1 text-sm font-semibold leading-snug text-ink-950">
+                        {a.title}
+                      </span>
+                      <span className="mt-auto pt-1 text-xs text-ink-500">{a.readTime}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <div className="py-5">
           <CountrySwitcher country={country} align="left" />
         </div>
