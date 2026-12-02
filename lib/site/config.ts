@@ -1,7 +1,8 @@
 export const SITE = {
   name: 'Scalric',
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.scalric.com').replace(/\/$/, ''),
-  tagline: 'Software and AI built for your industry',
+  /** Brand line. Used in the footer and the About page, never as an H1. */
+  tagline: 'Engineering the difference',
   social: {
     linkedin: 'https://www.linkedin.com/company/scalric',
     x: 'https://x.com/scalric',

@@ -24,7 +24,7 @@ const SOCIALS = [
  * Three layers, identical on every page:
  *  1. Closing call to action over the brand imagery (so every page ends with a next step)
  *  2. A rounded panel of real links: 5 link columns, brand + trust notes, newsletter
- *  3. A slim legal bar: copyright, legal links, social icons, country switcher
+ *  3. A legal bar: legal links, social icons, a large wordmark, copyright and country switcher
  * Server component: all links are in the HTML for crawlers.
  */
 export function Footer({ country }: { country: CountryCode }) {
@@ -77,7 +77,8 @@ export function Footer({ country }: { country: CountryCode }) {
             <div className="grid gap-12 lg:grid-cols-[minmax(0,17rem)_1fr]">
               <div>
                 <Logo country={country} />
-                <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-500">
+                <p className="mt-4 text-sm font-extrabold text-ink-950">{SITE.tagline}</p>
+                <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink-500">
                   SaaS and AI-native software for clinics, studios, gyms, hotels, trades and
                   restaurants in the United States, United Kingdom, Australia and India.
                 </p>
@@ -142,30 +143,44 @@ export function Footer({ country }: { country: CountryCode }) {
         </div>
       </div>
 
-      {/* 3: slim legal bar */}
-      <div className="border-t border-white/10 bg-ink-950">
-        <div className="mx-auto flex w-full max-w-site flex-col gap-5 px-4 py-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.7rem] uppercase tracking-wide text-white/65">
-            <p>
-              © {year} {SITE.name}
-            </p>
-            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              {LEGAL_LINKS.map((l) => (
-                <li key={l.href}>
-                  {l.href === '/legal/cookies/' ? (
-                    <CookieSettingsLink label={l.label} />
-                  ) : (
-                    <Link href={L(l.href)} className="hover:text-white hover:underline">
-                      {l.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
+      {/* 3: legal links, socials and a large wordmark */}
+      <div className="relative overflow-hidden bg-ink-950">
+        <div
+          aria-hidden
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-600/70 to-transparent"
+        />
+        <div
+          aria-hidden
+          className="absolute left-1/2 top-0 h-48 w-[40rem] max-w-full -translate-x-1/2 rounded-full bg-brand-600/15 blur-[90px]"
+        />
 
-          <div className="flex flex-wrap items-center gap-4">
-            <ul className="flex items-center gap-1.5">
+        <div className="relative mx-auto w-full max-w-site px-4 pt-10 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+            <nav aria-label="Legal">
+              <ul className="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm text-white/70">
+                {LEGAL_LINKS.map((l, i) => (
+                  <li key={l.href} className="flex items-center gap-x-2">
+                    {l.href === '/legal/cookies/' ? (
+                      <CookieSettingsLink
+                        label={l.label}
+                        className="hover:text-white hover:underline"
+                      />
+                    ) : (
+                      <Link href={L(l.href)} className="hover:text-white hover:underline">
+                        {l.label}
+                      </Link>
+                    )}
+                    {i < LEGAL_LINKS.length - 1 && (
+                      <span aria-hidden className="text-white/25">
+                        ·
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <ul className="flex items-center gap-2.5" aria-label="Scalric on social media">
               {SOCIALS.map(({ label, href, Icon }) => (
                 <li key={label}>
                   <a
@@ -173,23 +188,41 @@ export function Footer({ country }: { country: CountryCode }) {
                     target="_blank"
                     rel="noopener noreferrer me"
                     aria-label={label}
-                    className="grid size-9 place-items-center rounded-lg text-white/70 hover:bg-white/10 hover:text-white"
+                    className="grid size-10 place-items-center rounded-full border border-white/15 text-white/75 transition-colors hover:border-brand-600 hover:bg-brand-600 hover:text-white focus-visible:border-brand-600 focus-visible:bg-brand-600 focus-visible:text-white"
                   >
-                    <Icon className="size-[1.15rem]" />
+                    <Icon className="size-[1.1rem]" />
                   </a>
                 </li>
               ))}
             </ul>
-            <div id="country-switcher">
-              <CountrySwitcher country={country} tone="dark" dropUp />
+          </div>
+
+          {/* Large faded wordmark, cropped at the bottom. Decoration only. */}
+          <div
+            aria-hidden
+            className="pointer-events-none mt-8 select-none overflow-hidden text-center"
+          >
+            <span className="block bg-gradient-to-b from-white/[0.22] via-white/[0.06] to-transparent bg-clip-text font-extrabold leading-[0.8] tracking-[-0.045em] text-transparent [font-size:clamp(4.5rem,21vw,19rem)]">
+              Scalric
+            </span>
+          </div>
+
+          <div className="relative flex flex-col gap-4 border-t border-white/10 py-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-white/55">
+              © {year} {SITE.name}. All rights reserved.
+            </p>
+            <div className="flex items-center gap-3">
+              <div id="country-switcher">
+                <CountrySwitcher country={country} tone="dark" dropUp />
+              </div>
+              <a
+                href="#main"
+                aria-label="Back to top"
+                className="grid size-10 place-items-center rounded-full border border-white/20 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <ArrowUp aria-hidden className="size-4" />
+              </a>
             </div>
-            <a
-              href="#main"
-              aria-label="Back to top"
-              className="grid size-10 place-items-center rounded-lg border border-white/20 text-white/80 hover:bg-white/10 hover:text-white"
-            >
-              <ArrowUp aria-hidden className="size-4" />
-            </a>
           </div>
         </div>
       </div>
