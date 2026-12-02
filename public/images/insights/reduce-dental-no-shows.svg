@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Appointment calendar with confirmed visits and a reminder">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#0f1f4a"/></linearGradient></defs>
+<rect width="480" height="300" fill="url(#g)"/>
+<circle cx="410" cy="40" r="110" fill="#fff" opacity=".06"/><circle cx="60" cy="280" r="90" fill="#fff" opacity=".05"/>
+<rect x="90" y="52" width="230" height="196" rx="18" fill="#fff"/>
+<path d="M90 70a18 18 0 0 1 18-18h194a18 18 0 0 1 18 18v36H90z" fill="#dbe7ff"/>
+<rect x="128" y="38" width="10" height="28" rx="5" fill="#fff" stroke="#93b4f8" stroke-width="2"/><rect x="272" y="38" width="10" height="28" rx="5" fill="#fff" stroke="#93b4f8" stroke-width="2"/>
+<g fill="#e8eefb"><rect x="114" y="126" width="38" height="30" rx="7"/><rect x="164" y="126" width="38" height="30" rx="7"/><rect x="214" y="126" width="38" height="30" rx="7"/><rect x="264" y="126" width="38" height="30" rx="7"/><rect x="114" y="168" width="38" height="30" rx="7"/><rect x="264" y="168" width="38" height="30" rx="7"/><rect x="114" y="210" width="38" height="24" rx="7"/><rect x="164" y="210" width="38" height="24" rx="7"/></g>
+<g fill="#16a34a"><rect x="164" y="168" width="38" height="30" rx="7"/><rect x="214" y="168" width="38" height="30" rx="7"/></g>
+<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M175 183l7 7 11-13"/><path d="M225 183l7 7 11-13"/></g>
+<rect x="214" y="126" width="38" height="30" rx="7" fill="#f59e0b" opacity=".9"/><circle cx="233" cy="141" r="6" fill="#fff"/>
+<g transform="translate(300 120)"><rect width="130" height="64" rx="16" fill="#fff"/><circle cx="32" cy="32" r="16" fill="#2563eb"/><path d="M32 23v10l7 4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="58" y="22" width="56" height="8" rx="4" fill="#0f1f4a"/><rect x="58" y="38" width="38" height="7" rx="3.5" fill="#b8c6e6"/></g>
+<path d="M395 215c0-14 9-24 22-24s22 10 22 24c0 22-8 38-14 38-4 0-5-8-8-8s-4 8-8 8c-6 0-14-16-14-38z" fill="#fff" opacity=".95"/>
+</svg>

@@ -213,6 +213,8 @@ export interface InsightCard {
   href: string;
   industry: string;
   readTime: string;
+  /** Cover art in /public, 480x300. */
+  image: string;
 }
 
 export const LATEST_INSIGHTS: readonly InsightCard[] = [
@@ -222,6 +224,7 @@ export const LATEST_INSIGHTS: readonly InsightCard[] = [
     href: '/insights/guides/reduce-dental-no-shows/',
     industry: 'Healthcare',
     readTime: '9 min read',
+    image: '/images/insights/reduce-dental-no-shows.svg',
   },
   {
     type: 'Guide',
@@ -229,6 +232,7 @@ export const LATEST_INSIGHTS: readonly InsightCard[] = [
     href: '/insights/guides/qr-code-ordering-restaurants/',
     industry: 'Restaurants',
     readTime: '11 min read',
+    image: '/images/insights/qr-code-ordering-restaurants.svg',
   },
   {
     type: 'Blog',
@@ -236,6 +240,7 @@ export const LATEST_INSIGHTS: readonly InsightCard[] = [
     href: '/insights/blog/gym-member-retention/',
     industry: 'Fitness',
     readTime: '7 min read',
+    image: '/images/insights/gym-member-retention.svg',
   },
 ];
 
