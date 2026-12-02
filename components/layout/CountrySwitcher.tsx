@@ -55,7 +55,10 @@ export function CountrySwitcher({
       >
         <Globe aria-hidden strokeWidth={1.75} className="size-4 opacity-70" />
         <span>{country.toUpperCase()}</span>
-        <ChevronDown aria-hidden className={`size-3.5 opacity-70 transition-transform ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown
+          aria-hidden
+          className={`size-3.5 opacity-70 transition-transform ${open ? 'rotate-180' : ''}`}
+        />
       </button>
       {open && (
         <ul
@@ -74,10 +77,15 @@ export function CountrySwitcher({
                 }}
                 aria-current={code === country ? 'true' : undefined}
                 className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm hover:bg-surface ${
-                  code === country ? 'bg-brand-50 font-bold text-brand-700' : 'font-medium text-ink-900'
+                  code === country
+                    ? 'bg-brand-50 font-bold text-brand-700'
+                    : 'font-medium text-ink-900'
                 }`}
               >
-                <span aria-hidden className="w-7 rounded bg-surface px-1 py-0.5 text-center text-xs font-bold text-ink-700">
+                <span
+                  aria-hidden
+                  className="w-7 rounded bg-surface px-1 py-0.5 text-center text-xs font-bold text-ink-700"
+                >
                   {code.toUpperCase()}
                 </span>
                 {COUNTRIES[code].name}

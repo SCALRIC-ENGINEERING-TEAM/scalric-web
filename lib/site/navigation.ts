@@ -40,14 +40,38 @@ export const CTA = {
 } as const;
 
 export const SERVICES_BUILD: NavLink[] = [
-  { label: 'Custom software development', href: '/services/custom-software-development/', description: 'Web platforms and internal tools, built for you' },
-  { label: 'AI agent and automation build', href: '/services/ai-automation-services/', description: 'AI assistants and workflows that take on routine work' },
-  { label: 'Website and app development', href: '/services/web-app-development/', description: 'Fast, search-ready websites and mobile apps' },
+  {
+    label: 'Custom software development',
+    href: '/services/custom-software-development/',
+    description: 'Web platforms and internal tools, built for you',
+  },
+  {
+    label: 'AI agent and automation build',
+    href: '/services/ai-automation-services/',
+    description: 'AI assistants and workflows that take on routine work',
+  },
+  {
+    label: 'Website and app development',
+    href: '/services/web-app-development/',
+    description: 'Fast, search-ready websites and mobile apps',
+  },
 ];
 export const SERVICES_ADVISE: NavLink[] = [
-  { label: 'AI consultancy and strategy', href: '/services/ai-consultancy/', description: 'A practical AI plan for a small team' },
-  { label: 'Integration and data migration', href: '/services/software-integration/', description: 'Connect your systems and move data safely' },
-  { label: 'Digital transformation consultancy', href: '/services/digital-transformation/', description: 'Modernise how your business runs, step by step' },
+  {
+    label: 'AI consultancy and strategy',
+    href: '/services/ai-consultancy/',
+    description: 'A practical AI plan for a small team',
+  },
+  {
+    label: 'Integration and data migration',
+    href: '/services/software-integration/',
+    description: 'Connect your systems and move data safely',
+  },
+  {
+    label: 'Digital transformation consultancy',
+    href: '/services/digital-transformation/',
+    description: 'Modernise how your business runs, step by step',
+  },
 ];
 
 /** Shared bar link used by menus that end with a demo action. */
@@ -83,10 +107,26 @@ export const MAIN_NAV: NavItem[] = [
         {
           title: 'Partner programme',
           links: [
-            { label: 'Technology partners', href: '/partners/technology-partners/', description: 'Integrate with Scalric and reach our customers' },
-            { label: 'Integrations', href: '/partners/integrations/', description: 'Tools and systems that connect to Scalric' },
-            { label: 'Reseller and referral', href: '/partners/reseller-referral/', description: 'Sell or refer Scalric products and earn' },
-            { label: 'Become a partner', href: '/partners/become-a-partner/', description: 'Apply to join the partner programme' },
+            {
+              label: 'Technology partners',
+              href: '/partners/technology-partners/',
+              description: 'Integrate with Scalric and reach our customers',
+            },
+            {
+              label: 'Integrations',
+              href: '/partners/integrations/',
+              description: 'Tools and systems that connect to Scalric',
+            },
+            {
+              label: 'Reseller and referral',
+              href: '/partners/reseller-referral/',
+              description: 'Sell or refer Scalric products and earn',
+            },
+            {
+              label: 'Become a partner',
+              href: '/partners/become-a-partner/',
+              description: 'Apply to join the partner programme',
+            },
           ],
         },
       ],
@@ -106,17 +146,41 @@ export const MAIN_NAV: NavItem[] = [
         {
           title: 'Learn',
           links: [
-            { label: 'Blog', href: '/insights/blog/', description: 'Practical advice for busy owners' },
-            { label: 'Guides', href: '/insights/guides/', description: 'In-depth how-tos for each industry' },
-            { label: 'Glossary', href: '/insights/glossary/', description: 'Plain-English software and AI terms' },
+            {
+              label: 'Blog',
+              href: '/insights/blog/',
+              description: 'Practical advice for busy owners',
+            },
+            {
+              label: 'Guides',
+              href: '/insights/guides/',
+              description: 'In-depth how-tos for each industry',
+            },
+            {
+              label: 'Glossary',
+              href: '/insights/glossary/',
+              description: 'Plain-English software and AI terms',
+            },
           ],
         },
         {
           title: 'Evidence',
           links: [
-            { label: 'Case studies', href: '/insights/case-studies/', description: 'How businesses use Scalric, with results' },
-            { label: 'Compare', href: '/insights/compare/', description: 'Honest side-by-side software comparisons' },
-            { label: 'Reports and benchmarks', href: '/insights/reports/', description: 'Industry data, with sources' },
+            {
+              label: 'Case studies',
+              href: '/insights/case-studies/',
+              description: 'How businesses use Scalric, with results',
+            },
+            {
+              label: 'Compare',
+              href: '/insights/compare/',
+              description: 'Honest side-by-side software comparisons',
+            },
+            {
+              label: 'Reports and benchmarks',
+              href: '/insights/reports/',
+              description: 'Industry data, with sources',
+            },
           ],
         },
       ],
@@ -133,13 +197,28 @@ export const MAIN_NAV: NavItem[] = [
         {
           title: 'Join us',
           links: [
-            { label: 'Upcoming events', href: '/events/', description: 'Webinars, meetups and conferences' },
-            { label: 'Webinars', href: '/events/webinars/', description: 'Live sessions with product and industry experts' },
-            { label: 'Past recordings', href: '/events/recordings/', description: 'Watch the sessions you missed' },
+            {
+              label: 'Upcoming events',
+              href: '/events/',
+              description: 'Webinars, meetups and conferences',
+            },
+            {
+              label: 'Webinars',
+              href: '/events/webinars/',
+              description: 'Live sessions with product and industry experts',
+            },
+            {
+              label: 'Past recordings',
+              href: '/events/recordings/',
+              description: 'Watch the sessions you missed',
+            },
           ],
         },
       ],
-      bar: [{ label: 'All events', href: '/events/' }, { label: CTA.expert.label, href: CTA.expert.href }],
+      bar: [
+        { label: 'All events', href: '/events/' },
+        { label: CTA.expert.label, href: CTA.expert.href },
+      ],
     },
   },
   {
@@ -153,20 +232,36 @@ export const MAIN_NAV: NavItem[] = [
           title: 'Scalric',
           links: [
             { label: 'About', href: '/company/', description: 'Who we are and what we build' },
-            { label: 'Leadership', href: '/company/leadership/', description: 'The people behind Scalric' },
-            { label: 'Trust and security', href: '/company/trust-security/', description: 'How we protect your data' },
+            {
+              label: 'Leadership',
+              href: '/company/leadership/',
+              description: 'The people behind Scalric',
+            },
+            {
+              label: 'Trust and security',
+              href: '/company/trust-security/',
+              description: 'How we protect your data',
+            },
           ],
         },
         {
           title: 'Connect',
           links: [
-            { label: 'Newsroom', href: '/company/newsroom/', description: 'Press releases and company news' },
+            {
+              label: 'Newsroom',
+              href: '/company/newsroom/',
+              description: 'Press releases and company news',
+            },
             { label: 'Contact', href: '/contact/', description: 'Talk to sales or support' },
             { label: 'Careers', href: '/careers/', description: 'Open roles and life at Scalric' },
           ],
         },
       ],
-      bar: [{ label: 'Contact us', href: '/contact/' }, { label: 'Careers', href: '/careers/' }, BAR_DEMO],
+      bar: [
+        { label: 'Contact us', href: '/contact/' },
+        { label: 'Careers', href: '/careers/' },
+        BAR_DEMO,
+      ],
     },
   },
 ];

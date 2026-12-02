@@ -19,7 +19,11 @@ export interface MarqueeItem {
  * Visitors who prefer reduced motion get a static, horizontally scrollable row instead.
  * The second copy of each row is aria-hidden and unfocusable so assistive tech and Tab order see each product once.
  */
-export function ProductMarquee({ rows }: { rows: { label: string; items: MarqueeItem[]; reverse?: boolean }[] }) {
+export function ProductMarquee({
+  rows,
+}: {
+  rows: { label: string; items: MarqueeItem[]; reverse?: boolean }[];
+}) {
   const [paused, setPaused] = useState(false);
 
   return (
@@ -37,7 +41,11 @@ export function ProductMarquee({ rows }: { rows: { label: string; items: Marquee
             >
               {[0, 1].map((copy) =>
                 row.items.map((item) => (
-                  <li key={`${copy}-${item.href}`} aria-hidden={copy === 1 || undefined} className={copy === 1 ? 'motion-reduce:hidden' : ''}>
+                  <li
+                    key={`${copy}-${item.href}`}
+                    aria-hidden={copy === 1 || undefined}
+                    className={copy === 1 ? 'motion-reduce:hidden' : ''}
+                  >
                     <Link
                       href={item.href}
                       tabIndex={copy === 1 ? -1 : undefined}
@@ -45,12 +53,16 @@ export function ProductMarquee({ rows }: { rows: { label: string; items: Marquee
                     >
                       <span
                         className={`grid size-14 place-items-center rounded-full ${
-                          item.kind === 'saas' ? 'bg-saas/12 text-[#116b60]' : 'bg-ai/15 text-[#8a5a00]'
+                          item.kind === 'saas'
+                            ? 'bg-saas/12 text-[#116b60]'
+                            : 'bg-ai/15 text-[#8a5a00]'
                         }`}
                       >
                         <IndustryIcon name={item.icon} className="size-7" />
                       </span>
-                      <span className="text-[0.95rem] font-bold leading-tight text-ink-950">{item.name}</span>
+                      <span className="text-[0.95rem] font-bold leading-tight text-ink-950">
+                        {item.name}
+                      </span>
                     </Link>
                   </li>
                 )),
@@ -66,7 +78,11 @@ export function ProductMarquee({ rows }: { rows: { label: string; items: Marquee
         aria-label={paused ? 'Resume product scrolling' : 'Pause product scrolling'}
         className="mx-auto mt-6 flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink-700 hover:bg-surface motion-reduce:hidden"
       >
-        {paused ? <Play aria-hidden className="size-4" /> : <Pause aria-hidden className="size-4" />}
+        {paused ? (
+          <Play aria-hidden className="size-4" />
+        ) : (
+          <Pause aria-hidden className="size-4" />
+        )}
         {paused ? 'Resume' : 'Pause'}
       </button>
     </div>

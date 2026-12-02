@@ -27,7 +27,13 @@ export async function submitLead(input: LeadInput): Promise<LeadResult> {
       body: JSON.stringify(input),
     });
     if (res.ok) return { ok: true };
-    return { ok: false, message: res.status === 429 ? 'Too many attempts. Please try again later.' : 'Something went wrong. Please try again.' };
+    return {
+      ok: false,
+      message:
+        res.status === 429
+          ? 'Too many attempts. Please try again later.'
+          : 'Something went wrong. Please try again.',
+    };
   } catch {
     return { ok: false, message: 'We could not reach the server. Please try again.' };
   }

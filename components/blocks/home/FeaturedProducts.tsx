@@ -27,7 +27,10 @@ export function FeaturedProducts({ country }: { country: CountryCode }) {
         />
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map(({ industry, product, outcome }) => (
-            <li key={product.slug} className="group relative flex flex-col rounded-2xl border border-line bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-card">
+            <li
+              key={product.slug}
+              className="group relative flex flex-col rounded-2xl border border-line bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-card"
+            >
               <div className="flex items-center justify-between">
                 <span className="grid size-11 place-items-center rounded-full bg-brand-50 text-brand-600">
                   <IndustryIcon name={industry.icon} className="size-5" />
@@ -35,13 +38,21 @@ export function FeaturedProducts({ country }: { country: CountryCode }) {
                 <KindBadge kind={product.kind} />
               </div>
               <h3 className="mt-5 text-xl">
-                <Link href={localHref(country, productPath(industry, product))} className="after:absolute after:inset-0 after:content-[''] hover:text-brand-700">
+                <Link
+                  href={localHref(country, productPath(industry, product))}
+                  className="after:absolute after:inset-0 after:content-[''] hover:text-brand-700"
+                >
                   {product.name}
                 </Link>
               </h3>
-              <p className="mt-1 text-xs font-bold uppercase tracking-wide text-ink-500">{industry.shortName}</p>
+              <p className="mt-1 text-xs font-bold uppercase tracking-wide text-ink-500">
+                {industry.shortName}
+              </p>
               <p className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-ink-700">{outcome}</p>
-              <span aria-hidden className="mt-5 text-sm font-bold text-brand-700 group-hover:underline">
+              <span
+                aria-hidden
+                className="mt-5 text-sm font-bold text-brand-700 group-hover:underline"
+              >
                 Learn more
               </span>
             </li>

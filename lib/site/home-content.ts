@@ -47,9 +47,18 @@ export const FLAGSHIP = {
   title: 'AI Scribe: finish your charting in the room, not after hours',
   sub: 'AI Scribe writes the visit note while the clinician talks to the patient. Review, edit, sign and move on to the next patient.',
   benefits: [
-    { title: 'Structured notes', text: 'Clear, consistent notes in the format your specialty expects.' },
-    { title: 'Templates per specialty', text: 'Start from a template that fits how your clinic documents.' },
-    { title: 'You stay in control', text: 'Edit and sign every note before it reaches the record.' },
+    {
+      title: 'Structured notes',
+      text: 'Clear, consistent notes in the format your specialty expects.',
+    },
+    {
+      title: 'Templates per specialty',
+      text: 'Start from a template that fits how your clinic documents.',
+    },
+    {
+      title: 'You stay in control',
+      text: 'Edit and sign every note before it reaches the record.',
+    },
   ],
   cta: { label: 'Start a trial', href: '/start-a-trial/' },
   secondary: { label: 'Explore AI Scribe', href: '/products/healthcare-medical/ai-scribe/' },
@@ -57,20 +66,56 @@ export const FLAGSHIP = {
 
 /** Lead product per industry, from the Product Portfolio "first launches" list. */
 export const FEATURED_PRODUCTS = [
-  { industry: 'restaurants-food', product: 'order-online', outcome: 'Guests scan, order and pay from the table.' },
-  { industry: 'healthcare-medical', product: 'voice-receptionist', outcome: 'Every call answered and booked, even at 9 pm.' },
-  { industry: 'home-property', product: 'call-catcher-ai', outcome: 'Capture the job before a competitor picks up.' },
-  { industry: 'sports-fitness', product: 'retention-ai', outcome: 'Catch drop-off in the first 90 days.' },
-  { industry: 'travel-tourism', product: 'guest-journey', outcome: 'Room-service and spa bookings from one QR code.' },
-  { industry: 'education-training', product: 'scalric-academy', outcome: 'Replace spreadsheets and paper registers.' },
+  {
+    industry: 'restaurants-food',
+    product: 'order-online',
+    outcome: 'Guests scan, order and pay from the table.',
+  },
+  {
+    industry: 'healthcare-medical',
+    product: 'voice-receptionist',
+    outcome: 'Every call answered and booked, even at 9 pm.',
+  },
+  {
+    industry: 'home-property',
+    product: 'call-catcher-ai',
+    outcome: 'Capture the job before a competitor picks up.',
+  },
+  {
+    industry: 'sports-fitness',
+    product: 'retention-ai',
+    outcome: 'Catch drop-off in the first 90 days.',
+  },
+  {
+    industry: 'travel-tourism',
+    product: 'guest-journey',
+    outcome: 'Room-service and spa bookings from one QR code.',
+  },
+  {
+    industry: 'education-training',
+    product: 'scalric-academy',
+    outcome: 'Replace spreadsheets and paper registers.',
+  },
 ] as const;
 
 export const HOW_IT_WORKS = {
   heading: 'Live in three steps',
   steps: [
-    { icon: 'plug', title: 'Connect', text: 'Import your clients, calendar and price list. We help with the move.' },
-    { icon: 'settings', title: 'Configure', text: 'Pick your industry pack. Set your services, hours and rules.' },
-    { icon: 'rocket', title: 'Go live', text: 'Take bookings and orders, and let the AI handle the busy hours.' },
+    {
+      icon: 'plug',
+      title: 'Connect',
+      text: 'Import your clients, calendar and price list. We help with the move.',
+    },
+    {
+      icon: 'settings',
+      title: 'Configure',
+      text: 'Pick your industry pack. Set your services, hours and rules.',
+    },
+    {
+      icon: 'rocket',
+      title: 'Go live',
+      text: 'Take bookings and orders, and let the AI handle the busy hours.',
+    },
   ],
 } as const;
 
@@ -93,19 +138,50 @@ export const BENCHMARKS = {
   heading: 'The problems we build against',
   note: 'Industry figures reported by vendors in 2025 to 2026. Directional, not Scalric customer results.',
   items: [
-    { value: '32%', label: 'of calls missed by dental practices', source: 'CallRail', industry: 'Healthcare' },
-    { value: '45%', label: 'of new gym members cancel within 90 days', source: 'Wodify via BarBend', industry: 'Fitness' },
-    { value: '9%', label: 'larger average check reported with QR ordering', source: 'ChowNow', industry: 'Restaurants' },
+    {
+      value: '32%',
+      label: 'of calls missed by dental practices',
+      source: 'CallRail',
+      industry: 'Healthcare',
+    },
+    {
+      value: '45%',
+      label: 'of new gym members cancel within 90 days',
+      source: 'Wodify via BarBend',
+      industry: 'Fitness',
+    },
+    {
+      value: '9%',
+      label: 'larger average check reported with QR ordering',
+      source: 'ChowNow',
+      industry: 'Restaurants',
+    },
   ],
 } as const;
 
 export const SERVICES_STRIP = {
   heading: 'Need something built for you?',
-  intro: 'Our team also builds, integrates and advises. Ready-made products first, custom work when you need it.',
+  intro:
+    'Our team also builds, integrates and advises. Ready-made products first, custom work when you need it.',
   cards: [
-    { icon: 'code', title: 'Build', text: 'Custom software, AI agents, websites and apps.', href: '/services/custom-software-development/' },
-    { icon: 'plug', title: 'Integrate', text: 'Connect your systems and move your data safely.', href: '/services/software-integration/' },
-    { icon: 'brain', title: 'Advise', text: 'AI and digital strategy that fits a small team.', href: '/services/ai-consultancy/' },
+    {
+      icon: 'code',
+      title: 'Build',
+      text: 'Custom software, AI agents, websites and apps.',
+      href: '/services/custom-software-development/',
+    },
+    {
+      icon: 'plug',
+      title: 'Integrate',
+      text: 'Connect your systems and move your data safely.',
+      href: '/services/software-integration/',
+    },
+    {
+      icon: 'brain',
+      title: 'Advise',
+      text: 'AI and digital strategy that fits a small team.',
+      href: '/services/ai-consultancy/',
+    },
   ],
   cta: { label: 'Talk to an expert', href: '/contact/' },
 } as const;
@@ -120,9 +196,27 @@ export interface InsightCard {
 }
 
 export const LATEST_INSIGHTS: readonly InsightCard[] = [
-  { type: 'Guide', title: 'How to reduce dental no-shows: a practical guide', href: '/insights/guides/reduce-dental-no-shows/', industry: 'Healthcare', readTime: '9 min read' },
-  { type: 'Guide', title: 'The complete guide to QR code ordering for restaurants', href: '/insights/guides/qr-code-ordering-restaurants/', industry: 'Restaurants', readTime: '11 min read' },
-  { type: 'Blog', title: 'Why 45% of new gym members quit, and how to keep them', href: '/insights/blog/gym-member-retention/', industry: 'Fitness', readTime: '7 min read' },
+  {
+    type: 'Guide',
+    title: 'How to reduce dental no-shows: a practical guide',
+    href: '/insights/guides/reduce-dental-no-shows/',
+    industry: 'Healthcare',
+    readTime: '9 min read',
+  },
+  {
+    type: 'Guide',
+    title: 'The complete guide to QR code ordering for restaurants',
+    href: '/insights/guides/qr-code-ordering-restaurants/',
+    industry: 'Restaurants',
+    readTime: '11 min read',
+  },
+  {
+    type: 'Blog',
+    title: 'Why 45% of new gym members quit, and how to keep them',
+    href: '/insights/blog/gym-member-retention/',
+    industry: 'Fitness',
+    readTime: '7 min read',
+  },
 ];
 
 export const FINAL_CTA = {

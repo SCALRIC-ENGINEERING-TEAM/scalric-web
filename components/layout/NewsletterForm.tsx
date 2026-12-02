@@ -5,7 +5,8 @@ import { ArrowRight, Check } from 'lucide-react';
 import { submitLead } from '@/lib/api-client/leads';
 import type { CountryCode } from '@/lib/countries';
 
-type State = { status: 'idle' | 'sending' } | { status: 'done' } | { status: 'error'; message: string };
+type State =
+  { status: 'idle' | 'sending' } | { status: 'done' } | { status: 'error'; message: string };
 
 export function NewsletterForm({ country }: { country: CountryCode }) {
   const [state, setState] = useState<State>({ status: 'idle' });
@@ -28,7 +29,10 @@ export function NewsletterForm({ country }: { country: CountryCode }) {
 
   if (state.status === 'done') {
     return (
-      <p role="status" className="flex items-center gap-2 rounded-lg bg-saas/10 px-4 py-3 text-sm font-semibold text-[#116b60]">
+      <p
+        role="status"
+        className="flex items-center gap-2 rounded-lg bg-saas/10 px-4 py-3 text-sm font-semibold text-[#116b60]"
+      >
         <Check aria-hidden className="size-4" /> Thanks. Check your inbox to confirm.
       </p>
     );
@@ -50,7 +54,13 @@ export function NewsletterForm({ country }: { country: CountryCode }) {
           className="min-w-0 flex-1 px-3.5 py-3 text-sm text-ink-950 placeholder:text-ink-500 focus:outline-none"
         />
         {/* Honeypot. Hidden from people and assistive tech. */}
-        <input name="company_website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+        <input
+          name="company_website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden
+          className="hidden"
+        />
         <button
           type="submit"
           disabled={state.status === 'sending'}

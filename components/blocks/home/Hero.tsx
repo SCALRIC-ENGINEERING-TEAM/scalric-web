@@ -24,7 +24,10 @@ export function Hero({ country }: { country: CountryCode }) {
   ];
 
   return (
-    <section aria-labelledby="home-h1" className="relative isolate overflow-hidden bg-ink-950 text-white">
+    <section
+      aria-labelledby="home-h1"
+      className="relative isolate overflow-hidden bg-ink-950 text-white"
+    >
       <HeroVideo />
       {/* Strong navy wash keeps the subhead above 4.5:1 contrast over the video. */}
       <div
@@ -50,9 +53,16 @@ export function Hero({ country }: { country: CountryCode }) {
             >
               {HERO.h1}
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">{HERO.sub}</p>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
+              {HERO.sub}
+            </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <LinkButton href={localHref(country, CTA.demo.href)} size="lg" arrow className="sm:h-14 sm:px-7">
+              <LinkButton
+                href={localHref(country, CTA.demo.href)}
+                size="lg"
+                arrow
+                className="sm:h-14 sm:px-7"
+              >
                 {CTA.demo.label}
               </LinkButton>
               <LinkButton
@@ -65,14 +75,19 @@ export function Hero({ country }: { country: CountryCode }) {
               </LinkButton>
             </div>
           </div>
-
         </div>
 
         <dl className="mt-10 grid grid-cols-3 border-t border-white/25 pt-6 lg:mt-12 lg:pt-8">
           {stats.map((s, i) => (
-            <div key={s.label} className={`${i > 0 ? 'border-l border-white/25 pl-4 sm:pl-8' : ''} ${i < 2 ? 'pr-2' : ''}`}>
+            <div
+              key={s.label}
+              className={`${i > 0 ? 'border-l border-white/25 pl-4 sm:pl-8' : ''} ${i < 2 ? 'pr-2' : ''}`}
+            >
               <dd className="text-3xl font-semibold leading-none tabular-nums text-white sm:text-5xl">
-                <Link href={s.href.startsWith('#') ? s.href : localHref(country, s.href)} className="hover:text-brand-100">
+                <Link
+                  href={s.href.startsWith('#') ? s.href : localHref(country, s.href)}
+                  className="hover:text-brand-100"
+                >
                   {s.value}
                 </Link>
               </dd>

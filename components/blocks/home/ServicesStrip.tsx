@@ -15,8 +15,18 @@ export function ServicesStrip({ country }: { country: CountryCode }) {
     <section aria-labelledby="services-h2" className="bg-surface py-20 lg:py-24">
       <Container>
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <SectionHeading id="services-h2" eyebrow="Services and consultancy" title={SERVICES_STRIP.heading} intro={SERVICES_STRIP.intro} />
-          <LinkButton href={localHref(country, SERVICES_STRIP.cta.href)} variant="outline" arrow className="self-start lg:self-auto">
+          <SectionHeading
+            id="services-h2"
+            eyebrow="Services and consultancy"
+            title={SERVICES_STRIP.heading}
+            intro={SERVICES_STRIP.intro}
+          />
+          <LinkButton
+            href={localHref(country, SERVICES_STRIP.cta.href)}
+            variant="outline"
+            arrow
+            className="self-start lg:self-auto"
+          >
             {SERVICES_STRIP.cta.label}
           </LinkButton>
         </div>
@@ -24,12 +34,18 @@ export function ServicesStrip({ country }: { country: CountryCode }) {
           {SERVICES_STRIP.cards.map((c) => {
             const Icon = ICONS[c.icon];
             return (
-              <li key={c.title} className="group relative rounded-2xl border border-line bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-card">
+              <li
+                key={c.title}
+                className="group relative rounded-2xl border border-line bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-card"
+              >
                 <span className="grid size-11 place-items-center rounded-lg bg-brand-50 text-brand-600">
                   <Icon aria-hidden className="size-5" />
                 </span>
                 <h3 className="mt-4 text-xl">
-                  <Link href={localHref(country, c.href)} className="after:absolute after:inset-0 after:content-[''] hover:text-brand-700">
+                  <Link
+                    href={localHref(country, c.href)}
+                    className="after:absolute after:inset-0 after:content-[''] hover:text-brand-700"
+                  >
                     {c.title}
                   </Link>
                 </h3>

@@ -1,5 +1,11 @@
 import type { Metadata } from 'next';
-import { COUNTRIES, COUNTRY_CODES, DEFAULT_COUNTRY, countryPath, type CountryCode } from '@/lib/countries';
+import {
+  COUNTRIES,
+  COUNTRY_CODES,
+  DEFAULT_COUNTRY,
+  countryPath,
+  type CountryCode,
+} from '@/lib/countries';
 import { SITE } from '@/lib/site/config';
 
 interface BuildMetadataInput {

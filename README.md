@@ -1,40 +1,105 @@
 # scalric-web
 
-Public website frontend for Scalric: pages, templates, SEO and ad landing pages.
+Public website for **Scalric**: SaaS and AI-native software for clinics, studios, gyms, hotels, trades and restaurants. Served in the **United States** (root), **United Kingdom** (`/uk/`), **Australia** (`/au/`) and **India** (`/in/`).
 
-- **Stack:** Next.js (App Router), TypeScript, React Server Components, Tailwind CSS with design tokens, Radix UI, Storybook
-- **Rendering:** static generation with on-demand revalidation (webhook from `scalric-api`)
-- **Deploys to:** Vercel, behind Cloudflare
-- **Talks to:** reads published data only from `scalric-api` (`/v1/public/*`) via `@scalric/api-client`
+> Private repository. All rights reserved. See [LICENSE](LICENSE).
 
-## Structure
+## Stack
 
+| Area      | Choice                                                       |
+| --------- | ------------------------------------------------------------ |
+| Framework | Next.js 16 (App Router), React 19, React Server Components   |
+| Language  | TypeScript 6 (strict)                                        |
+| Styling   | Tailwind CSS 4 with design tokens in `app/globals.css`       |
+| Icons     | lucide-react                                                 |
+| Quality   | ESLint 9, Prettier 3, `tsc --noEmit`, GitHub Actions CI      |
+| Hosting   | Vercel (frontend), Cloudflare in front                       |
+| Data      | Reads published content from `scalric-api` (Supabase-backed) |
+
+## Requirements
+
+- Node.js **22** or newer (see `.nvmrc`)
+- npm 10 or newer
+
+## Getting started
+
+```bash
+nvm use                      # picks Node 22 from .nvmrc
+npm ci                       # install exact locked dependencies
+cp .env.example .env.local   # then fill in values (never commit .env.local)
+npm run dev                  # http://localhost:3000
 ```
+
+## Scripts
+
+| Command                | What it does                                             |
+| ---------------------- | -------------------------------------------------------- |
+| `npm run dev`          | Start the dev server                                     |
+| `npm run build`        | Production build                                         |
+| `npm start`            | Serve the production build                               |
+| `npm run lint`         | ESLint (must be clean)                                   |
+| `npm run lint:fix`     | ESLint with automatic fixes                              |
+| `npm run typecheck`    | TypeScript check, no output                              |
+| `npm run format`       | Format everything with Prettier                          |
+| `npm run format:check` | Verify formatting (used by CI)                           |
+| `npm run validate`     | Lint, typecheck, format check and build: run before a PR |
+
+## Environment variables
+
+All variables are documented in [`.env.example`](.env.example). Only `.env.example` is committed. Staging and production values live in Vercel project settings, never in the repository.
+
+## Project structure
+
+```text
 app/
-  [country]/                    us (rewritten to root), uk, au, in  (/ae/ later)
-    layout.tsx                  nav, footer, country config, consent banner
-    page.tsx                    home
-    products/[industry]/[product]/
-    industries/[industry]/[vertical]/
-    services/[service]/
-    pricing/
-    insights/[type]/[slug]/
-    careers/[role]/
-    lp/[campaign]/              ad landing pages (noindex)
-    [...slug]/                  generic pages from the database
-  api/revalidate/route.ts       signed webhook receiver from scalric-api
-  sitemap.ts  robots.ts  not-found.tsx
-components/  blocks/ ui/ seo/ tracking/
-lib/         api-client/ metadata/ schema/ countries/
-middleware.ts                   redirects, canonical host, country rewrite
+  [country]/                 us (served at the root), uk, au, in
+    layout.tsx               html lang, header, footer, cookie notice, consent defaults
+    page.tsx                 home page (12 blocks)
+  globals.css                design tokens (colour, type, spacing) in one place
+components/
+  blocks/home/               one file per home page block
+  layout/                    header, mega-menus, mobile drawer, footer, banners, cookie notice
+  seo/                       JSON-LD helper
+  ui/                        buttons, badges, headings, icons, container
+lib/
+  analytics/                 data-layer events (nav_click)
+  api-client/                typed calls to scalric-api
+  consent/                   cookie consent and Consent Mode v2
+  countries/                 country config and path helpers
+  hooks/                     small shared React hooks
+  metadata/                  canonical, hreflang, Open Graph builder
+  schema/                    JSON-LD builders
+  site/                      catalogue, navigation and page content data
+public/
+  brand/  images/  video/    logos, photography and hero video
+docs/                        architecture and branching guides
+.github/                     CI, templates, code owners, Dependabot
 ```
 
-## Rules
+## How the site is organised
 
-- URLs come from database records: lowercase, hyphens, trailing slash, max 4 levels.
-- One H1 per page; title 50–60 chars; meta description 120–158 chars; self-canonical + hreflang (en-us, en-gb, en-au, en-in, x-default).
-- No IP redirects — dismissible country banner + cookie only.
-- Links are real `<a href>` (`next/link`).
-- Release gates: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, ~150 KB JS/page, Lighthouse mobile ≥ 95, WCAG 2.2 AA.
+- **Data-driven.** Menus, cards and hubs read from `lib/site/catalog.ts` and `lib/site/navigation.ts`. Adding a product or industry is a data entry, not a new page design.
+- **Countries.** `next.config.ts` rewrites root URLs to `/us/…` internally and redirects `/us/…` back to the clean root URL. Each country has its own canonical URL and `hreflang` set, with `x-default` pointing at the US page. There is no automatic redirect by IP.
+- **SEO.** One `<h1>` per page, titles 50 to 60 characters, meta descriptions 120 to 158, JSON-LD generated per page type, all links are real `<a href>` elements.
+- **Privacy.** Non-essential cookies stay off until the visitor chooses. Consent Mode v2 defaults to denied before any tag loads.
+- **Accessibility.** WCAG 2.2 AA target: keyboard navigation, visible focus, reduced-motion support, pause control on moving content.
 
-See `../Scalric_Website_Technical_Specification.pdf` and the Segment 4 blueprint.
+## Branches and releases
+
+| Branch        | Purpose                                          |
+| ------------- | ------------------------------------------------ |
+| `main`        | Production. Protected. Deploys to production     |
+| `staging`     | Pre-production testing. Password protected       |
+| `development` | Integration of finished work                     |
+| `kaif-dev`    | Personal working branch                          |
+| `version/3`   | Long-lived line for version 3 releases and fixes |
+
+Work flows `kaif-dev → development → staging → main`. Full rules are in [docs/BRANCHING.md](docs/BRANCHING.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Branching and release flow](docs/BRANCHING.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Changelog](CHANGELOG.md)

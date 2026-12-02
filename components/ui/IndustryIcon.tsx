@@ -1,4 +1,12 @@
-import { Dumbbell, GraduationCap, HeartPulse, House, Plane, UtensilsCrossed, type LucideProps } from 'lucide-react';
+import {
+  Dumbbell,
+  GraduationCap,
+  HeartPulse,
+  House,
+  Plane,
+  UtensilsCrossed,
+  type LucideProps,
+} from 'lucide-react';
 import type { Industry } from '@/lib/site/catalog';
 
 const ICONS = {

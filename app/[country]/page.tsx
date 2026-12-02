@@ -22,7 +22,12 @@ type Props = { params: Promise<{ country: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { country } = await params;
   if (!isCountryCode(country)) return {};
-  return buildMetadata({ country, path: '/', title: HOME_SEO.title, description: HOME_SEO.description });
+  return buildMetadata({
+    country,
+    path: '/',
+    title: HOME_SEO.title,
+    description: HOME_SEO.description,
+  });
 }
 
 /** Home: 12 blocks per the Segment 4 blueprint. Header and footer come from the layout; the stats row lives in the hero. */

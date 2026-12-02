@@ -20,10 +20,19 @@ const BARS = [0.5, 0.9, 0.6, 1, 0.7, 0.95, 0.55, 0.8, 0.45];
  */
 export function Flagship({ country }: { country: CountryCode }) {
   return (
-    <section aria-labelledby="scribe-h2" className="relative isolate overflow-hidden bg-ink-950 py-20 text-white lg:py-28">
+    <section
+      aria-labelledby="scribe-h2"
+      className="relative isolate overflow-hidden bg-ink-950 py-20 text-white lg:py-28"
+    >
       {/* Atmosphere: soft brand glows and a fine grid, no hard shapes. */}
-      <div aria-hidden className="absolute -left-40 top-0 -z-10 size-[34rem] rounded-full bg-brand-600/25 blur-[120px]" />
-      <div aria-hidden className="absolute -right-32 bottom-0 -z-10 size-[30rem] rounded-full bg-saas/20 blur-[120px]" />
+      <div
+        aria-hidden
+        className="absolute -left-40 top-0 -z-10 size-[34rem] rounded-full bg-brand-600/25 blur-[120px]"
+      />
+      <div
+        aria-hidden
+        className="absolute -right-32 bottom-0 -z-10 size-[30rem] rounded-full bg-saas/20 blur-[120px]"
+      />
       <div
         aria-hidden
         className="absolute inset-0 -z-10 opacity-[0.07] [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
@@ -32,11 +41,18 @@ export function Flagship({ country }: { country: CountryCode }) {
       <Container className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-brand-100">
-            <span aria-hidden className="size-1.5 rounded-full bg-saas shadow-[0_0_0_4px_rgb(31_158_143/0.25)]" />
+            <span
+              aria-hidden
+              className="size-1.5 rounded-full bg-saas shadow-[0_0_0_4px_rgb(31_158_143/0.25)]"
+            />
             {FLAGSHIP.eyebrow}
           </p>
-          <h2 id="scribe-h2" className="mt-6 text-4xl font-extrabold leading-[1.1] !text-white sm:text-5xl">
-            AI Scribe: finish your charting <span className="text-brand-100">in the room</span>, not after hours
+          <h2
+            id="scribe-h2"
+            className="mt-6 text-4xl font-extrabold leading-[1.1] !text-white sm:text-5xl"
+          >
+            AI Scribe: finish your charting <span className="text-brand-100">in the room</span>, not
+            after hours
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">{FLAGSHIP.sub}</p>
 
@@ -58,10 +74,21 @@ export function Flagship({ country }: { country: CountryCode }) {
           </ul>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <LinkButton href={localHref(country, FLAGSHIP.cta.href)} variant="light" size="lg" arrow className="sm:h-14 sm:px-7">
+            <LinkButton
+              href={localHref(country, FLAGSHIP.cta.href)}
+              variant="light"
+              size="lg"
+              arrow
+              className="sm:h-14 sm:px-7"
+            >
               {FLAGSHIP.cta.label}
             </LinkButton>
-            <LinkButton href={localHref(country, FLAGSHIP.secondary.href)} variant="text" arrow className="!text-white hover:!text-brand-100">
+            <LinkButton
+              href={localHref(country, FLAGSHIP.secondary.href)}
+              variant="text"
+              arrow
+              className="!text-white hover:!text-brand-100"
+            >
               {FLAGSHIP.secondary.label}
             </LinkButton>
           </div>
@@ -80,16 +107,24 @@ export function Flagship({ country }: { country: CountryCode }) {
               sizes="(min-width: 1024px) 40vw, 90vw"
               className="object-cover object-[70%_40%]"
             />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-950/55 via-transparent to-ink-950/20" />
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-gradient-to-t from-ink-950/55 via-transparent to-ink-950/20"
+            />
 
             {/* Listening pill: over the blurred background, top-left */}
-            <div aria-hidden className="absolute left-4 top-4 flex items-center gap-3 rounded-full border border-white/40 bg-white/85 py-2 pl-2.5 pr-4 text-ink-950 shadow-lg backdrop-blur sm:left-6 sm:top-6">
+            <div
+              aria-hidden
+              className="absolute left-4 top-4 flex items-center gap-3 rounded-full border border-white/40 bg-white/85 py-2 pl-2.5 pr-4 text-ink-950 shadow-lg backdrop-blur sm:left-6 sm:top-6"
+            >
               <span className="grid size-8 place-items-center rounded-full bg-brand-600 text-white">
                 <Mic className="size-4" />
               </span>
               <span className="leading-tight">
                 <span className="block text-xs font-bold">AI Scribe is listening</span>
-                <span className="block text-[0.7rem] font-medium tabular-nums text-ink-500">04:12</span>
+                <span className="block text-[0.7rem] font-medium tabular-nums text-ink-500">
+                  04:12
+                </span>
               </span>
               <span className="flex h-6 items-center gap-[3px]">
                 {BARS.map((h, i) => (
@@ -111,7 +146,9 @@ export function Flagship({ country }: { country: CountryCode }) {
                 <span className="flex items-center gap-2 text-xs font-bold">
                   <FileText className="size-4 text-brand-600" /> Visit note
                 </span>
-                <span className="rounded-full bg-saas/12 px-2.5 py-0.5 text-[0.65rem] font-bold text-[#116b60]">Draft ready</span>
+                <span className="rounded-full bg-saas/12 px-2.5 py-0.5 text-[0.65rem] font-bold text-[#116b60]">
+                  Draft ready
+                </span>
               </div>
               <dl className="space-y-2 text-[0.78rem] leading-snug">
                 {[
@@ -126,14 +163,18 @@ export function Flagship({ country }: { country: CountryCode }) {
                 ))}
               </dl>
               <div className="mt-3.5 flex items-center gap-2">
-                <span className="grid h-8 flex-1 place-items-center rounded-lg border border-line text-xs font-bold">Edit</span>
+                <span className="grid h-8 flex-1 place-items-center rounded-lg border border-line text-xs font-bold">
+                  Edit
+                </span>
                 <span className="flex h-8 flex-[1.4] items-center justify-center gap-1.5 rounded-lg bg-brand-600 text-xs font-bold text-white">
                   <Check className="size-3.5" /> Sign and save
                 </span>
               </div>
             </div>
           </div>
-          <figcaption className="mt-3 text-center text-xs text-white/50">Illustrative example. You review and sign every note.</figcaption>
+          <figcaption className="mt-3 text-center text-xs text-white/50">
+            Illustrative example. You review and sign every note.
+          </figcaption>
         </figure>
       </Container>
     </section>

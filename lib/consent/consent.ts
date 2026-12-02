@@ -13,6 +13,18 @@ export interface Consent {
   marketing: boolean;
 }
 
+/** Raw stored value (`v1.a1.m0`), or '' when the visitor has not chosen yet. For useSyncExternalStore. */
+export function readConsentRaw(): string {
+  if (typeof document === 'undefined') return '';
+  const m = document.cookie.match(new RegExp(`(?:^|; )${CONSENT_COOKIE}=(v1\.a[01]\.m[01])`));
+  return m ? m[1]! : '';
+}
+
+export function subscribeConsent(onChange: () => void) {
+  window.addEventListener('scalric:consent-updated', onChange);
+  return () => window.removeEventListener('scalric:consent-updated', onChange);
+}
+
 export function readConsent(): Consent | null {
   if (typeof document === 'undefined') return null;
   const m = document.cookie.match(new RegExp(`(?:^|; )${CONSENT_COOKIE}=v1\.a([01])\.m([01])`));

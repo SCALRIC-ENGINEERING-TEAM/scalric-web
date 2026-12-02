@@ -25,18 +25,24 @@ const CLOSE_DELAY = 250;
  * - A dimmed overlay sits behind an open menu; clicking it closes the menu.
  */
 export function Header({ country }: { country: CountryCode }) {
-  const [openId, setOpenId] = useState<string | null>(null);
-  const [drawer, setDrawer] = useState(false);
+  const pathname = stripCountry(usePathname());
+  // A menu or the drawer counts as open only on the page it was opened on, so navigating
+  // closes both with no effect needed.
+  const [openState, setOpenState] = useState<{ id: string; path: string } | null>(null);
+  const [drawerPath, setDrawerPath] = useState<string | null>(null);
+  const openId = openState?.path === pathname ? openState.id : null;
+  const drawer = drawerPath === pathname;
+  const setOpenId = (id: string | null) => setOpenState(id ? { id, path: pathname } : null);
+  const setDrawer = (v: boolean) => setDrawerPath(v ? pathname : null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const barRef = useRef<HTMLDivElement>(null);
   const triggers = useRef<Record<string, HTMLButtonElement | null>>({});
-  const pathname = stripCountry(usePathname());
 
-  const close = useCallback(() => setOpenId(null), []);
-  const openNow = useCallback((id: string) => {
+  const close = useCallback(() => setOpenState(null), []);
+  const openNow = (id: string) => {
     clearTimeout(timer.current);
     setOpenId(id);
-  }, []);
+  };
   /** Open after a short delay, or instantly when another menu is already open. */
   const openIntent = (id: string) => {
     clearTimeout(timer.current);
@@ -48,7 +54,6 @@ export function Header({ country }: { country: CountryCode }) {
     timer.current = setTimeout(close, CLOSE_DELAY);
   };
 
-  useEffect(() => close(), [pathname, close]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || !openId) return;
@@ -221,7 +226,7 @@ export function Header({ country }: { country: CountryCode }) {
               type="button"
               aria-label={drawer ? 'Close menu' : 'Open menu'}
               aria-expanded={drawer}
-              onClick={() => setDrawer((v) => !v)}
+              onClick={() => setDrawer(!drawer)}
               className="grid size-10 place-items-center rounded-lg text-ink-950 hover:bg-surface lg:hidden"
             >
               {drawer ? (
@@ -244,7 +249,7 @@ export function Header({ country }: { country: CountryCode }) {
       </header>
 
       {/* Outside <header>: its backdrop blur would otherwise become the containing block for this fixed drawer. */}
-      <MobileDrawer country={country} open={drawer} onClose={() => setDrawer(false)} />
+      <MobileDrawer country={country} open={drawer} />
     </>
   );
 }

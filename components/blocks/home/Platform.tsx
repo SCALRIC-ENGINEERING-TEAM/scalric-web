@@ -7,7 +7,12 @@ export function Platform() {
   return (
     <section aria-labelledby="platform-h2" className="bg-surface py-20 lg:py-24">
       <Container className="grid items-center gap-12 lg:grid-cols-2">
-        <SectionHeading id="platform-h2" eyebrow="One platform" title={PLATFORM.heading} intro={PLATFORM.intro} />
+        <SectionHeading
+          id="platform-h2"
+          eyebrow="One platform"
+          title={PLATFORM.heading}
+          intro={PLATFORM.intro}
+        />
         <ol className="space-y-3" aria-label="How the layers stack">
           {PLATFORM.layers.map((l, i) => (
             <li
@@ -20,8 +25,14 @@ export function Platform() {
                     : 'border-line bg-white'
               }`}
             >
-              <h3 className={`text-lg ${i === PLATFORM.layers.length - 1 ? '!text-white' : ''}`}>{l.title}</h3>
-              <p className={`mt-1 text-[0.95rem] ${i === PLATFORM.layers.length - 1 ? 'text-white/75' : 'text-ink-500'}`}>{l.text}</p>
+              <h3 className={`text-lg ${i === PLATFORM.layers.length - 1 ? '!text-white' : ''}`}>
+                {l.title}
+              </h3>
+              <p
+                className={`mt-1 text-[0.95rem] ${i === PLATFORM.layers.length - 1 ? 'text-white/75' : 'text-ink-500'}`}
+              >
+                {l.text}
+              </p>
             </li>
           ))}
         </ol>

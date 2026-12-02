@@ -36,12 +36,23 @@ export function Footer({ country }: { country: CountryCode }) {
     <footer aria-label="Site footer" className="bg-ink-950 text-white">
       {/* 1 + 2: call to action over imagery, with the link panel rising from the bottom */}
       <div className="relative isolate overflow-hidden">
-        <Image src="/video/hero-home-poster.webp" alt="" fill sizes="100vw" className="-z-20 object-cover" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(10_19_38/0.9)_0%,rgb(17_85_217/0.55)_100%)]" />
+        <Image
+          src="/video/hero-home-poster.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(10_19_38/0.9)_0%,rgb(17_85_217/0.55)_100%)]"
+        />
 
         <div className="mx-auto max-w-3xl px-4 pb-16 pt-20 text-center sm:pb-20 sm:pt-28">
           <h2 className="text-3xl font-extrabold !text-white sm:text-5xl">{FINAL_CTA.title}</h2>
-          <p className="mx-auto mt-4 max-w-xl text-base text-white/85 sm:text-lg">{FINAL_CTA.text}</p>
+          <p className="mx-auto mt-4 max-w-xl text-base text-white/85 sm:text-lg">
+            {FINAL_CTA.text}
+          </p>
           <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <LinkButton href={L(CTA.demo.href)} size="lg" arrow>
               {CTA.demo.label}
@@ -52,7 +63,10 @@ export function Footer({ country }: { country: CountryCode }) {
           </div>
           <p className="mt-5 text-sm text-white/70">
             Prefer to talk first?{' '}
-            <Link href={L(CTA.expert.href)} className="font-semibold text-white underline underline-offset-2">
+            <Link
+              href={L(CTA.expert.href)}
+              className="font-semibold text-white underline underline-offset-2"
+            >
               Talk to an expert
             </Link>
           </p>
@@ -64,8 +78,8 @@ export function Footer({ country }: { country: CountryCode }) {
               <div>
                 <Logo country={country} />
                 <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-500">
-                  SaaS and AI-native software for clinics, studios, gyms, hotels, trades and restaurants in the United
-                  States, United Kingdom, Australia and India.
+                  SaaS and AI-native software for clinics, studios, gyms, hotels, trades and
+                  restaurants in the United States, United Kingdom, Australia and India.
                 </p>
                 <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-xs font-bold text-ink-700">
                   <span aria-hidden className="size-1.5 rounded-full bg-saas" />
@@ -73,20 +87,31 @@ export function Footer({ country }: { country: CountryCode }) {
                 </p>
                 <p className="mt-3 text-xs leading-relaxed text-ink-500">
                   {c.complianceLabel}. Compliance claims are confirmed per product.{' '}
-                  <Link href={L('/company/trust-security/')} className="font-semibold text-brand-700 underline">
+                  <Link
+                    href={L('/company/trust-security/')}
+                    className="font-semibold text-brand-700 underline"
+                  >
                     Trust and security
                   </Link>
                 </p>
               </div>
 
-              <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 xl:grid-cols-5">
+              <nav
+                aria-label="Footer"
+                className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 xl:grid-cols-5"
+              >
                 {FOOTER_COLUMNS.map((col) => (
                   <div key={col.title}>
-                    <h3 className="text-[0.7rem] font-extrabold uppercase tracking-[0.12em] !text-ink-950">{col.title}</h3>
+                    <h3 className="text-[0.7rem] font-extrabold uppercase tracking-[0.12em] !text-ink-950">
+                      {col.title}
+                    </h3>
                     <ul className="mt-4 space-y-2.5">
                       {col.links.map((l) => (
                         <li key={l.href + l.label}>
-                          <Link href={L(l.href)} className="text-[0.82rem] leading-snug text-ink-500 hover:text-brand-700 hover:underline">
+                          <Link
+                            href={L(l.href)}
+                            className="text-[0.82rem] leading-snug text-ink-500 hover:text-brand-700 hover:underline"
+                          >
                             {l.label}
                           </Link>
                         </li>
@@ -99,7 +124,9 @@ export function Footer({ country }: { country: CountryCode }) {
 
             <div className="mt-12 grid gap-6 border-t border-line pt-8 lg:grid-cols-[1fr_minmax(0,26rem)] lg:items-center">
               <div>
-                <h3 className="text-base font-extrabold !text-ink-950">Product updates, guides and industry benchmarks</h3>
+                <h3 className="text-base font-extrabold !text-ink-950">
+                  Product updates, guides and industry benchmarks
+                </h3>
                 <p className="mt-1 text-sm text-ink-500">
                   One short email when we have something worth reading. Unsubscribe any time.{' '}
                   <Link href={L('/legal/privacy/')} className="underline hover:text-brand-700">
@@ -153,7 +180,9 @@ export function Footer({ country }: { country: CountryCode }) {
                 </li>
               ))}
             </ul>
-            <div id="country-switcher"><CountrySwitcher country={country} tone="dark" dropUp /></div>
+            <div id="country-switcher">
+              <CountrySwitcher country={country} tone="dark" dropUp />
+            </div>
             <a
               href="#main"
               aria-label="Back to top"

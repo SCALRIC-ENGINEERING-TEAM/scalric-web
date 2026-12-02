@@ -6,8 +6,10 @@ type Variant = 'primary' | 'outline' | 'outline-brand' | 'light' | 'outline-ligh
 type Size = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-brand-600 text-white shadow-[0_1px_2px_rgb(17_85_217/0.35)] hover:bg-brand-700 active:bg-brand-700/90',
-  'outline-brand': 'border border-brand-600/40 bg-white text-brand-700 hover:border-brand-600 hover:bg-brand-50',
+  primary:
+    'bg-brand-600 text-white shadow-[0_1px_2px_rgb(17_85_217/0.35)] hover:bg-brand-700 active:bg-brand-700/90',
+  'outline-brand':
+    'border border-brand-600/40 bg-white text-brand-700 hover:border-brand-600 hover:bg-brand-50',
   outline: 'border border-ink-900 text-ink-950 bg-white hover:bg-surface',
   light: 'bg-white text-ink-950 hover:bg-brand-50',
   'outline-light': 'border border-white/60 text-white hover:bg-white/10',
@@ -27,7 +29,14 @@ interface Props extends Omit<ComponentProps<typeof Link>, 'className'> {
 }
 
 /** Real <a href> via next/link: crawlers can follow every CTA. */
-export function LinkButton({ variant = 'primary', size = 'md', arrow = false, className = '', children, ...rest }: Props) {
+export function LinkButton({
+  variant = 'primary',
+  size = 'md',
+  arrow = false,
+  className = '',
+  children,
+  ...rest
+}: Props) {
   const base =
     'inline-flex items-center justify-center gap-2 rounded-lg font-semibold whitespace-nowrap transition-colors duration-150';
   const sizing = variant === 'text' ? '' : SIZES[size];
