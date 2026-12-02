@@ -63,12 +63,12 @@ export const SERVICES_ADVISE: NavLink[] = [
     description: 'A practical AI plan for a small team',
   },
   {
-    label: 'Integration and data migration',
+    label: 'Integration and migration',
     href: '/services/software-integration/',
     description: 'Connect your systems and move data safely',
   },
   {
-    label: 'Digital transformation consultancy',
+    label: 'Digital transformation',
     href: '/services/digital-transformation/',
     description: 'Modernise how your business runs, step by step',
   },

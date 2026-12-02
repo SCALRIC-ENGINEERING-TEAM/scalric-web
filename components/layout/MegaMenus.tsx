@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowRight, BookOpen, FileText } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import {
   INDUSTRIES,
   aiOf,
@@ -21,18 +21,22 @@ import { CTA } from '@/lib/site/navigation';
 import type { CountryCode } from '@/lib/countries';
 
 /*
- * One system for all seven menus (CNCF pattern):
- *  - header: small, widely letter-spaced caps
- *  - row: 80px tall, bold 20px title + 14px description, all dark; blue on hover and focus
- *  - dividers: full height, 24px of space either side
+ * One system for all seven menus. Two panel types (see Header.tsx):
+ *  - mega (Products, Industries): aligned to the nav container
+ *  - flyout (everything else): hangs from its own nav item, 24rem or 40rem wide
+ * Inside a panel:
+ *  - header: 12px caps, 0.08em tracking, 16px above the first row
+ *  - row: fixed 72px, 18px semibold title (one line) + 14px description (max 2 lines)
+ *  - dividers: full height, 24px of space either side (48px column gap)
  *  - optional right zone "Featured reads": horizontal cards after a divider
  *  - bar: equal cells at the bottom
  * Header text and row text start at the same x, so every column lines up.
  */
 const PANEL =
-  'overflow-hidden rounded-b-2xl border border-t-0 border-line bg-white shadow-[0_28px_56px_-24px_rgb(20_33_61/0.4)]';
+  'overflow-hidden rounded-b-xl border border-line bg-white shadow-[0_16px_32px_rgb(16_24_40/0.12)]';
+// 12px caps, 0.08em tracking, 16px of space before the first row.
 const HEADER =
-  'flex h-10 items-center text-xs font-semibold uppercase tracking-[0.2em] text-ink-500';
+  'mb-4 flex h-4 items-center text-xs font-medium uppercase tracking-[0.08em] text-ink-500';
 
 interface MenuProps {
   country: CountryCode;
@@ -70,27 +74,31 @@ function Row({
         onNavigate();
       }}
       aria-current={active ? 'true' : undefined}
-      className={`group relative -mx-3 flex h-20 items-center rounded-lg px-3 transition-colors hover:bg-surface focus-visible:bg-surface ${
+      className={`group relative -mx-3 flex h-[72px] items-center rounded-lg px-3 transition-colors hover:bg-surface focus-visible:bg-surface ${
         active ? 'bg-brand-50 hover:bg-brand-50' : ''
       }`}
     >
-      <span className="min-w-0 flex-1 pr-6">
+      <span className={`min-w-0 flex-1 ${arrow ? 'pr-6' : ''}`}>
         <span
-          className={`block text-xl font-bold leading-tight group-hover:text-brand-700 group-focus-visible:text-brand-700 ${
+          className={`block truncate text-lg font-semibold leading-snug group-hover:text-brand-700 group-focus-visible:text-brand-700 ${
             active ? 'text-brand-700' : 'text-ink-950'
           }`}
         >
           {title}
         </span>
         {desc && (
-          <span className="mt-1 line-clamp-2 block text-sm leading-snug text-ink-700">{desc}</span>
+          <span className="line-clamp-2 block text-sm font-normal leading-snug text-ink-700">
+            {desc}
+          </span>
         )}
       </span>
       {/* Arrow only on the active row, absolutely placed so it never changes the text width. */}
-      {arrow && active && (
+      {arrow && (
         <ArrowRight
           aria-hidden
-          className="absolute right-3 top-1/2 size-4 -translate-y-1/2 text-brand-700"
+          className={`absolute right-3 top-1/2 size-4 -translate-y-1/2 text-brand-700 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 ${
+            active ? 'opacity-100' : 'opacity-0'
+          }`}
         />
       )}
     </Link>
@@ -115,7 +123,7 @@ function ViewAll({
         trackNavClick({ menu, label, href });
         onNavigate();
       }}
-      className="mt-1 inline-flex h-11 items-center gap-1.5 text-sm font-bold text-ink-950 hover:text-brand-700 focus-visible:text-brand-700"
+      className="mt-1 inline-flex h-11 items-center gap-1.5 text-sm font-semibold text-ink-950 hover:text-brand-700 focus-visible:text-brand-700"
     >
       {label} <ArrowRight aria-hidden className="size-4" />
     </Link>
@@ -146,7 +154,7 @@ function Bar({
             trackNavClick({ menu, label: l.label, href: l.href });
             onNavigate();
           }}
-          className="flex h-14 items-center justify-center text-sm font-bold text-ink-950 hover:bg-white hover:text-brand-700 focus-visible:bg-white focus-visible:text-brand-700"
+          className="flex h-14 items-center justify-center text-sm font-semibold text-ink-950 hover:bg-white hover:text-brand-700 focus-visible:bg-white focus-visible:text-brand-700"
         >
           {l.label}
         </Link>
@@ -162,11 +170,10 @@ function Bar({
 function FeaturedReads({ country, menu, onNavigate }: MenuProps & { menu: string }) {
   if (LATEST_INSIGHTS.length === 0) return null;
   return (
-    <div className="border-l border-line pb-4 pl-6">
+    <div className="border-l border-line pb-6 pl-6">
       <p className={HEADER}>Featured reads</p>
       <ul className="space-y-3">
         {LATEST_INSIGHTS.slice(0, 3).map((a) => {
-          const Icon = a.type === 'Guide' ? BookOpen : FileText;
           return (
             <li key={a.href}>
               <Link
@@ -177,24 +184,23 @@ function FeaturedReads({ country, menu, onNavigate }: MenuProps & { menu: string
                 }}
                 className="group flex gap-3 rounded-lg border border-line bg-white p-2.5 transition hover:border-brand-600/40 hover:shadow-sm focus-visible:border-brand-600/40"
               >
-                <span
-                  aria-hidden
-                  className={`grid h-[4.75rem] w-24 shrink-0 place-items-center rounded-md text-white ${
-                    a.type === 'Guide'
-                      ? 'bg-gradient-to-br from-brand-600 to-ink-900'
-                      : 'bg-gradient-to-br from-saas to-ink-900'
-                  }`}
-                >
-                  <Icon className="size-7 opacity-90" strokeWidth={1.5} />
-                </span>
+                {/* eslint-disable-next-line @next/next/no-img-element -- local SVG cover art, nothing to optimise */}
+                <img
+                  src={a.image}
+                  alt=""
+                  width={96}
+                  height={76}
+                  loading="lazy"
+                  className="h-[4.75rem] w-24 shrink-0 rounded-md object-cover"
+                />
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-ink-500">
+                  <span className="text-[0.62rem] font-medium uppercase tracking-[0.16em] text-ink-500">
                     {a.type} · {a.industry}
                   </span>
-                  <span className="mt-1 line-clamp-3 text-sm font-bold leading-snug text-ink-950 group-hover:text-brand-700">
+                  <span className="mt-1 line-clamp-3 text-sm font-semibold leading-snug text-ink-950 group-hover:text-brand-700">
                     {a.title}
                   </span>
-                  <span className="mt-auto pt-1.5 text-xs font-semibold text-ink-500">
+                  <span className="mt-auto pt-1.5 text-xs font-medium text-ink-500">
                     {a.readTime}
                   </span>
                 </span>
@@ -224,8 +230,8 @@ export function ProductsMenu({ country, onNavigate }: MenuProps) {
 
   return (
     <div className={PANEL}>
-      <div className="grid grid-cols-[17rem_1fr_1fr_20rem] px-8 pt-4">
-        <div className="pb-4 pr-6">
+      <div className="grid grid-cols-[17.5rem_1fr_1fr_20rem] px-8 pt-8">
+        <div className="pb-6 pr-6">
           <p className={HEADER}>Industries</p>
           {INDUSTRIES.map((i) => (
             <Row
@@ -278,7 +284,7 @@ function ProductPane({
   return (
     <>
       {(['saas', 'ai'] as const).map((kind) => (
-        <div key={kind} hidden={hidden} className="border-l border-line px-6 pb-4">
+        <div key={kind} hidden={hidden} className="border-l border-line px-6 pb-6">
           <p className={HEADER}>{kind === 'saas' ? 'SaaS products' : 'AI-native products'}</p>
           {list(kind).map((p) => (
             <Row
@@ -310,8 +316,8 @@ export function IndustriesMenu({ country, onNavigate }: MenuProps) {
 
   return (
     <div className={PANEL}>
-      <div className="grid grid-cols-[17rem_1fr_20rem] px-8 pt-4">
-        <div className="pb-4 pr-6">
+      <div className="grid grid-cols-[17.5rem_1fr_20rem] px-8 pt-8">
+        <div className="pb-6 pr-6">
           <p className={HEADER}>Industries</p>
           {INDUSTRIES.map((i) => (
             <Row
@@ -330,7 +336,7 @@ export function IndustriesMenu({ country, onNavigate }: MenuProps) {
         </div>
 
         {INDUSTRIES.map((i) => (
-          <div key={i.slug} hidden={i.slug !== active} className="border-l border-line px-6 pb-4">
+          <div key={i.slug} hidden={i.slug !== active} className="border-l border-line px-6 pb-6">
             <p className={HEADER}>Business types</p>
             {i.verticals.map((v) => (
               <Row
@@ -377,14 +383,15 @@ export function ColumnsMenu({
   onNavigate,
 }: MenuProps & { id: string; columns: NavColumn[]; bar: NavLink[] }) {
   const L = (href: string) => localHref(country, href);
-  const width = columns.length > 1 ? 'w-[48rem]' : 'w-[27rem]';
+  // Flyout: sized to its content (one column 24rem, two columns 40rem), never past 24px of the screen edge.
+  const width = columns.length > 1 ? 'w-[40rem]' : 'w-[24rem]';
   return (
-    <div className={`${PANEL} max-w-[calc(100vw-2rem)] ${width}`}>
-      <div className="flex px-8 pt-4">
+    <div className={`${PANEL} max-w-[calc(100vw-3rem)] ${width}`}>
+      <div className="flex px-8 pt-8">
         {columns.map((c, idx) => (
           <div
             key={c.title}
-            className={`min-w-0 flex-1 pb-4 ${idx > 0 ? 'border-l border-line pl-6' : ''} ${idx < columns.length - 1 ? 'pr-6' : ''}`}
+            className={`min-w-0 flex-1 pb-6 ${idx > 0 ? 'border-l border-line pl-6' : ''} ${idx < columns.length - 1 ? 'pr-6' : ''}`}
           >
             <p className={HEADER}>{c.title}</p>
             {c.links.map((l) => (

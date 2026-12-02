@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, Search, X } from 'lucide-react';
 import { MAIN_NAV, CTA, type NavItem } from '@/lib/site/navigation';
 import { localHref, stripCountry } from '@/lib/countries/href';
@@ -38,6 +38,9 @@ export function Header({ country }: { country: CountryCode }) {
   const barRef = useRef<HTMLDivElement>(null);
   const triggers = useRef<Record<string, HTMLButtonElement | null>>({});
 
+  // Flyout flip rule: id of the open flyout that would pass the right screen edge (24px margin).
+  const [flipId, setFlipId] = useState<string | null>(null);
+
   const close = useCallback(() => setOpenState(null), []);
   const openNow = (id: string) => {
     clearTimeout(timer.current);
@@ -53,6 +56,17 @@ export function Header({ country }: { country: CountryCode }) {
     clearTimeout(timer.current);
     timer.current = setTimeout(close, CLOSE_DELAY);
   };
+
+  useLayoutEffect(() => {
+    const panel = openId ? document.getElementById(`menu-${openId}`) : null;
+    const item = panel?.parentElement;
+    const flip =
+      !!panel &&
+      !!item &&
+      item.getBoundingClientRect().left + panel.offsetWidth > window.innerWidth - 24;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- needs the measured DOM, so it cannot be computed during render
+    setFlipId(flip ? openId : null);
+  }, [openId]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -121,6 +135,7 @@ export function Header({ country }: { country: CountryCode }) {
                 return (
                   <li
                     key={item.id}
+                    className={wide ? undefined : 'relative'}
                     onMouseEnter={() => openIntent(item.id)}
                     onBlur={(e) => {
                       if (!e.currentTarget.contains(e.relatedTarget as Node | null)) closeIntent();
@@ -160,7 +175,7 @@ export function Header({ country }: { country: CountryCode }) {
                       {(active || expanded) && (
                         <span
                           aria-hidden
-                          className="absolute inset-x-2 -bottom-px h-0.5 bg-brand-600"
+                          className="absolute inset-x-2 -bottom-px z-20 h-0.5 bg-brand-600"
                         />
                       )}
                     </div>
@@ -170,9 +185,15 @@ export function Header({ country }: { country: CountryCode }) {
                       id={`menu-${item.id}`}
                       hidden={!expanded}
                       onKeyDown={onPanelKeyDown}
-                      // Every panel hangs from the container's left edge (aligned with the logo).
-                      // Products and Industries also reach the right edge (aligned with the last button).
-                      className={`absolute left-4 top-full z-10 sm:left-6 lg:left-8 ${wide ? 'right-4 sm:right-6 lg:right-8' : ''}`}
+                      // Mega panels span the container (logo edge to last button). Flyouts hang from their own nav
+                      // item, or from its right edge when they would pass the screen edge.
+                      className={`absolute top-full z-10 ${
+                        wide
+                          ? 'left-4 right-4 sm:left-6 sm:right-6 lg:left-8 lg:right-8'
+                          : flipId === item.id
+                            ? 'right-0'
+                            : 'left-0'
+                      }`}
                     >
                       {item.menu.type === 'products' && (
                         <ProductsMenu country={country} onNavigate={close} />
@@ -243,7 +264,7 @@ export function Header({ country }: { country: CountryCode }) {
           <div
             aria-hidden
             onClick={close}
-            className="absolute inset-x-0 top-full z-0 hidden h-screen bg-ink-950/40 lg:block"
+            className="absolute inset-x-0 top-full z-0 hidden h-screen bg-[rgb(10_20_40/0.35)] lg:block"
           />
         )}
       </header>
