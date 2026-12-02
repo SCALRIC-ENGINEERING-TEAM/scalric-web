@@ -13,7 +13,7 @@ const PILL =
 /**
  * Cookie and privacy notice, styled like a floating card (rounded, light, one clear button).
  * - Everything non-essential stays OFF until the visitor chooses.
- * - UK and Australia: "Accept all" and "Decline non-essential" carry equal weight.
+ * - UK, Australia and India: "Accept all" and "Decline non-essential" carry equal weight.
  * - US: "Okay" plus a clear "Do not sell or share my personal information" opt-out.
  * - A preferences panel lets visitors pick analytics and marketing separately.
  * - Can be reopened any time from the footer ("Cookie settings").

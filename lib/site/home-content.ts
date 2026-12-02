@@ -6,14 +6,14 @@
 export const HOME_SEO = {
   title: 'Scalric: SaaS and AI Software for 6 Industries',
   description:
-    'SaaS and AI-native software for clinics, studios, gyms, hotels, trades and restaurants in the US, UK and Australia. Explore 48 products and book a demo.',
+    'SaaS and AI software for clinics, studios, gyms, hotels, trades and restaurants in the US, UK, Australia and India. Explore 48 products and book a demo.',
   primaryKeyword: 'AI and SaaS software for small businesses',
 } as const;
 
 export const HERO = {
   eyebrow: { label: 'SaaS and AI-native products', href: '/products/' },
   h1: 'SaaS and AI software for clinics, studios, hotels, restaurants and trades',
-  sub: 'Run appointments, orders and bookings in one platform, with AI assistants built for your industry. Available in the US, UK and Australia.',
+  sub: 'Run appointments, orders and bookings in one platform, with AI assistants built for your industry. Available in the US, UK, Australia and India.',
 } as const;
 
 export const PRODUCT_TYPES = {

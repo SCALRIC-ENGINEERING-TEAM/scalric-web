@@ -65,7 +65,7 @@ export function Footer({ country }: { country: CountryCode }) {
                 <Logo country={country} />
                 <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-500">
                   SaaS and AI-native software for clinics, studios, gyms, hotels, trades and restaurants in the United
-                  States, United Kingdom and Australia.
+                  States, United Kingdom, Australia and India.
                 </p>
                 <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-xs font-bold text-ink-700">
                   <span aria-hidden className="size-1.5 rounded-full bg-saas" />

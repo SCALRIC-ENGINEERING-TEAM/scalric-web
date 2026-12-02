@@ -6,7 +6,7 @@ import { INDUSTRIES, PRODUCT_COUNT } from '@/lib/site/catalog';
 import { HERO } from '@/lib/site/home-content';
 import { CTA } from '@/lib/site/navigation';
 import { localHref } from '@/lib/countries/href';
-import type { CountryCode } from '@/lib/countries';
+import { COUNTRY_CODES, type CountryCode } from '@/lib/countries';
 import { HeroVideo } from './HeroVideo';
 
 /**
@@ -20,7 +20,7 @@ export function Hero({ country }: { country: CountryCode }) {
   const stats = [
     { value: INDUSTRIES.length, label: 'Industries', href: '/industries/' },
     { value: PRODUCT_COUNT, label: 'Products', href: '/products/' },
-    { value: 3, label: 'Countries', href: '#country-switcher' },
+    { value: COUNTRY_CODES.length, label: 'Countries', href: '#country-switcher' },
   ];
 
   return (

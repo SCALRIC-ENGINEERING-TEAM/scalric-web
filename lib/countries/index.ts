@@ -1,4 +1,4 @@
-export type CountryCode = 'us' | 'uk' | 'au';
+export type CountryCode = 'us' | 'uk' | 'au' | 'in';
 
 export interface Country {
   code: CountryCode;
@@ -6,8 +6,8 @@ export interface Country {
   flag: string;
   locale: string; // BCP 47 for <html lang> and Intl
   hreflang: string;
-  currency: 'USD' | 'GBP' | 'AUD';
-  pathPrefix: '' | '/uk' | '/au';
+  currency: 'USD' | 'GBP' | 'AUD' | 'INR';
+  pathPrefix: '' | '/uk' | '/au' | '/in';
   phone: string;
   complianceLabel: string;
   spelling: 'us' | 'gb';
@@ -48,6 +48,18 @@ export const COUNTRIES: Record<CountryCode, Country> = {
     pathPrefix: '/au',
     phone: '+61 (0) 0000 0000',
     complianceLabel: 'Privacy Act 1988 aligned',
+    spelling: 'gb',
+  },
+  in: {
+    code: 'in',
+    name: 'India',
+    flag: '🇮🇳',
+    locale: 'en-IN',
+    hreflang: 'en-in',
+    currency: 'INR',
+    pathPrefix: '/in',
+    phone: '+91 00000 00000',
+    complianceLabel: 'DPDP Act 2023 aligned',
     spelling: 'gb',
   },
 };

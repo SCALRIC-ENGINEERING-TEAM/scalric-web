@@ -1,7 +1,7 @@
 /**
  * Visitor consent: one small first-party cookie plus Google Consent Mode v2 signals.
  * Default is DENIED for every non-essential purpose until the visitor chooses
- * (UK and Australia: "decline non-essential by default"; applied everywhere to be safe).
+ * (UK, Australia and India: "decline non-essential by default"; applied everywhere to be safe).
  * Cookie format: `scalric_consent=v1.a{0|1}.m{0|1}` (a = analytics, m = marketing), 6 months.
  */
 export const CONSENT_COOKIE = 'scalric_consent';
