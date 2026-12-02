@@ -52,13 +52,12 @@ pnpm-debug.log*
 .eslintcache
 .stylelintcache
 
-# ─── Editors and IDEs (shared team settings are kept) ─────────
+# ─── Editor, IDE and tooling folders (personal, not part of the product) ─
+.vscode/
 .idea/
+.github/
 *.swp
 *.swo
-.vscode/*
-!.vscode/extensions.json
-!.vscode/settings.json
 
 # ─── Operating system files ───────────────────────────────────
 .DS_Store
