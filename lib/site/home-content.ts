@@ -1,3 +1,5 @@
+import type { CountryCode } from '@/lib/countries';
+
 /**
  * Homepage copy. Follows the Segment 4 blueprint: 12 blocks, outcome-led,
  * plain words, every number carries a source and an "as of" date.
@@ -5,14 +7,30 @@
  */
 export const HOME_SEO = {
   title: 'Scalric: SaaS and AI Software for 6 Industries',
-  description:
-    'SaaS and AI software for clinics, studios, gyms, hotels, trades and restaurants in the US, UK, Australia and India. Explore 48 products and book a demo.',
   primaryKeyword: 'AI and SaaS software for small businesses',
 } as const;
 
+/**
+ * "Trades" means different things in different places, so the last word of the H1 and the meta
+ * description is swapped per country. The rest of the sentence, and the keyword, stay the same.
+ */
+const TRADES_WORD: Record<CountryCode, string> = {
+  us: 'trades',
+  uk: 'tradespeople',
+  au: 'tradies',
+  in: 'service businesses',
+};
+
+/** The page's single H1, localised. */
+export const heroH1 = (country: CountryCode) =>
+  `SaaS and AI software for clinics, studios, hotels, restaurants and ${TRADES_WORD[country]}`;
+
+/** Meta description, localised. Stays between 120 and 158 characters for every country. */
+export const homeDescription = (country: CountryCode) =>
+  `SaaS and AI software for clinics, studios, hotels, restaurants and ${TRADES_WORD[country]} in the US, UK, Australia and India. Explore 48 products and book a demo.`;
+
 export const HERO = {
   eyebrow: { label: 'SaaS and AI-native products', href: '/products/' },
-  h1: 'SaaS and AI software for clinics, studios, hotels, restaurants and trades',
   sub: 'Run appointments, orders and bookings in one platform, with AI assistants built for your industry. Available in the US, UK, Australia and India.',
 } as const;
 

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { isCountryCode } from '@/lib/countries';
 import { buildMetadata } from '@/lib/metadata/build-metadata';
 import { homeJsonLd } from '@/lib/schema/organization';
-import { HOME_SEO } from '@/lib/site/home-content';
+import { HOME_SEO, homeDescription } from '@/lib/site/home-content';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Hero } from '@/components/blocks/home/Hero';
 import { ProductShowcase } from '@/components/blocks/home/ProductShowcase';
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     country,
     path: '/',
     title: HOME_SEO.title,
-    description: HOME_SEO.description,
+    description: homeDescription(country),
   });
 }
 

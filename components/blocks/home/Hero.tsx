@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { LinkButton } from '@/components/ui/LinkButton';
 import { INDUSTRIES, PRODUCT_COUNT } from '@/lib/site/catalog';
-import { HERO } from '@/lib/site/home-content';
+import { HERO, heroH1 } from '@/lib/site/home-content';
 import { CTA } from '@/lib/site/navigation';
 import { localHref } from '@/lib/countries/href';
 import { COUNTRY_CODES, type CountryCode } from '@/lib/countries';
@@ -17,6 +17,9 @@ import { HeroVideo } from './HeroVideo';
  * - Stats are true catalogue counts. Replace "Countries" with real customer numbers once they exist.
  */
 export function Hero({ country }: { country: CountryCode }) {
+  const heading = heroH1(country);
+  // Longer localised headings (for example India) use a smaller size so they stay within three lines.
+  const longHeading = heading.length > 73;
   const stats = [
     { value: INDUSTRIES.length, label: 'Industries', href: '/industries/' },
     { value: PRODUCT_COUNT, label: 'Products', href: '/products/' },
@@ -49,9 +52,13 @@ export function Hero({ country }: { country: CountryCode }) {
             </p>
             <h1
               id="home-h1"
-              className="max-w-[17ch] !text-white text-[2.1rem] font-extrabold leading-[1.1] sm:text-5xl lg:max-w-[20ch] lg:text-[3.75rem]"
+              className={`!text-white text-[2.1rem] font-extrabold leading-[1.1] sm:text-5xl ${
+                longHeading
+                  ? 'max-w-[17ch] lg:max-w-[28ch] lg:text-[2.75rem]'
+                  : 'max-w-[17ch] lg:max-w-[20ch] lg:text-[3.75rem]'
+              }`}
             >
-              {HERO.h1}
+              {heading}
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
               {HERO.sub}
