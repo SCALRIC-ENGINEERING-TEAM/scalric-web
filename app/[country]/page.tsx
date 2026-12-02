@@ -6,6 +6,7 @@ import { homeJsonLd } from '@/lib/schema/organization';
 import { HOME_SEO } from '@/lib/site/home-content';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Hero } from '@/components/blocks/home/Hero';
+import { ProductShowcase } from '@/components/blocks/home/ProductShowcase';
 import { IndustryPicker } from '@/components/blocks/home/IndustryPicker';
 import { ProductTypes } from '@/components/blocks/home/ProductTypes';
 import { Flagship } from '@/components/blocks/home/Flagship';
@@ -34,6 +35,7 @@ export default async function HomePage({ params }: Props) {
     <>
       <JsonLd data={homeJsonLd(country)} />
       <Hero country={country} />
+      <ProductShowcase country={country} />
       <IndustryPicker country={country} />
       <ProductTypes country={country} />
       <Flagship country={country} />

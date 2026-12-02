@@ -1,6 +1,6 @@
 import { Container } from '@/components/ui/Container';
 import { LinkButton } from '@/components/ui/LinkButton';
-import { INDUSTRIES, PRODUCT_COUNT, VERTICAL_COUNT } from '@/lib/site/catalog';
+import { INDUSTRIES, PRODUCT_COUNT } from '@/lib/site/catalog';
 import { HERO } from '@/lib/site/home-content';
 import { CTA } from '@/lib/site/navigation';
 import { localHref } from '@/lib/countries/href';
@@ -16,8 +16,7 @@ export function Hero({ country }: { country: CountryCode }) {
   const stats = [
     { value: INDUSTRIES.length, label: 'Industries' },
     { value: PRODUCT_COUNT, label: 'Products' },
-    { value: VERTICAL_COUNT, label: 'Business types' },
-    { value: 3, label: 'Countries: US, UK, AU' },
+    { value: 3, label: 'Countries' },
   ];
 
   return (
@@ -30,19 +29,19 @@ export function Hero({ country }: { country: CountryCode }) {
       />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-950/80 to-transparent" />
 
-      <Container className="relative flex min-h-[40rem] flex-col justify-end gap-10 pb-10 pt-20 lg:min-h-[44rem] lg:gap-14 lg:pb-14">
+      <Container className="relative flex min-h-[34rem] flex-col justify-end gap-7 pb-8 pt-14 sm:min-h-[40rem] sm:gap-10 sm:pb-10 sm:pt-20 lg:min-h-[44rem] lg:gap-14 lg:pb-14">
         <div className="max-w-4xl">
-          <p className="mb-5 text-sm font-bold uppercase tracking-[0.18em] text-brand-100">{HERO.eyebrow}</p>
-          <h1 id="home-h1" className="!text-white text-[2.5rem] leading-[1.05] sm:text-6xl lg:text-7xl">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-brand-100 sm:mb-5 sm:text-sm">{HERO.eyebrow}</p>
+          <h1 id="home-h1" className="!text-white text-[2.1rem] leading-[1.08] sm:text-6xl sm:leading-[1.05] lg:text-7xl">
             <span className="font-extrabold">Run your clinic, studio, hotel, restaurant or trade business</span>{' '}
             <span className="font-light">on one platform</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">{HERO.sub}</p>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:mt-6 sm:text-xl">{HERO.sub}</p>
         </div>
 
-        <div className="flex flex-col gap-8 border-t border-white/25 pt-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <LinkButton href={localHref(country, CTA.demo.href)} size="lg" arrow className="uppercase tracking-wide">
+        <div className="flex flex-col gap-6 border-t border-white/25 pt-6 sm:gap-8 sm:pt-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex items-center gap-x-5">
+            <LinkButton href={localHref(country, CTA.demo.href)} size="md" arrow className="uppercase tracking-wide sm:h-12 sm:px-6 sm:text-base">
               {CTA.demo.label}
             </LinkButton>
             <LinkButton
@@ -54,11 +53,11 @@ export function Hero({ country }: { country: CountryCode }) {
               {CTA.pricing.label}
             </LinkButton>
           </div>
-          <dl className="grid grid-cols-2 gap-x-10 gap-y-5 sm:grid-cols-4">
+          <dl className="grid grid-cols-3 gap-x-6 sm:gap-x-10">
             {stats.map((s) => (
               <div key={s.label}>
-                <dd className="text-4xl font-extrabold leading-none text-white lg:text-5xl">{s.value}</dd>
-                <dt className="mt-1.5 text-sm font-medium text-white/75">{s.label}</dt>
+                <dd className="text-2xl font-extrabold leading-none text-white sm:text-4xl lg:text-5xl">{s.value}</dd>
+                <dt className="mt-1.5 text-xs font-medium text-white/75 sm:text-sm">{s.label}</dt>
               </div>
             ))}
           </dl>

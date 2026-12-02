@@ -61,7 +61,7 @@ export function HeroVideo() {
           type="button"
           onClick={toggle}
           aria-label={playing ? 'Pause background video' : 'Play background video'}
-          className="absolute bottom-5 right-5 z-20 grid size-10 place-items-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-white/25 sm:right-8"
+          className="absolute right-4 top-4 z-20 grid size-10 sm:bottom-5 sm:right-8 sm:top-auto place-items-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-white/25 sm:right-8"
         >
           {playing ? <Pause aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
         </button>

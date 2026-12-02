@@ -46,3 +46,24 @@
     *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
 }
+
+/* Product marquee (home). Two copies of each row; translating -50% loops seamlessly. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 80s linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+  animation-duration: 95s;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+.marquee-track[data-paused='true'] {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none !important; }
+}
