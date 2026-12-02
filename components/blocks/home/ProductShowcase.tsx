@@ -23,6 +23,7 @@ export function ProductShowcase({ country }: { country: CountryCode }) {
       (kind === 'saas' ? saasOf(industry) : aiOf(industry)).map((p) => ({
         href: localHref(country, productPath(industry, p)),
         name: p.name,
+        slug: p.slug,
         icon: industry.icon,
         kind,
       })),
@@ -87,8 +88,13 @@ export function ProductShowcase({ country }: { country: CountryCode }) {
       <div className="mt-14 lg:mt-16">
         <ProductMarquee
           rows={[
-            { label: 'SaaS products', items: saas },
-            { label: 'AI-native products', items: ai, reverse: true },
+            { label: 'SaaS products', blurb: 'Software that runs your business', items: saas },
+            {
+              label: 'AI-native products',
+              blurb: 'AI that does the work for you',
+              items: ai,
+              reverse: true,
+            },
           ]}
         />
       </div>

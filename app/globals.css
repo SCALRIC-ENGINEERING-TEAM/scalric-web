@@ -83,6 +83,70 @@
   }
 }
 
+/* Product tiles. Only transform and opacity animate, so there is no layout shift.
+   Tokens: 250ms standard, cubic-bezier(0.2, 0.8, 0.2, 1), 4px lift. */
+.ptile {
+  transition:
+    transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ptile:hover,
+.ptile:focus-visible,
+.ptile[data-linked='true'] {
+  transform: translateY(-4px);
+}
+.ptile[data-linked='true'] {
+  box-shadow:
+    0 0 0 2px var(--tile-hue),
+    0 14px 32px -12px rgb(20 33 61 / 0.32);
+}
+.ptile[data-dim='true'] {
+  opacity: 0.45;
+}
+/* AI-native mark: a circle with a slowly turning gold ring and a twinkling spark. */
+@keyframes ai-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ai-twinkle {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.7);
+    opacity: 0.55;
+  }
+}
+.ai-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, #f59e0b, #fde68a, transparent 55%, #f59e0b);
+  animation: ai-ring-spin 6s linear infinite;
+}
+.ai-spark {
+  animation: ai-twinkle 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-ring::before,
+  .ai-spark {
+    animation: none !important;
+  }
+  .ptile {
+    transition: box-shadow 150ms linear;
+  }
+  .ptile:hover,
+  .ptile:focus-visible,
+  .ptile[data-linked='true'] {
+    transform: none;
+  }
+}
+
 /* AI Scribe "listening" waveform. Static bars for visitors who prefer reduced motion. */
 @keyframes scribe-bar {
   0%,
