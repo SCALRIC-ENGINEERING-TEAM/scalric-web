@@ -1,9 +1,14 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { COUNTRIES, COUNTRY_CODES, countryPath, type CountryCode } from '@/lib/countries';
+import { ArrowUp } from 'lucide-react';
+import { COUNTRIES, type CountryCode } from '@/lib/countries';
 import { localHref } from '@/lib/countries/href';
 import { SITE } from '@/lib/site/config';
-import { FOOTER_COLUMNS, LEGAL_LINKS } from '@/lib/site/navigation';
+import { FINAL_CTA } from '@/lib/site/home-content';
+import { CTA, FOOTER_COLUMNS, LEGAL_LINKS } from '@/lib/site/navigation';
+import { LinkButton } from '@/components/ui/LinkButton';
 import { GitHubIcon, LinkedInIcon, XIcon, YouTubeIcon } from '@/components/ui/SocialIcons';
+import { CountrySwitcher } from './CountrySwitcher';
 import { Logo } from './Logo';
 import { NewsletterForm } from './NewsletterForm';
 
@@ -15,95 +20,107 @@ const SOCIALS = [
 ];
 
 /**
- * Identical on every page: real links in the HTML, 5 link columns, newsletter,
- * country list, compliance note and legal row. Server component (no JS needed to read it).
+ * Three layers, identical on every page:
+ *  1. Closing call to action over the brand imagery (so every page ends with a next step)
+ *  2. A rounded panel of real links: 5 link columns, brand + trust notes, newsletter
+ *  3. A slim legal bar: copyright, legal links, social icons, country switcher
+ * Server component: all links are in the HTML for crawlers.
  */
 export function Footer({ country }: { country: CountryCode }) {
   const L = (href: string) => localHref(country, href);
   const year = new Date().getFullYear();
+  const c = COUNTRIES[country];
 
   return (
-    <footer className="bg-ink-950 text-white" aria-label="Site footer">
-      <div className="mx-auto w-full max-w-[90rem] px-4 pb-8 pt-14 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,15rem)_1fr_minmax(0,17rem)]">
-          <div>
-            <Logo country={country} tone="light" />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
-              SaaS and AI-native software for clinics, studios, hotels, trades and restaurants in the United States,
-              United Kingdom and Australia.
-            </p>
-            <ul className="mt-5 flex gap-2">
-              {SOCIALS.map(({ label, href, Icon }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer me"
-                    aria-label={label}
-                    className="grid size-9 place-items-center rounded-lg bg-white/10 text-white hover:bg-white/20"
-                  >
-                    <Icon className="size-[1.1rem]" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+    <footer aria-label="Site footer" className="bg-ink-950 text-white">
+      {/* 1 + 2: call to action over imagery, with the link panel rising from the bottom */}
+      <div className="relative isolate overflow-hidden">
+        <Image src="/video/hero-home-poster.webp" alt="" fill sizes="100vw" className="-z-20 object-cover" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(10_19_38/0.9)_0%,rgb(17_85_217/0.55)_100%)]" />
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 xl:grid-cols-5">
-            {FOOTER_COLUMNS.map((col) => (
-              <div key={col.title}>
-                <h2 className="text-sm font-bold text-white">{col.title}</h2>
-                <ul className="mt-4 space-y-2.5">
-                  {col.links.map((l) => (
-                    <li key={l.href + l.label}>
-                      <Link href={L(l.href)} className="text-sm text-white/70 hover:text-white hover:underline">
-                        {l.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
-
-          <div>
-            <h2 className="text-sm font-bold text-white">Stay updated</h2>
-            <p className="mb-4 mt-4 text-sm leading-relaxed text-white/70">
-              Product updates, guides and industry benchmarks from Scalric. No spam. Unsubscribe any time.
-            </p>
-            <NewsletterForm country={country} />
-            <p className="mt-3 text-xs text-white/50">
-              By subscribing you agree to our{' '}
-              <Link href={L('/legal/privacy/')} className="underline hover:text-white">
-                privacy policy
-              </Link>
-              .
-            </p>
+        <div className="mx-auto max-w-3xl px-4 pb-16 pt-20 text-center sm:pb-20 sm:pt-28">
+          <h2 className="text-3xl font-extrabold !text-white sm:text-5xl">{FINAL_CTA.title}</h2>
+          <p className="mx-auto mt-4 max-w-xl text-base text-white/85 sm:text-lg">{FINAL_CTA.text}</p>
+          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+            <LinkButton href={L(CTA.demo.href)} size="lg" arrow>
+              {CTA.demo.label}
+            </LinkButton>
+            <LinkButton href={L(CTA.trial.href)} variant="outline-light" size="lg">
+              {CTA.trial.label}
+            </LinkButton>
           </div>
+          <p className="mt-5 text-sm text-white/70">
+            Prefer to talk first?{' '}
+            <Link href={L(CTA.expert.href)} className="font-semibold text-white underline underline-offset-2">
+              Talk to an expert
+            </Link>
+          </p>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/15 pt-6 text-sm text-white/60 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-col gap-1.5">
-            <p>
-              © {year} {SITE.name}. All rights reserved.
-            </p>
-            <p className="text-xs text-white/45">{COUNTRIES[country].complianceLabel}. Compliance claims are confirmed per product.</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <ul className="flex items-center gap-3" aria-label="Country sites">
-              {COUNTRY_CODES.map((code) => (
-                <li key={code}>
-                  <Link
-                    href={countryPath(code, '/')}
-                    hrefLang={COUNTRIES[code].hreflang}
-                    aria-current={code === country ? 'true' : undefined}
-                    className={`rounded px-1.5 py-0.5 hover:text-white ${code === country ? 'bg-white/15 font-semibold text-white' : ''}`}
-                  >
-                    {code.toUpperCase()}
+        <div className="mx-auto w-full max-w-[90rem] px-3 sm:px-6 lg:px-8">
+          <div className="rounded-t-[1.75rem] bg-white px-6 pb-10 pt-10 text-ink-900 shadow-[0_-20px_60px_-30px_rgb(0_0_0/0.5)] sm:px-10 sm:pt-12 lg:px-14">
+            <div className="grid gap-12 lg:grid-cols-[minmax(0,17rem)_1fr]">
+              <div>
+                <Logo country={country} />
+                <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-500">
+                  SaaS and AI-native software for clinics, studios, gyms, hotels, trades and restaurants in the United
+                  States, United Kingdom and Australia.
+                </p>
+                <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-xs font-bold text-ink-700">
+                  <span aria-hidden className="size-1.5 rounded-full bg-saas" />
+                  {c.name} site · {c.currency}
+                </p>
+                <p className="mt-3 text-xs leading-relaxed text-ink-500">
+                  {c.complianceLabel}. Compliance claims are confirmed per product.{' '}
+                  <Link href={L('/company/trust-security/')} className="font-semibold text-brand-700 underline">
+                    Trust and security
                   </Link>
-                </li>
-              ))}
-            </ul>
+                </p>
+              </div>
+
+              <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 xl:grid-cols-5">
+                {FOOTER_COLUMNS.map((col) => (
+                  <div key={col.title}>
+                    <h3 className="text-[0.7rem] font-extrabold uppercase tracking-[0.12em] !text-ink-950">{col.title}</h3>
+                    <ul className="mt-4 space-y-2.5">
+                      {col.links.map((l) => (
+                        <li key={l.href + l.label}>
+                          <Link href={L(l.href)} className="text-[0.82rem] leading-snug text-ink-500 hover:text-brand-700 hover:underline">
+                            {l.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </nav>
+            </div>
+
+            <div className="mt-12 grid gap-6 border-t border-line pt-8 lg:grid-cols-[1fr_minmax(0,26rem)] lg:items-center">
+              <div>
+                <h3 className="text-base font-extrabold !text-ink-950">Product updates, guides and industry benchmarks</h3>
+                <p className="mt-1 text-sm text-ink-500">
+                  One short email when we have something worth reading. Unsubscribe any time.{' '}
+                  <Link href={L('/legal/privacy/')} className="underline hover:text-brand-700">
+                    Privacy policy
+                  </Link>
+                </p>
+              </div>
+              <div className="[&_div.flex]:border [&_div.flex]:border-line">
+                <NewsletterForm country={country} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 3: slim legal bar */}
+      <div className="border-t border-white/10 bg-ink-950">
+        <div className="mx-auto flex w-full max-w-[90rem] flex-col gap-5 px-4 py-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.7rem] uppercase tracking-wide text-white/65">
+            <p>
+              © {year} {SITE.name}
+            </p>
             <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {LEGAL_LINKS.map((l) => (
                 <li key={l.href}>
@@ -113,6 +130,32 @@ export function Footer({ country }: { country: CountryCode }) {
                 </li>
               ))}
             </ul>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <ul className="flex items-center gap-1.5">
+              {SOCIALS.map(({ label, href, Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    aria-label={label}
+                    className="grid size-9 place-items-center rounded-lg text-white/70 hover:bg-white/10 hover:text-white"
+                  >
+                    <Icon className="size-[1.15rem]" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <CountrySwitcher country={country} tone="dark" dropUp />
+            <a
+              href="#main"
+              aria-label="Back to top"
+              className="grid size-10 place-items-center rounded-lg border border-white/20 text-white/80 hover:bg-white/10 hover:text-white"
+            >
+              <ArrowUp aria-hidden className="size-4" />
+            </a>
           </div>
         </div>
       </div>

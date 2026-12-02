@@ -11,7 +11,17 @@ import { stripCountry } from '@/lib/countries/href';
  * Links to the SAME page in the other country folder. Plain links, never an IP redirect,
  * so crawlers can reach every version. Remembers the choice in a cookie for the banner.
  */
-export function CountrySwitcher({ country, align = 'right' }: { country: CountryCode; align?: 'left' | 'right' }) {
+export function CountrySwitcher({
+  country,
+  align = 'right',
+  tone = 'light',
+  dropUp = false,
+}: {
+  country: CountryCode;
+  align?: 'left' | 'right';
+  tone?: 'light' | 'dark';
+  dropUp?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const page = stripCountry(usePathname());
@@ -37,16 +47,20 @@ export function CountrySwitcher({ country, align = 'right' }: { country: Country
         aria-expanded={open}
         aria-label={`Country: ${current.name}. Change country`}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-10 items-center gap-1.5 rounded-lg border border-line bg-white px-3 text-sm font-semibold text-ink-950 shadow-sm hover:bg-surface"
+        className={`flex h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold ${
+          tone === 'dark'
+            ? 'border border-white/20 bg-white/10 text-white hover:bg-white/20'
+            : 'border border-line bg-white text-ink-950 shadow-sm hover:bg-surface'
+        }`}
       >
         <span>{country.toUpperCase()}</span>
         <ChevronDown aria-hidden className={`size-4 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
         <ul
-          className={`absolute z-50 mt-2 w-56 rounded-xl border border-line bg-white p-1.5 shadow-card ${
-            align === 'right' ? 'right-0' : 'left-0'
-          }`}
+          className={`absolute z-50 w-56 rounded-xl border border-line bg-white p-1.5 text-ink-900 shadow-card ${
+            dropUp ? 'bottom-full mb-2' : 'mt-2'
+          } ${align === 'right' ? 'right-0' : 'left-0'}`}
         >
           {COUNTRY_CODES.map((code) => (
             <li key={code}>

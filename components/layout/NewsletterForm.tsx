@@ -28,7 +28,7 @@ export function NewsletterForm({ country }: { country: CountryCode }) {
 
   if (state.status === 'done') {
     return (
-      <p role="status" className="flex items-center gap-2 rounded-lg bg-white/10 px-4 py-3 text-sm font-semibold text-white">
+      <p role="status" className="flex items-center gap-2 rounded-lg bg-saas/10 px-4 py-3 text-sm font-semibold text-[#116b60]">
         <Check aria-hidden className="size-4" /> Thanks. Check your inbox to confirm.
       </p>
     );
@@ -61,7 +61,7 @@ export function NewsletterForm({ country }: { country: CountryCode }) {
         </button>
       </div>
       {state.status === 'error' && (
-        <p role="alert" className="mt-2 text-sm text-amber-300">
+        <p role="alert" className="mt-2 text-sm font-medium text-red-600">
           {state.message}
         </p>
       )}

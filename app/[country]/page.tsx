@@ -16,7 +16,6 @@ import { Platform } from '@/components/blocks/home/Platform';
 import { Benchmarks } from '@/components/blocks/home/Benchmarks';
 import { ServicesStrip } from '@/components/blocks/home/ServicesStrip';
 import { LatestInsights } from '@/components/blocks/home/LatestInsights';
-import { FinalCta } from '@/components/blocks/home/FinalCta';
 
 type Props = { params: Promise<{ country: string }> };
 
@@ -45,7 +44,6 @@ export default async function HomePage({ params }: Props) {
       <Benchmarks />
       <ServicesStrip country={country} />
       <LatestInsights country={country} />
-      <FinalCta country={country} />
     </>
   );
 }
