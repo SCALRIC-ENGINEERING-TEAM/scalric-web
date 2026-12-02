@@ -181,7 +181,6 @@ export function Header({ country }: { country: CountryCode }) {
                           country={country}
                           onNavigate={close}
                           columns={item.menu.columns}
-                          featured={item.menu.featured}
                           bar={item.menu.bar}
                         />
                       )}

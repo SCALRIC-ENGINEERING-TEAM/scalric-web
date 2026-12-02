@@ -15,19 +15,12 @@ export interface NavColumn {
   title: string;
   links: NavLink[];
 }
-export interface FeaturedCard {
-  eyebrow: string;
-  title: string;
-  text: string;
-  cta: NavLink;
-}
 export type NavMenu =
   | { type: 'products' }
   | { type: 'industries' }
   | {
       type: 'columns';
       columns: NavColumn[];
-      featured?: FeaturedCard;
       /** Bottom action bar: equal cells, always shown. */
       bar: NavLink[];
     };

@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, type ReactNode } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, BookOpen, FileText } from 'lucide-react';
 import {
   INDUSTRIES,
   aiOf,
@@ -13,23 +13,26 @@ import {
   verticalPath,
   type Industry,
 } from '@/lib/site/catalog';
-import { CTA, PRODUCTS_BAR, type FeaturedCard, type NavColumn, type NavLink } from '@/lib/site/navigation';
+import { LATEST_INSIGHTS } from '@/lib/site/home-content';
+import { PRODUCTS_BAR, type NavColumn, type NavLink } from '@/lib/site/navigation';
 import { localHref } from '@/lib/countries/href';
 import { trackNavClick } from '@/lib/analytics/track';
+import { CTA } from '@/lib/site/navigation';
 import type { CountryCode } from '@/lib/countries';
-import { IndustryIcon } from '@/components/ui/IndustryIcon';
 
 /*
- * One system for all seven menus:
- *  - header: one line, 13px caps          - row: 76px tall, name 18px medium + 14px grey description
- *  - columns: 32px padding either side of each divider, dividers full height
- *  - links: dark, blue on hover and keyboard focus
- *  - bar: equal cells, always at the bottom
+ * One system for all seven menus (CNCF pattern):
+ *  - header: small, widely letter-spaced caps
+ *  - row: 80px tall, bold 20px title + 14px description, all dark; blue on hover and focus
+ *  - dividers: full height, 24px of space either side
+ *  - optional right zone "Featured reads": horizontal cards after a divider
+ *  - bar: equal cells at the bottom
  * Header text and row text start at the same x, so every column lines up.
  */
 const PANEL =
   'overflow-hidden rounded-b-2xl border border-t-0 border-line bg-white shadow-[0_28px_56px_-24px_rgb(20_33_61/0.4)]';
-const HEADER = 'flex h-10 items-center text-[0.8125rem] font-bold uppercase tracking-[0.1em] text-ink-500';
+const HEADER =
+  'flex h-10 items-center text-xs font-semibold uppercase tracking-[0.2em] text-ink-500';
 
 interface MenuProps {
   country: CountryCode;
@@ -40,7 +43,6 @@ function Row({
   href,
   title,
   desc,
-  icon,
   active = false,
   arrow = false,
   menu,
@@ -51,7 +53,6 @@ function Row({
   href: string;
   title: string;
   desc?: string;
-  icon?: ReactNode;
   active?: boolean;
   arrow?: boolean;
   menu: string;
@@ -69,32 +70,44 @@ function Row({
         onNavigate();
       }}
       aria-current={active ? 'true' : undefined}
-      className={`group relative -mx-3 flex h-[4.75rem] items-center gap-3.5 rounded-lg px-3 transition-colors hover:bg-surface focus-visible:bg-surface ${
+      className={`group relative -mx-3 flex h-20 items-center rounded-lg px-3 transition-colors hover:bg-surface focus-visible:bg-surface ${
         active ? 'bg-brand-50 hover:bg-brand-50' : ''
       }`}
     >
-      {icon && (
-        <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white text-brand-600 ring-1 ring-line">
-          {icon}
-        </span>
-      )}
-      <span className="min-w-0 flex-1">
+      <span className="min-w-0 flex-1 pr-6">
         <span
-          className={`block text-lg font-medium leading-snug group-hover:text-brand-700 group-focus-visible:text-brand-700 ${
+          className={`block text-xl font-bold leading-tight group-hover:text-brand-700 group-focus-visible:text-brand-700 ${
             active ? 'text-brand-700' : 'text-ink-950'
           }`}
         >
           {title}
         </span>
-        {desc && <span className="mt-0.5 line-clamp-2 block text-sm leading-snug text-ink-500">{desc}</span>}
+        {desc && (
+          <span className="mt-1 line-clamp-2 block text-sm leading-snug text-ink-700">{desc}</span>
+        )}
       </span>
       {/* Arrow only on the active row, absolutely placed so it never changes the text width. */}
-      {arrow && active && <ArrowRight aria-hidden className="absolute right-3 top-1/2 size-4 -translate-y-1/2 text-brand-700" />}
+      {arrow && active && (
+        <ArrowRight
+          aria-hidden
+          className="absolute right-3 top-1/2 size-4 -translate-y-1/2 text-brand-700"
+        />
+      )}
     </Link>
   );
 }
 
-function ViewAll({ href, label, menu, onNavigate }: { href: string; label: string; menu: string; onNavigate: () => void }) {
+function ViewAll({
+  href,
+  label,
+  menu,
+  onNavigate,
+}: {
+  href: string;
+  label: string;
+  menu: string;
+  onNavigate: () => void;
+}) {
   return (
     <Link
       href={href}
@@ -102,14 +115,24 @@ function ViewAll({ href, label, menu, onNavigate }: { href: string; label: strin
         trackNavClick({ menu, label, href });
         onNavigate();
       }}
-      className="mt-2 inline-flex h-11 items-center gap-1.5 text-sm font-semibold text-ink-950 hover:text-brand-700 focus-visible:text-brand-700"
+      className="mt-1 inline-flex h-11 items-center gap-1.5 text-sm font-bold text-ink-950 hover:text-brand-700 focus-visible:text-brand-700"
     >
       {label} <ArrowRight aria-hidden className="size-4" />
     </Link>
   );
 }
 
-function Bar({ links, country, menu, onNavigate }: { links: NavLink[]; country: CountryCode; menu: string; onNavigate: () => void }) {
+function Bar({
+  links,
+  country,
+  menu,
+  onNavigate,
+}: {
+  links: NavLink[];
+  country: CountryCode;
+  menu: string;
+  onNavigate: () => void;
+}) {
   return (
     <div
       className="grid divide-x divide-line border-t border-line bg-surface"
@@ -123,7 +146,7 @@ function Bar({ links, country, menu, onNavigate }: { links: NavLink[]; country: 
             trackNavClick({ menu, label: l.label, href: l.href });
             onNavigate();
           }}
-          className="flex h-14 items-center justify-center gap-2 text-sm font-semibold text-ink-950 hover:bg-white hover:text-brand-700 focus-visible:bg-white focus-visible:text-brand-700"
+          className="flex h-14 items-center justify-center text-sm font-bold text-ink-950 hover:bg-white hover:text-brand-700 focus-visible:bg-white focus-visible:text-brand-700"
         >
           {l.label}
         </Link>
@@ -132,56 +155,66 @@ function Bar({ links, country, menu, onNavigate }: { links: NavLink[]; country: 
   );
 }
 
-function Featured({
-  card,
-  href,
-  secondary,
-  menu,
-  onNavigate,
-}: {
-  card: FeaturedCard;
-  href: string;
-  secondary?: { label: string; href: string };
-  menu: string;
-  onNavigate: () => void;
-}) {
+/**
+ * Right-hand zone after a divider: three horizontal cards (thumbnail, caps label, title, meta).
+ * Reads from the same list as the home page. Dates are left out until real articles are published.
+ */
+function FeaturedReads({ country, menu, onNavigate }: MenuProps & { menu: string }) {
+  if (LATEST_INSIGHTS.length === 0) return null;
   return (
-    <div className="flex h-full flex-col justify-between rounded-xl bg-gradient-to-br from-ink-900 to-brand-700 p-6 text-white">
-      <div>
-        <p className="text-sm font-semibold text-brand-100">{card.eyebrow}</p>
-        <p className="mt-3 text-2xl font-extrabold leading-tight text-white">{card.title}</p>
-        <p className="mt-3 text-sm leading-relaxed text-white/80">{card.text}</p>
-      </div>
-      <div className="mt-6 space-y-1 border-t border-white/20 pt-4">
-        <Link
-          href={href}
-          onClick={() => {
-            trackNavClick({ menu, label: card.cta.label, href });
-            onNavigate();
-          }}
-          className="group flex h-11 items-center gap-1.5 text-sm font-bold text-white hover:underline focus-visible:underline"
-        >
-          {card.cta.label} <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
-        </Link>
-        {secondary && (
-          <Link
-            href={secondary.href}
-            onClick={() => {
-              trackNavClick({ menu, label: secondary.label, href: secondary.href });
-              onNavigate();
-            }}
-            className="flex h-11 items-center text-sm font-medium text-white/80 hover:text-white hover:underline focus-visible:underline"
-          >
-            {secondary.label}
-          </Link>
-        )}
-      </div>
+    <div className="border-l border-line pb-4 pl-6">
+      <p className={HEADER}>Featured reads</p>
+      <ul className="space-y-3">
+        {LATEST_INSIGHTS.slice(0, 3).map((a) => {
+          const Icon = a.type === 'Guide' ? BookOpen : FileText;
+          return (
+            <li key={a.href}>
+              <Link
+                href={localHref(country, a.href)}
+                onClick={() => {
+                  trackNavClick({ menu, label: a.title, href: a.href });
+                  onNavigate();
+                }}
+                className="group flex gap-3 rounded-lg border border-line bg-white p-2.5 transition hover:border-brand-600/40 hover:shadow-sm focus-visible:border-brand-600/40"
+              >
+                <span
+                  aria-hidden
+                  className={`grid h-[4.75rem] w-24 shrink-0 place-items-center rounded-md text-white ${
+                    a.type === 'Guide'
+                      ? 'bg-gradient-to-br from-brand-600 to-ink-900'
+                      : 'bg-gradient-to-br from-saas to-ink-900'
+                  }`}
+                >
+                  <Icon className="size-7 opacity-90" strokeWidth={1.5} />
+                </span>
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-ink-500">
+                    {a.type} · {a.industry}
+                  </span>
+                  <span className="mt-1 line-clamp-3 text-sm font-bold leading-snug text-ink-950 group-hover:text-brand-700">
+                    {a.title}
+                  </span>
+                  <span className="mt-auto pt-1.5 text-xs font-semibold text-ink-500">
+                    {a.readTime}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      <ViewAll
+        href={localHref(country, '/insights/')}
+        label="All insights"
+        menu={menu}
+        onNavigate={onNavigate}
+      />
     </div>
   );
 }
 
 /**
- * Products: industries | SaaS | AI-native | featured card | bar.
+ * Products: industries | SaaS | AI-native | featured reads | bar.
  * Every industry's product lists are in the HTML at all times (hidden, not removed), so crawlers
  * and screen readers always see all 48 product links. Hover or focus only switches which one shows.
  */
@@ -191,15 +224,15 @@ export function ProductsMenu({ country, onNavigate }: MenuProps) {
 
   return (
     <div className={PANEL}>
-      <div className="grid grid-cols-[21rem_1fr_1fr_15rem] px-8 pt-4">
-        <div className="pb-4 pr-8">
+      <div className="grid grid-cols-[17rem_1fr_1fr_20rem] px-8 pt-4">
+        <div className="pb-4 pr-6">
           <p className={HEADER}>Industries</p>
           {INDUSTRIES.map((i) => (
             <Row
               key={i.slug}
               href={L(industryProductsPath(i))}
               title={i.shortName}
-              icon={<IndustryIcon name={i.icon} className="size-5" />}
+              desc={i.promise}
               active={i.slug === active}
               arrow
               menu="products"
@@ -211,30 +244,41 @@ export function ProductsMenu({ country, onNavigate }: MenuProps) {
         </div>
 
         {INDUSTRIES.map((i) => (
-          <ProductPane key={i.slug} industry={i} hidden={i.slug !== active} country={country} onNavigate={onNavigate} />
+          <ProductPane
+            key={i.slug}
+            industry={i}
+            hidden={i.slug !== active}
+            country={country}
+            onNavigate={onNavigate}
+          />
         ))}
+
+        <FeaturedReads country={country} menu="products" onNavigate={onNavigate} />
       </div>
       <Bar links={PRODUCTS_BAR} country={country} menu="products" onNavigate={onNavigate} />
     </div>
   );
 }
 
-/** One industry's SaaS column, AI-native column and featured card. Same grid cells as the headline row. */
-function ProductPane({ industry, hidden, country, onNavigate }: { industry: Industry; hidden: boolean; country: CountryCode; onNavigate: () => void }) {
+/** One industry's SaaS column and AI-native column. */
+function ProductPane({
+  industry,
+  hidden,
+  country,
+  onNavigate,
+}: {
+  industry: Industry;
+  hidden: boolean;
+  country: CountryCode;
+  onNavigate: () => void;
+}) {
   const L = (href: string) => localHref(country, href);
-  const flagship = industry.products.find((p) => p.flagship) ?? industry.products[0]!;
   const list = (kind: 'saas' | 'ai') => (kind === 'saas' ? saasOf(industry) : aiOf(industry));
-  const card: FeaturedCard = {
-    eyebrow: `Featured in ${industry.shortName}`,
-    title: flagship.name,
-    text: flagship.summary,
-    cta: { label: `Explore ${flagship.name}`, href: productPath(industry, flagship) },
-  };
 
   return (
     <>
       {(['saas', 'ai'] as const).map((kind) => (
-        <div key={kind} hidden={hidden} className="border-l border-line px-8 pb-4">
+        <div key={kind} hidden={hidden} className="border-l border-line px-6 pb-4">
           <p className={HEADER}>{kind === 'saas' ? 'SaaS products' : 'AI-native products'}</p>
           {list(kind).map((p) => (
             <Row
@@ -255,31 +299,26 @@ function ProductPane({ industry, hidden, country, onNavigate }: { industry: Indu
           />
         </div>
       ))}
-      <div hidden={hidden} className="border-l border-line pb-4 pl-8">
-        <div className="h-full pt-2">
-          <Featured card={card} href={L(card.cta.href)} secondary={{ label: CTA.demo.label, href: L(CTA.demo.href) }} menu="products" onNavigate={onNavigate} />
-        </div>
-      </div>
     </>
   );
 }
 
-/** Industries: industries | business types | featured card | bar. */
+/** Industries: industries | business types | featured reads | bar. */
 export function IndustriesMenu({ country, onNavigate }: MenuProps) {
   const [active, setActive] = useState(INDUSTRIES[0]!.slug);
   const L = (href: string) => localHref(country, href);
 
   return (
     <div className={PANEL}>
-      <div className="grid grid-cols-[21rem_1fr_15rem] px-8 pt-4">
-        <div className="pb-4 pr-8">
+      <div className="grid grid-cols-[17rem_1fr_20rem] px-8 pt-4">
+        <div className="pb-4 pr-6">
           <p className={HEADER}>Industries</p>
           {INDUSTRIES.map((i) => (
             <Row
               key={i.slug}
               href={L(industryPath(i))}
               title={i.shortName}
-              icon={<IndustryIcon name={i.icon} className="size-5" />}
+              desc={i.promise}
               active={i.slug === active}
               arrow
               menu="industries"
@@ -291,8 +330,29 @@ export function IndustriesMenu({ country, onNavigate }: MenuProps) {
         </div>
 
         {INDUSTRIES.map((i) => (
-          <IndustryPane key={i.slug} industry={i} hidden={i.slug !== active} country={country} onNavigate={onNavigate} />
+          <div key={i.slug} hidden={i.slug !== active} className="border-l border-line px-6 pb-4">
+            <p className={HEADER}>Business types</p>
+            {i.verticals.map((v) => (
+              <Row
+                key={v.slug}
+                href={L(verticalPath(i, v))}
+                title={v.name}
+                desc={v.blurb}
+                menu="industries"
+                extra={{ industry: i.slug }}
+                onNavigate={onNavigate}
+              />
+            ))}
+            <ViewAll
+              href={L(industryPath(i))}
+              label={`${i.shortName} overview`}
+              menu="industries"
+              onNavigate={onNavigate}
+            />
+          </div>
         ))}
+
+        <FeaturedReads country={country} menu="industries" onNavigate={onNavigate} />
       </div>
       <Bar
         links={[
@@ -308,67 +368,37 @@ export function IndustriesMenu({ country, onNavigate }: MenuProps) {
   );
 }
 
-function IndustryPane({ industry, hidden, country, onNavigate }: { industry: Industry; hidden: boolean; country: CountryCode; onNavigate: () => void }) {
-  const L = (href: string) => localHref(country, href);
-  const card: FeaturedCard = {
-    eyebrow: 'Featured industry',
-    title: industry.shortName,
-    text: industry.promise,
-    cta: { label: `Explore ${industry.shortName}`, href: industryPath(industry) },
-  };
-  return (
-    <>
-      <div hidden={hidden} className="border-l border-line px-8 pb-4">
-        <p className={HEADER}>Business types</p>
-        {industry.verticals.map((v) => (
-          <Row
-            key={v.slug}
-            href={L(verticalPath(industry, v))}
-            title={v.name}
-            desc={v.blurb}
-            menu="industries"
-            extra={{ industry: industry.slug }}
-            onNavigate={onNavigate}
-          />
-        ))}
-        <ViewAll href={L(industryPath(industry))} label={`${industry.shortName} overview`} menu="industries" onNavigate={onNavigate} />
-      </div>
-      <div hidden={hidden} className="border-l border-line pb-4 pl-8">
-        <div className="h-full pt-2">
-          <Featured card={card} href={L(card.cta.href)} secondary={{ label: CTA.demo.label, href: L(CTA.demo.href) }} menu="industries" onNavigate={onNavigate} />
-        </div>
-      </div>
-    </>
-  );
-}
-
 /** Services, Partners, Insights, Events, Company: same rows, headers and bar, 1 or 2 columns. */
 export function ColumnsMenu({
   id,
   columns,
-  featured,
   bar,
   country,
   onNavigate,
-}: MenuProps & { id: string; columns: NavColumn[]; featured?: FeaturedCard; bar: NavLink[] }) {
+}: MenuProps & { id: string; columns: NavColumn[]; bar: NavLink[] }) {
   const L = (href: string) => localHref(country, href);
-  const width = columns.length > 1 ? 'w-[46rem]' : 'w-[26rem]';
+  const width = columns.length > 1 ? 'w-[48rem]' : 'w-[27rem]';
   return (
     <div className={`${PANEL} max-w-[calc(100vw-2rem)] ${width}`}>
       <div className="flex px-8 pt-4">
         {columns.map((c, idx) => (
-          <div key={c.title} className={`min-w-0 flex-1 pb-4 ${idx > 0 ? 'border-l border-line pl-8' : ''} ${idx < columns.length - 1 ? 'pr-8' : ''}`}>
+          <div
+            key={c.title}
+            className={`min-w-0 flex-1 pb-4 ${idx > 0 ? 'border-l border-line pl-6' : ''} ${idx < columns.length - 1 ? 'pr-6' : ''}`}
+          >
             <p className={HEADER}>{c.title}</p>
             {c.links.map((l) => (
-              <Row key={l.href} href={L(l.href)} title={l.label} desc={l.description} menu={id} onNavigate={onNavigate} />
+              <Row
+                key={l.href}
+                href={L(l.href)}
+                title={l.label}
+                desc={l.description}
+                menu={id}
+                onNavigate={onNavigate}
+              />
             ))}
           </div>
         ))}
-        {featured && (
-          <div className="w-64 shrink-0 border-l border-line pb-4 pl-8 pt-2">
-            <Featured card={featured} href={L(featured.cta.href)} menu={id} onNavigate={onNavigate} />
-          </div>
-        )}
       </div>
       <Bar links={bar} country={country} menu={id} onNavigate={onNavigate} />
     </div>
