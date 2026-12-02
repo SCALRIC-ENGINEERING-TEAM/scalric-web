@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+/*
+ * DESIGN TOKENS — the single place that controls colour, type and spacing.
+ * Brand blue is taken from the existing scalric.com (#1155d9); navy, teal and
+ * amber are the section 8 fallbacks from the build brief. Change here only.
+ */
+@theme {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dce8ff;
+  --color-brand-600: #1155d9;
+  --color-brand-700: #0d44b0;
+  --color-ink-950: #0a1326;
+  --color-ink-900: #14213d;
+  --color-ink-700: #33415c;
+  --color-ink-500: #5b6b82;
+  --color-line: #d9e1ec;
+  --color-surface: #f4f7fb;
+  --color-saas: #1f9e8f;
+  --color-ai: #d98a00;
+
+  --container-site: 75rem;
+  --shadow-card: 0 1px 2px rgb(20 33 61 / 0.06), 0 8px 24px -12px rgb(20 33 61 / 0.18);
+  --radius-card: 1rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-ink-900 antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-extrabold tracking-tight text-ink-950;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}

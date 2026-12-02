@@ -1,0 +1,70 @@
+'use client';
+
+import { useId, useState } from 'react';
+import { ArrowRight, Check } from 'lucide-react';
+import { submitLead } from '@/lib/api-client/leads';
+import type { CountryCode } from '@/lib/countries';
+
+type State = { status: 'idle' | 'sending' } | { status: 'done' } | { status: 'error'; message: string };
+
+export function NewsletterForm({ country }: { country: CountryCode }) {
+  const [state, setState] = useState<State>({ status: 'idle' });
+  const inputId = useId();
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    if (form.get('company_website')) return; // honeypot: bots fill hidden fields
+    setState({ status: 'sending' });
+    const result = await submitLead({
+      type: 'newsletter',
+      email: String(form.get('email') ?? '').trim(),
+      country,
+      source: 'footer-newsletter',
+      consent: true,
+    });
+    setState(result.ok ? { status: 'done' } : { status: 'error', message: result.message });
+  }
+
+  if (state.status === 'done') {
+    return (
+      <p role="status" className="flex items-center gap-2 rounded-lg bg-white/10 px-4 py-3 text-sm font-semibold text-white">
+        <Check aria-hidden className="size-4" /> Thanks. Check your inbox to confirm.
+      </p>
+    );
+  }
+
+  return (
+    <form onSubmit={onSubmit} noValidate={false} className="w-full">
+      <label htmlFor={inputId} className="sr-only">
+        Work email address
+      </label>
+      <div className="flex overflow-hidden rounded-lg bg-white">
+        <input
+          id={inputId}
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="Enter your email"
+          className="min-w-0 flex-1 px-3.5 py-3 text-sm text-ink-950 placeholder:text-ink-500 focus:outline-none"
+        />
+        {/* Honeypot. Hidden from people and assistive tech. */}
+        <input name="company_website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+        <button
+          type="submit"
+          disabled={state.status === 'sending'}
+          aria-label="Subscribe to the newsletter"
+          className="grid w-12 place-items-center bg-brand-600 text-white hover:bg-brand-700 disabled:opacity-60"
+        >
+          <ArrowRight aria-hidden className="size-5" />
+        </button>
+      </div>
+      {state.status === 'error' && (
+        <p role="alert" className="mt-2 text-sm text-amber-300">
+          {state.message}
+        </p>
+      )}
+    </form>
+  );
+}

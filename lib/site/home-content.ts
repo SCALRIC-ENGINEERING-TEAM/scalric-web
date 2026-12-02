@@ -1,0 +1,132 @@
+/**
+ * Homepage copy. Follows the Segment 4 blueprint: 12 blocks, outcome-led,
+ * plain words, every number carries a source and an "as of" date.
+ * Moves to the database (pages + page_blocks) once scalric-api exists.
+ */
+export const HOME_SEO = {
+  title: 'AI and SaaS Software for Small Businesses | Scalric',
+  description:
+    'Scalric builds SaaS and AI-native software for clinics, studios, gyms, hotels, trades and restaurants. Explore 48 products across 6 industries and book a demo.',
+  primaryKeyword: 'AI and SaaS software for small businesses',
+} as const;
+
+export const HERO = {
+  eyebrow: 'SaaS and AI-native products',
+  h1: 'Run your clinic, studio, hotel, restaurant or trade business on one platform',
+  sub: 'Scalric gives the businesses that run on appointments, orders and trust the software and AI assistants they need, built around your industry.',
+  bullets: ['Answers every call, 24/7', 'Books, bills and reminds for you', 'Built for your industry'],
+} as const;
+
+export const PRODUCT_TYPES = {
+  heading: 'Two kinds of product. One platform.',
+  intro:
+    'Every Scalric industry pack has software that runs the business and AI that does a job end to end. Use one or both.',
+  saas: {
+    label: 'SaaS',
+    title: 'Software that runs one area of your business',
+    points: [
+      'Calendar, records, orders, billing and reports in one place',
+      'Replaces spreadsheets, paper diaries and a pile of separate tools',
+      'Per location, per month. Start with a trial',
+    ],
+    cta: { label: 'Browse SaaS products', href: '/products/#saas' },
+  },
+  ai: {
+    label: 'AI-native',
+    title: 'An assistant that does one job, end to end',
+    points: [
+      'Answers calls, books slots and drafts notes and quotes',
+      'Hands over to your team when a person is needed',
+      'Add-on or usage-based. See it in a demo',
+    ],
+    cta: { label: 'Browse AI-native products', href: '/products/#ai-native' },
+  },
+} as const;
+
+export const FLAGSHIP = {
+  eyebrow: 'Flagship AI product',
+  title: 'AI Scribe: finish your charting in the room, not after hours',
+  sub: 'AI Scribe writes the visit note while the clinician talks to the patient. Review, edit, sign and move on to the next patient.',
+  benefits: [
+    { title: 'Structured notes', text: 'Clear, consistent notes in the format your specialty expects.' },
+    { title: 'Templates per specialty', text: 'Start from a template that fits how your clinic documents.' },
+    { title: 'You stay in control', text: 'Edit and sign every note before it reaches the record.' },
+  ],
+  cta: { label: 'Start a trial', href: '/start-a-trial/' },
+  secondary: { label: 'Explore AI Scribe', href: '/products/healthcare-medical/ai-scribe/' },
+} as const;
+
+/** Lead product per industry, from the Product Portfolio "first launches" list. */
+export const FEATURED_PRODUCTS = [
+  { industry: 'restaurants-food', product: 'order-online', outcome: 'Guests scan, order and pay from the table.' },
+  { industry: 'healthcare-medical', product: 'voice-receptionist', outcome: 'Every call answered and booked, even at 9 pm.' },
+  { industry: 'home-property', product: 'call-catcher-ai', outcome: 'Capture the job before a competitor picks up.' },
+  { industry: 'sports-fitness', product: 'retention-ai', outcome: 'Catch drop-off in the first 90 days.' },
+  { industry: 'travel-tourism', product: 'guest-journey', outcome: 'Room-service and spa bookings from one QR code.' },
+  { industry: 'education-training', product: 'scalric-academy', outcome: 'Replace spreadsheets and paper registers.' },
+] as const;
+
+export const HOW_IT_WORKS = {
+  heading: 'Live in three steps',
+  steps: [
+    { icon: 'plug', title: 'Connect', text: 'Import your clients, calendar and price list. We help with the move.' },
+    { icon: 'settings', title: 'Configure', text: 'Pick your industry pack. Set your services, hours and rules.' },
+    { icon: 'rocket', title: 'Go live', text: 'Take bookings and orders, and let the AI handle the busy hours.' },
+  ],
+} as const;
+
+export const PLATFORM = {
+  heading: 'One platform underneath everything',
+  intro:
+    'Scalric Core shares your customer data, billing and messaging across every product you add. Start with one tool. Add the next without starting over.',
+  layers: [
+    { title: 'Industry products', text: 'SaaS and AI-native products for your business type.' },
+    { title: 'Vertical pack', text: 'Terms, templates and workflows for your trade.' },
+    { title: 'Scalric Core', text: 'Shared customers, billing, messaging, reports and security.' },
+  ],
+} as const;
+
+/**
+ * Industry benchmarks, NOT Scalric customer results. Vendor-reported and directional;
+ * re-link each to its exact source page before launch (Segment 4, rule 9).
+ */
+export const BENCHMARKS = {
+  heading: 'The problems we build against',
+  note: 'Industry figures reported by vendors in 2025 to 2026. Directional, not Scalric customer results.',
+  items: [
+    { value: '32%', label: 'of calls missed by dental practices', source: 'CallRail', industry: 'Healthcare' },
+    { value: '45%', label: 'of new gym members cancel within 90 days', source: 'Wodify via BarBend', industry: 'Fitness' },
+    { value: '9%', label: 'larger average check reported with QR ordering', source: 'ChowNow', industry: 'Restaurants' },
+  ],
+} as const;
+
+export const SERVICES_STRIP = {
+  heading: 'Need something built for you?',
+  intro: 'Our team also builds, integrates and advises. Ready-made products first, custom work when you need it.',
+  cards: [
+    { icon: 'code', title: 'Build', text: 'Custom software, AI agents, websites and apps.', href: '/services/custom-software-development/' },
+    { icon: 'plug', title: 'Integrate', text: 'Connect your systems and move your data safely.', href: '/services/software-integration/' },
+    { icon: 'brain', title: 'Advise', text: 'AI and digital strategy that fits a small team.', href: '/services/ai-consultancy/' },
+  ],
+  cta: { label: 'Talk to an expert', href: '/contact/' },
+} as const;
+
+/** Planned launch articles (keyword plan). Block hides itself when this list is empty. */
+export interface InsightCard {
+  type: string;
+  title: string;
+  href: string;
+  industry: string;
+  readTime: string;
+}
+
+export const LATEST_INSIGHTS: readonly InsightCard[] = [
+  { type: 'Guide', title: 'How to reduce dental no-shows: a practical guide', href: '/insights/guides/reduce-dental-no-shows/', industry: 'Healthcare', readTime: '9 min read' },
+  { type: 'Guide', title: 'The complete guide to QR code ordering for restaurants', href: '/insights/guides/qr-code-ordering-restaurants/', industry: 'Restaurants', readTime: '11 min read' },
+  { type: 'Blog', title: 'Why 45% of new gym members quit, and how to keep them', href: '/insights/blog/gym-member-retention/', industry: 'Fitness', readTime: '7 min read' },
+];
+
+export const FINAL_CTA = {
+  title: 'See Scalric on your business',
+  text: 'Book a demo and we will walk you through the products for your industry, using examples from your own business.',
+} as const;

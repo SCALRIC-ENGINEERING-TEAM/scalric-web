@@ -1,0 +1,76 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { COUNTRIES, COUNTRY_CODES, countryPath, type CountryCode } from '@/lib/countries';
+import { stripCountry } from '@/lib/countries/href';
+
+/**
+ * Links to the SAME page in the other country folder. Plain links, never an IP redirect,
+ * so crawlers can reach every version. Remembers the choice in a cookie for the banner.
+ */
+export function CountrySwitcher({ country, align = 'right' }: { country: CountryCode; align?: 'left' | 'right' }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const page = stripCountry(usePathname());
+  const current = COUNTRIES[country];
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        aria-haspopup="true"
+        aria-expanded={open}
+        aria-label={`Country: ${current.name}. Change country`}
+        onClick={() => setOpen((v) => !v)}
+        className="flex h-10 items-center gap-1.5 rounded-lg border border-line bg-white px-3 text-sm font-semibold text-ink-950 shadow-sm hover:bg-surface"
+      >
+        <span>{country.toUpperCase()}</span>
+        <ChevronDown aria-hidden className={`size-4 transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <ul
+          className={`absolute z-50 mt-2 w-56 rounded-xl border border-line bg-white p-1.5 shadow-card ${
+            align === 'right' ? 'right-0' : 'left-0'
+          }`}
+        >
+          {COUNTRY_CODES.map((code) => (
+            <li key={code}>
+              <Link
+                href={countryPath(code, page)}
+                hrefLang={COUNTRIES[code].hreflang}
+                onClick={() => {
+                  document.cookie = `scalric_country=${code}; path=/; max-age=31536000; samesite=lax`;
+                  setOpen(false);
+                }}
+                aria-current={code === country ? 'true' : undefined}
+                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm hover:bg-surface ${
+                  code === country ? 'bg-brand-50 font-bold text-brand-700' : 'font-medium text-ink-900'
+                }`}
+              >
+                <span aria-hidden className="w-7 rounded bg-surface px-1 py-0.5 text-center text-xs font-bold text-ink-700">
+                  {code.toUpperCase()}
+                </span>
+                {COUNTRIES[code].name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
