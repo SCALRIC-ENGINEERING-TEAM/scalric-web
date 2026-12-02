@@ -6,7 +6,6 @@ import { homeJsonLd } from '@/lib/schema/organization';
 import { HOME_SEO } from '@/lib/site/home-content';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Hero } from '@/components/blocks/home/Hero';
-import { ProofBar } from '@/components/blocks/home/ProofBar';
 import { IndustryPicker } from '@/components/blocks/home/IndustryPicker';
 import { ProductTypes } from '@/components/blocks/home/ProductTypes';
 import { Flagship } from '@/components/blocks/home/Flagship';
@@ -26,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildMetadata({ country, path: '/', title: HOME_SEO.title, description: HOME_SEO.description });
 }
 
-/** Home: 12 blocks in the order set by the Segment 4 blueprint. Header is block 1, footer block 12 (layout). */
+/** Home: 12 blocks per the Segment 4 blueprint. Header and footer come from the layout; the stats row lives in the hero. */
 export default async function HomePage({ params }: Props) {
   const { country } = await params;
   if (!isCountryCode(country)) notFound();
@@ -35,7 +34,6 @@ export default async function HomePage({ params }: Props) {
     <>
       <JsonLd data={homeJsonLd(country)} />
       <Hero country={country} />
-      <ProofBar />
       <IndustryPicker country={country} />
       <ProductTypes country={country} />
       <Flagship country={country} />

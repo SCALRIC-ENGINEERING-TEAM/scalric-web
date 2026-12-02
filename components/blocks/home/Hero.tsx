@@ -1,28 +1,48 @@
-import { CalendarCheck, Check, Mic } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { LinkButton } from '@/components/ui/LinkButton';
+import { INDUSTRIES, PRODUCT_COUNT, VERTICAL_COUNT } from '@/lib/site/catalog';
 import { HERO } from '@/lib/site/home-content';
 import { CTA } from '@/lib/site/navigation';
 import { localHref } from '@/lib/countries/href';
 import type { CountryCode } from '@/lib/countries';
+import { HeroVideo } from './HeroVideo';
 
-/** Block 1. The page's only <h1>. One primary CTA above the fold, one quiet text link. */
+/**
+ * Blocks 1 and 2: video hero + stats row (CNCF pattern).
+ * The page's only <h1>. One primary CTA above the fold, one quiet text link.
+ * Stats are true catalogue counts; customer numbers stay hidden until they are real.
+ */
 export function Hero({ country }: { country: CountryCode }) {
+  const stats = [
+    { value: INDUSTRIES.length, label: 'Industries' },
+    { value: PRODUCT_COUNT, label: 'Products' },
+    { value: VERTICAL_COUNT, label: 'Business types' },
+    { value: 3, label: 'Countries: US, UK, AU' },
+  ];
+
   return (
-    <section aria-labelledby="home-h1" className="relative overflow-hidden bg-ink-900 text-white">
+    <section aria-labelledby="home-h1" className="relative isolate overflow-hidden bg-ink-950 text-white">
+      <HeroVideo />
+      {/* Navy wash: strongest behind the text on the left, lighter on the right so the video still shows. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_85%_0%,rgb(17_85_217/0.45),transparent_60%)]"
+        className="absolute inset-0 bg-[linear-gradient(90deg,rgb(10_19_38/0.92)_0%,rgb(10_19_38/0.7)_45%,rgb(10_19_38/0.25)_100%)] max-md:bg-ink-950/75"
       />
-      <Container className="relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
-        <div>
-          <p className="mb-4 text-sm font-bold uppercase tracking-[0.14em] text-brand-100">{HERO.eyebrow}</p>
-          <h1 id="home-h1" className="!text-white text-4xl leading-[1.1] sm:text-5xl lg:text-[3.5rem]">
-            {HERO.h1}
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-950/80 to-transparent" />
+
+      <Container className="relative flex min-h-[40rem] flex-col justify-end gap-10 pb-10 pt-20 lg:min-h-[44rem] lg:gap-14 lg:pb-14">
+        <div className="max-w-4xl">
+          <p className="mb-5 text-sm font-bold uppercase tracking-[0.18em] text-brand-100">{HERO.eyebrow}</p>
+          <h1 id="home-h1" className="!text-white text-[2.5rem] leading-[1.05] sm:text-6xl lg:text-7xl">
+            <span className="font-extrabold">Run your clinic, studio, hotel, restaurant or trade business</span>{' '}
+            <span className="font-light">on one platform</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">{HERO.sub}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <LinkButton href={localHref(country, CTA.demo.href)} size="lg" arrow>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">{HERO.sub}</p>
+        </div>
+
+        <div className="flex flex-col gap-8 border-t border-white/25 pt-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <LinkButton href={localHref(country, CTA.demo.href)} size="lg" arrow className="uppercase tracking-wide">
               {CTA.demo.label}
             </LinkButton>
             <LinkButton
@@ -34,75 +54,16 @@ export function Hero({ country }: { country: CountryCode }) {
               {CTA.pricing.label}
             </LinkButton>
           </div>
-          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/75">
-            {HERO.bullets.map((b) => (
-              <li key={b} className="flex items-center gap-2">
-                <Check aria-hidden className="size-4 text-brand-100" /> {b}
-              </li>
+          <dl className="grid grid-cols-2 gap-x-10 gap-y-5 sm:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <dd className="text-4xl font-extrabold leading-none text-white lg:text-5xl">{s.value}</dd>
+                <dt className="mt-1.5 text-sm font-medium text-white/75">{s.label}</dt>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
-
-        <ProductPreview />
       </Container>
     </section>
-  );
-}
-
-/** Coded product UI (no stock photos): a Voice Receptionist call beside the booked calendar slot. */
-function ProductPreview() {
-  const slots = [
-    { time: '9:00', label: 'Check-up', taken: true },
-    { time: '9:30', label: 'New patient, toothache', booked: true },
-    { time: '10:15', label: 'Hygiene visit', taken: true },
-    { time: '11:00', label: 'Open', taken: false },
-  ];
-  return (
-    <figure className="relative mx-auto w-full max-w-xl" aria-label="Example: Scalric Voice Receptionist answers a call and books the slot">
-      <div aria-hidden className="grid gap-4 rounded-2xl bg-white p-4 text-ink-900 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.6)] sm:grid-cols-[1.1fr_0.9fr]">
-        <div className="rounded-xl bg-surface p-4">
-          <div className="mb-3 flex items-center gap-2 text-xs font-bold text-ink-500">
-            <span className="grid size-6 place-items-center rounded-full bg-brand-600 text-white">
-              <Mic className="size-3.5" />
-            </span>
-            Voice Receptionist · 9:12 pm
-          </div>
-          <div className="space-y-2.5 text-[0.82rem] leading-snug">
-            <p className="max-w-[92%] rounded-xl rounded-tl-sm bg-white p-2.5 shadow-sm">
-              <b className="text-ink-500">Caller</b>
-              <br />I have a toothache. Can I come in tomorrow?
-            </p>
-            <p className="ml-auto max-w-[92%] rounded-xl rounded-tr-sm bg-brand-600 p-2.5 text-white">
-              <b className="text-brand-100">Scalric</b>
-              <br />I have 9:30 am with Dr. Patel. Shall I book it?
-            </p>
-            <p className="max-w-[92%] rounded-xl rounded-tl-sm bg-white p-2.5 shadow-sm">
-              <b className="text-ink-500">Caller</b>
-              <br />Yes please.
-            </p>
-          </div>
-        </div>
-        <div className="rounded-xl border border-line p-4">
-          <div className="mb-3 flex items-center gap-2 text-xs font-bold text-ink-500">
-            <CalendarCheck className="size-4 text-brand-600" /> Tomorrow
-          </div>
-          <ul className="space-y-2 text-[0.8rem]">
-            {slots.map((s) => (
-              <li
-                key={s.time}
-                className={`flex items-center gap-2 rounded-lg px-2.5 py-2 ${
-                  s.booked ? 'bg-brand-600 font-bold text-white' : s.taken ? 'bg-surface text-ink-500' : 'border border-dashed border-line text-ink-500'
-                }`}
-              >
-                <span className="w-9 font-bold">{s.time}</span>
-                <span className="truncate">{s.label}</span>
-                {s.booked && <Check className="ml-auto size-4 shrink-0" />}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <figcaption className="mt-3 text-center text-xs text-white/60">Illustrative example</figcaption>
-    </figure>
   );
 }

@@ -122,10 +122,13 @@ export function Header({ country }: { country: CountryCode }) {
           <div className="hidden sm:block">
             <CountrySwitcher country={country} />
           </div>
-          <LinkButton href={localHref(country, CTA.trial.href)} variant="outline" size="sm" className="hidden xl:inline-flex">
-            {CTA.trial.label.replace('Start a trial', 'Start a Trial')}
-          </LinkButton>
-          <LinkButton href={localHref(country, CTA.demo.href)} size="sm" className="hidden sm:inline-flex">
+          <div className="hidden xl:block">
+            <LinkButton href={localHref(country, CTA.trial.href)} variant="outline" size="sm">
+              Start a Trial
+            </LinkButton>
+          </div>
+          {/* Book a demo is never hidden, on any screen (build brief). */}
+          <LinkButton href={localHref(country, CTA.demo.href)} size="sm">
             Book a Demo
           </LinkButton>
           <button

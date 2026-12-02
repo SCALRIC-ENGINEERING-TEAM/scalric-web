@@ -3,6 +3,7 @@ import { Manrope } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { COUNTRIES, COUNTRY_CODES, isCountryCode } from '@/lib/countries';
 import { SITE } from '@/lib/site/config';
+import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import '../globals.css';
@@ -45,6 +46,7 @@ export default async function CountryLayout({
         >
           Skip to main content
         </a>
+        <AnnouncementBar country={country} />
         <Header country={country} />
         <main id="main">{children}</main>
         <Footer country={country} />
