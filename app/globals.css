@@ -67,3 +67,16 @@
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none !important; }
 }
+
+/* AI Scribe "listening" waveform. Static bars for visitors who prefer reduced motion. */
+@keyframes scribe-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.scribe-bar {
+  transform-origin: center;
+  animation: scribe-bar 1.1s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scribe-bar { animation: none !important; transform: scaleY(0.7); }
+}
