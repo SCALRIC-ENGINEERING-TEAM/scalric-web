@@ -57,7 +57,7 @@ export function Footer({ country }: { country: CountryCode }) {
           </p>
         </div>
 
-        <div className="mx-auto w-full max-w-[90rem] px-3 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-site px-3 sm:px-6 lg:px-8">
           <div className="rounded-t-[1.75rem] bg-white px-6 pb-10 pt-10 text-ink-900 shadow-[0_-20px_60px_-30px_rgb(0_0_0/0.5)] sm:px-10 sm:pt-12 lg:px-14">
             <div className="grid gap-12 lg:grid-cols-[minmax(0,17rem)_1fr]">
               <div>
@@ -116,7 +116,7 @@ export function Footer({ country }: { country: CountryCode }) {
 
       {/* 3: slim legal bar */}
       <div className="border-t border-white/10 bg-ink-950">
-        <div className="mx-auto flex w-full max-w-[90rem] flex-col gap-5 px-4 py-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <div className="mx-auto flex w-full max-w-site flex-col gap-5 px-4 py-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.7rem] uppercase tracking-wide text-white/65">
             <p>
               © {year} {SITE.name}
@@ -148,7 +148,7 @@ export function Footer({ country }: { country: CountryCode }) {
                 </li>
               ))}
             </ul>
-            <CountrySwitcher country={country} tone="dark" dropUp />
+            <div id="country-switcher"><CountrySwitcher country={country} tone="dark" dropUp /></div>
             <a
               href="#main"
               aria-label="Back to top"

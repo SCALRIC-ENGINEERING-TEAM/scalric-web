@@ -79,10 +79,10 @@ export function MobileDrawer({ country, open, onClose }: { country: CountryCode;
       </nav>
       <div className="grid grid-cols-2 gap-3 border-t border-line bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <LinkButton href={L(CTA.trial.href)} variant="outline" size="lg">
-          Start a Trial
+          {CTA.trial.label}
         </LinkButton>
         <LinkButton href={L(CTA.demo.href)} size="lg">
-          Book a Demo
+          {CTA.demo.label}
         </LinkButton>
       </div>
     </div>

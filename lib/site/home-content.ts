@@ -4,17 +4,16 @@
  * Moves to the database (pages + page_blocks) once scalric-api exists.
  */
 export const HOME_SEO = {
-  title: 'AI and SaaS Software for Small Businesses | Scalric',
+  title: 'Scalric: SaaS and AI Software for 6 Industries',
   description:
-    'Scalric builds SaaS and AI-native software for clinics, studios, gyms, hotels, trades and restaurants. Explore 48 products across 6 industries and book a demo.',
+    'SaaS and AI-native software for clinics, studios, gyms, hotels, trades and restaurants in the US, UK and Australia. Explore 48 products and book a demo.',
   primaryKeyword: 'AI and SaaS software for small businesses',
 } as const;
 
 export const HERO = {
-  eyebrow: 'SaaS and AI-native products',
-  h1: 'Run your clinic, studio, hotel, restaurant or trade business on one platform',
-  sub: 'Scalric gives the businesses that run on appointments, orders and trust the software and AI assistants they need, built around your industry.',
-  bullets: ['Answers every call, 24/7', 'Books, bills and reminds for you', 'Built for your industry'],
+  eyebrow: { label: 'SaaS and AI-native products', href: '/products/' },
+  h1: 'SaaS and AI software for clinics, studios, hotels, restaurants and trades',
+  sub: 'Run appointments, orders and bookings in one platform, with AI assistants built for your industry. Available in the US, UK and Australia.',
 } as const;
 
 export const PRODUCT_TYPES = {

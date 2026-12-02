@@ -53,7 +53,7 @@ export function Header({ country }: { country: CountryCode }) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-      <div ref={barRef} className="relative mx-auto flex h-16 w-full max-w-[90rem] items-center gap-4 px-4 sm:px-6 lg:px-8">
+      <div ref={barRef} className="relative mx-auto flex h-16 w-full max-w-site items-center gap-4 px-4 sm:px-6 lg:px-8">
         <Logo country={country} priority />
 
         <nav aria-label="Main" className="ml-4 hidden flex-1 lg:block" onMouseLeave={scheduleClose}>
@@ -124,12 +124,12 @@ export function Header({ country }: { country: CountryCode }) {
           </div>
           <div className="hidden xl:block">
             <LinkButton href={localHref(country, CTA.trial.href)} variant="outline" size="sm">
-              Start a Trial
+              {CTA.trial.label}
             </LinkButton>
           </div>
           {/* Book a demo is never hidden, on any screen (build brief). */}
           <LinkButton href={localHref(country, CTA.demo.href)} size="sm">
-            Book a Demo
+            {CTA.demo.label}
           </LinkButton>
           <button
             type="button"
