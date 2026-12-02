@@ -178,7 +178,8 @@ export const BENCHMARKS = {
 } as const;
 
 export const SERVICES_STRIP = {
-  heading: 'Need something built for you?',
+  eyebrow: 'Research, consultancy and AI solutions',
+  heading: 'Need something custom?',
   intro:
     'Our team also builds, integrates and advises. Ready-made products first, custom work when you need it.',
   cards: [
@@ -201,7 +202,8 @@ export const SERVICES_STRIP = {
       href: '/services/ai-consultancy/',
     },
   ],
-  cta: { label: 'Talk to an expert', href: '/contact/' },
+  cta: { label: 'Explore our services', href: '/services/' },
+  secondary: { label: 'See customer results', href: '/insights/case-studies/' },
 } as const;
 
 /** Planned launch articles (keyword plan). Block hides itself when this list is empty. */

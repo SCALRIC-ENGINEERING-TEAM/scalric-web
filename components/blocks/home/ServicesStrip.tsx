@@ -17,18 +17,22 @@ export function ServicesStrip({ country }: { country: CountryCode }) {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
             id="services-h2"
-            eyebrow="Services and consultancy"
+            eyebrow={SERVICES_STRIP.eyebrow}
             title={SERVICES_STRIP.heading}
             intro={SERVICES_STRIP.intro}
           />
-          <LinkButton
-            href={localHref(country, SERVICES_STRIP.cta.href)}
-            variant="outline"
-            arrow
-            className="self-start lg:self-auto"
-          >
-            {SERVICES_STRIP.cta.label}
-          </LinkButton>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 self-start lg:self-auto">
+            <LinkButton href={localHref(country, SERVICES_STRIP.cta.href)} variant="outline" arrow>
+              {SERVICES_STRIP.cta.label}
+            </LinkButton>
+            <LinkButton
+              href={localHref(country, SERVICES_STRIP.secondary.href)}
+              variant="text"
+              arrow
+            >
+              {SERVICES_STRIP.secondary.label}
+            </LinkButton>
+          </div>
         </div>
         <ul className="mt-10 grid gap-5 md:grid-cols-3">
           {SERVICES_STRIP.cards.map((c) => {
