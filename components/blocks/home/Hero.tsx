@@ -8,7 +8,6 @@ import { CTA } from '@/lib/site/navigation';
 import { localHref } from '@/lib/countries/href';
 import type { CountryCode } from '@/lib/countries';
 import { HeroVideo } from './HeroVideo';
-import { ProductCollage } from './ProductCollage';
 
 /**
  * Blocks 1 and 2: hero + stats row.
@@ -30,11 +29,11 @@ export function Hero({ country }: { country: CountryCode }) {
       {/* Strong navy wash keeps the subhead above 4.5:1 contrast over the video. */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(90deg,rgb(10_19_38/0.94)_0%,rgb(10_19_38/0.86)_55%,rgb(10_19_38/0.6)_100%)] max-md:bg-ink-950/85"
+        className="absolute inset-0 bg-[linear-gradient(90deg,rgb(10_19_38/0.94)_0%,rgb(10_19_38/0.82)_45%,rgb(10_19_38/0.3)_100%)] max-md:bg-ink-950/85"
       />
 
       <Container className="relative pb-8 pt-12 sm:pt-16 lg:pb-12 lg:pt-20">
-        <div className="grid grid-cols-12 items-center gap-6">
+        <div className="grid grid-cols-12 gap-6">
           <div className="col-span-12 lg:col-span-8">
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] sm:text-sm">
               <Link
@@ -67,9 +66,6 @@ export function Hero({ country }: { country: CountryCode }) {
             </div>
           </div>
 
-          <div className="col-span-4 hidden lg:block">
-            <ProductCollage country={country} />
-          </div>
         </div>
 
         <dl className="mt-10 grid grid-cols-3 border-t border-white/25 pt-6 lg:mt-12 lg:pt-8">
