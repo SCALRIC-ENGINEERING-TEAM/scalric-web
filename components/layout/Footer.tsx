@@ -19,19 +19,19 @@ const PROOF = [
   {
     value: INDUSTRIES.length,
     label: 'Industries',
-    text: 'Clinics, studios, hotels, restaurants and more',
+    text: 'Clinics, hotels, restaurants and more',
     href: '/industries/',
   },
   {
     value: PRODUCT_COUNT,
     label: 'Products',
-    text: 'SaaS and AI-native, built for one job each',
+    text: 'SaaS and AI-native, one job each',
     href: '/products/',
   },
   {
     value: COUNTRY_CODES.length,
     label: 'Countries',
-    text: 'United States, United Kingdom, Australia and India',
+    text: 'US, UK, Australia and India',
     href: '#country-switcher',
   },
 ] as const;
@@ -103,24 +103,23 @@ export function Footer({ country }: { country: CountryCode }) {
               </p>
             </div>
 
-            <ul className="grid gap-3">
+            <ul className="grid gap-3.5">
               {PROOF.map((p) => (
                 <li key={p.label}>
                   <Link
                     href={p.href.startsWith('#') ? p.href : L(p.href)}
-                    className="group flex items-center gap-5 rounded-2xl border border-white/20 bg-white/10 px-5 py-4 backdrop-blur-sm transition-colors hover:bg-white/15"
+                    className="group flex min-h-[5.25rem] items-center gap-5 rounded-2xl border border-white/20 bg-white/[0.12] px-5 py-4 backdrop-blur-sm transition-colors hover:border-white/35 hover:bg-white/[0.18]"
                   >
-                    <span className="w-14 text-4xl font-extrabold tabular-nums text-white">
+                    <span className="w-14 shrink-0 border-r border-white/20 pr-4 text-right text-3xl font-extrabold tabular-nums leading-none text-white">
                       {p.value}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block font-bold text-white">{p.label}</span>
-                      <span className="block text-sm text-white/75">{p.text}</span>
+                      <span className="block text-base font-bold text-white">{p.label}</span>
+                      <span className="mt-0.5 block text-sm text-white/75">{p.text}</span>
                     </span>
-                    <ArrowRight
-                      aria-hidden
-                      className="size-5 shrink-0 text-white/70 transition-transform group-hover:translate-x-0.5 group-hover:text-white"
-                    />
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/15 text-white transition-colors group-hover:bg-white group-hover:text-brand-700">
+                      <ArrowRight aria-hidden className="size-4" />
+                    </span>
                   </Link>
                 </li>
               ))}
