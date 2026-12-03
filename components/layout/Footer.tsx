@@ -21,10 +21,10 @@ const SOCIALS = [
 ];
 
 /**
- * Three layers, identical on every page:
+ * Two layers, identical on every page:
  *  1. Closing call to action over the brand imagery (so every page ends with a next step)
- *  2. A rounded panel of real links: 5 link columns, brand + trust notes, newsletter
- *  3. A clean light bar: logo and socials, region and legal links, copyright and back to top
+ *  2. One white box holding everything else: brand and trust notes, 5 link columns, newsletter,
+ *     and a last row with the copyright, legal links, socials, region picker and back to top
  * Server component: all links are in the HTML for crawlers.
  */
 export function Footer({ country }: { country: CountryCode }) {
@@ -73,10 +73,11 @@ export function Footer({ country }: { country: CountryCode }) {
         </div>
 
         <div className="mx-auto w-full max-w-site px-3 sm:px-6 lg:px-8">
-          <div className="rounded-t-[1.75rem] bg-white px-6 pb-10 pt-10 text-ink-900 shadow-[0_-20px_60px_-30px_rgb(0_0_0/0.5)] sm:px-10 sm:pt-12 lg:px-14">
+          <div className="rounded-t-[1.75rem] bg-white px-6 pb-8 pt-10 text-ink-900 shadow-[0_-20px_60px_-30px_rgb(0_0_0/0.5)] sm:px-10 sm:pt-12 lg:px-14">
             <div className="grid gap-12 lg:grid-cols-[minmax(0,17rem)_1fr]">
               <div>
-                <p className="text-base font-extrabold text-ink-950">{SITE.tagline}</p>
+                <Logo country={country} />
+                <p className="mt-4 text-base font-extrabold text-ink-950">{SITE.tagline}</p>
                 <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink-500">
                   SaaS and AI-native software for clinics, studios, gyms, hotels, trades and
                   restaurants in the United States, United Kingdom, Australia and India.
@@ -138,73 +139,63 @@ export function Footer({ country }: { country: CountryCode }) {
                 <NewsletterForm country={country} />
               </div>
             </div>
-          </div>
-        </div>
-      </div>
 
-      {/* 3: clean light legal bar: brand and socials, region and legal links, copyright */}
-      <div className="bg-surface text-ink-950">
-        <div className="mx-auto flex w-full max-w-site flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-6">
-            <Logo country={country} />
-            <ul className="flex flex-wrap items-center gap-5" aria-label="Scalric on social media">
-              {SOCIALS.map(({ label, href, Icon }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer me"
-                    aria-label={label}
-                    className="block text-ink-950 transition-colors hover:text-brand-600 focus-visible:text-brand-600"
-                  >
-                    <Icon className="size-6" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-wrap items-center gap-4">
-              <div id="country-switcher">
-                <CountrySwitcher country={country} tone="plain" dropUp align="left" />
+            {/* Bottom row of the box: copyright and legal links, socials, region, back to top */}
+            <div className="mt-8 flex flex-col gap-5 border-t border-line pt-6 text-sm lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-6">
+                <p className="text-ink-500">
+                  © {year} {SITE.name}. All rights reserved.
+                </p>
+                <nav aria-label="Legal">
+                  <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium text-ink-950">
+                    {LEGAL_LINKS.map((l) => (
+                      <li key={l.href}>
+                        {l.href === '/legal/cookies/' ? (
+                          <CookieSettingsLink
+                            label={l.label}
+                            className="transition-colors hover:text-brand-600 hover:underline"
+                          />
+                        ) : (
+                          <Link
+                            href={L(l.href)}
+                            className="transition-colors hover:text-brand-600 hover:underline"
+                          >
+                            {l.label}
+                          </Link>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
               </div>
-              <p className="text-sm text-ink-500">Serving the US, UK, Australia and India</p>
-            </div>
 
-            <nav aria-label="Legal">
-              <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.95rem] font-medium text-ink-950">
-                {LEGAL_LINKS.map((l) => (
-                  <li key={l.href}>
-                    {l.href === '/legal/cookies/' ? (
-                      <CookieSettingsLink
-                        label={l.label}
-                        className="transition-colors hover:text-brand-600 hover:underline"
-                      />
-                    ) : (
-                      <Link
-                        href={L(l.href)}
-                        className="transition-colors hover:text-brand-600 hover:underline"
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                <ul className="flex items-center gap-4" aria-label="Scalric on social media">
+                  {SOCIALS.map(({ label, href, Icon }) => (
+                    <li key={label}>
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer me"
+                        aria-label={label}
+                        className="block text-ink-950 transition-colors hover:text-brand-600 focus-visible:text-brand-600"
                       >
-                        {l.label}
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-
-          <div className="flex flex-col gap-3 text-sm text-ink-500 sm:flex-row sm:items-center sm:justify-between">
-            <p>
-              © {year} {SITE.name}. {SITE.tagline}. All rights reserved.
-            </p>
-            <a
-              href="#main"
-              className="inline-flex items-center gap-1.5 font-medium text-ink-950 hover:text-brand-600"
-            >
-              Back to top <ArrowUp aria-hidden className="size-4" />
-            </a>
+                        <Icon className="size-5" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <div id="country-switcher">
+                  <CountrySwitcher country={country} tone="plain" dropUp />
+                </div>
+                <a
+                  href="#main"
+                  className="inline-flex items-center gap-1.5 font-medium text-ink-950 transition-colors hover:text-brand-600"
+                >
+                  Back to top <ArrowUp aria-hidden className="size-4" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
