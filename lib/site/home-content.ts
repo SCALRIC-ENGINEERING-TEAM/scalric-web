@@ -34,32 +34,6 @@ export const HERO = {
   sub: 'Run appointments, orders and bookings in one platform, with AI assistants built for your industry. Available in the US, UK, Australia and India.',
 } as const;
 
-export const PRODUCT_TYPES = {
-  heading: 'Two kinds of product. One platform.',
-  intro:
-    'Every Scalric industry pack has software that runs the business and AI that does a job end to end. Use one or both.',
-  saas: {
-    label: 'SaaS',
-    title: 'Software that runs one area of your business',
-    points: [
-      'Calendar, records, orders, billing and reports in one place',
-      'Replaces spreadsheets, paper diaries and a pile of separate tools',
-      'Per location, per month. Start with a trial',
-    ],
-    cta: { label: 'Browse SaaS products', href: '/products/#saas' },
-  },
-  ai: {
-    label: 'AI-native',
-    title: 'An assistant that does one job, end to end',
-    points: [
-      'Answers calls, books slots and drafts notes and quotes',
-      'Hands over to your team when a person is needed',
-      'Add-on or usage-based. See it in a demo',
-    ],
-    cta: { label: 'Browse AI-native products', href: '/products/#ai-native' },
-  },
-} as const;
-
 export const FLAGSHIP = {
   eyebrow: 'Flagship AI product',
   title: 'AI Scribe: finish your charting in the room, not after hours',
@@ -117,22 +91,22 @@ export const FEATURED_PRODUCTS = [
 ] as const;
 
 export const HOW_IT_WORKS = {
-  heading: 'Live in three steps',
+  eyebrow: 'How it works',
+  heading: 'From first conversation to your first booking',
+  intro:
+    'Three steps to move your business onto Scalric, without losing customers, bookings or data on the way.',
   steps: [
     {
-      icon: 'plug',
-      title: 'Connect',
-      text: 'Import your clients, calendar and price list. We help with the move.',
+      title: 'Connect your customers and calendar',
+      text: 'Import your clients, calendar and price list. Our team helps with the move, so you never start from a blank page.',
     },
     {
-      icon: 'settings',
-      title: 'Configure',
-      text: 'Pick your industry pack. Set your services, hours and rules.',
+      title: 'Set up your industry pack',
+      text: 'Choose the pack for your business type, then set your services, opening hours and rules. Templates and terms for your trade are ready to use.',
     },
     {
-      icon: 'rocket',
-      title: 'Go live',
-      text: 'Take bookings and orders, and let the AI handle the busy hours.',
+      title: 'Go live and let AI take the busy hours',
+      text: 'Take bookings and orders online and switch on assistants for calls, reminders and notes. You review what matters, and we keep improving it with you.',
     },
   ],
 } as const;

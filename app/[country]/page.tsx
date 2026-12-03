@@ -46,7 +46,7 @@ export default async function HomePage({ params }: Props) {
       <Flagship country={country} />
       <Capabilities country={country} />
       <FeaturedProducts country={country} />
-      <HowItWorks />
+      <HowItWorks country={country} />
       <Platform />
       <Benchmarks />
       <ServicesStrip country={country} />

@@ -1,31 +1,99 @@
-import { Plug, Rocket, Settings2 } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
-import { SectionHeading } from '@/components/ui/SectionHeading';
+import { LinkButton } from '@/components/ui/LinkButton';
 import { HOW_IT_WORKS } from '@/lib/site/home-content';
+import { localHref } from '@/lib/countries/href';
+import { CTA } from '@/lib/site/navigation';
+import type { CountryCode } from '@/lib/countries';
 
-const ICONS = { plug: Plug, settings: Settings2, rocket: Rocket } as const;
+/** Where each step sits on the curve, as a share of the picture's width and height. */
+const POSITIONS = [
+  { x: '31.7%', y: '70%' },
+  { x: '58.3%', y: '51.5%' },
+  { x: '75%', y: '20%' },
+] as const;
 
-/** Block 7. Three short steps with icons. */
-export function HowItWorks() {
+/**
+ * Block 7. Three steps along a curved path that climbs from left to right.
+ * On large screens the steps sit on the curve; on small screens the same list becomes a simple
+ * vertical timeline. The text exists once in the HTML, so search engines read it once.
+ */
+export function HowItWorks({ country }: { country: CountryCode }) {
   return (
-    <section aria-labelledby="how-h2" className="bg-white py-20 lg:py-24">
+    <section aria-labelledby="how-h2" className="overflow-hidden bg-white py-20 lg:py-28">
       <Container>
-        <SectionHeading id="how-h2" title={HOW_IT_WORKS.heading} align="center" />
-        <ol className="mt-12 grid gap-8 md:grid-cols-3">
-          {HOW_IT_WORKS.steps.map((s, i) => {
-            const Icon = ICONS[s.icon];
-            return (
-              <li key={s.title} className="relative text-center">
-                <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-brand-50 text-brand-600">
-                  <Icon aria-hidden className="size-7" strokeWidth={1.75} />
+        <div className="relative lg:aspect-[1200/640]">
+          {/* The path. Large screens only; its points match POSITIONS. */}
+          <svg
+            aria-hidden
+            focusable="false"
+            viewBox="0 0 1200 640"
+            className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
+          >
+            <defs>
+              <filter id="how-glow" x="-10%" y="-30%" width="120%" height="160%">
+                <feGaussianBlur stdDeviation="7" />
+              </filter>
+            </defs>
+            <path
+              d="M0,300 C190,300 220,450 380,450 C540,450 540,330 700,330 C860,330 880,130 1060,130 L1200,130"
+              fill="none"
+              stroke="#f5a524"
+              strokeWidth="9"
+              strokeLinecap="round"
+              opacity="0.5"
+              filter="url(#how-glow)"
+            />
+            <path
+              d="M0,300 C190,300 220,450 380,450 C540,450 540,330 700,330 C860,330 880,130 1060,130 L1200,130"
+              fill="none"
+              stroke="#f5a524"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          <div className="relative max-w-xl lg:absolute lg:left-0 lg:top-0">
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-ai">
+              {HOW_IT_WORKS.eyebrow}
+            </p>
+            <h2 id="how-h2" className="mt-4 text-3xl leading-[1.1] sm:text-5xl">
+              {HOW_IT_WORKS.heading}
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-ink-700">{HOW_IT_WORKS.intro}</p>
+            <div className="mt-8">
+              <LinkButton href={localHref(country, CTA.demo.href)} size="lg" arrow>
+                {CTA.demo.label}
+              </LinkButton>
+            </div>
+          </div>
+
+          <ol className="relative mt-14 space-y-10 border-l-2 border-amber-300 pl-8 lg:static lg:mt-0 lg:space-y-0 lg:border-0 lg:pl-0">
+            {HOW_IT_WORKS.steps.map((step, i) => (
+              <li
+                key={step.title}
+                style={{ '--x': POSITIONS[i]?.x, '--y': POSITIONS[i]?.y } as React.CSSProperties}
+                className="relative lg:absolute lg:left-[var(--x)] lg:top-[var(--y)]"
+              >
+                <span
+                  aria-hidden
+                  className="absolute -left-[2.9rem] top-1 grid size-9 place-items-center rounded-full bg-white shadow-[0_4px_14px_rgb(20_33_61/0.18)] lg:-left-0 lg:top-0 lg:size-12 lg:-translate-x-1/2 lg:-translate-y-1/2"
+                >
+                  <span className="size-3.5 rounded-full bg-brand-600 lg:size-4" />
                 </span>
-                <p className="mt-5 text-sm font-bold text-brand-600">Step {i + 1}</p>
-                <h3 className="mt-1 text-xl">{s.title}</h3>
-                <p className="mx-auto mt-2 max-w-xs text-ink-500">{s.text}</p>
+                <div className="relative lg:w-[22rem] lg:-translate-x-5 lg:pt-8">
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute -top-2 left-0 -z-0 select-none text-8xl font-extrabold leading-none text-brand-600/10 lg:-top-4 lg:text-9xl"
+                  >
+                    {i + 1}
+                  </span>
+                  <h3 className="relative text-xl leading-snug sm:text-2xl">{step.title}</h3>
+                  <p className="relative mt-3 leading-relaxed text-ink-700">{step.text}</p>
+                </div>
               </li>
-            );
-          })}
-        </ol>
+            ))}
+          </ol>
+        </div>
       </Container>
     </section>
   );
