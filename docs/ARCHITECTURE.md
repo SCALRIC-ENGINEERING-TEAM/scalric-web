@@ -56,6 +56,14 @@ These files mirror the database shape and are replaced by `scalric-api` calls (`
 - **Tag manager.** `TagManager` loads Google Tag Manager only when `NEXT_PUBLIC_GTM_ID` is a valid `GTM-…` id. Tags react to the `consent_update` event in the data layer.
 - **Accessible.** Labelled dialog, keyboard operable, the result is announced to screen readers, and focus returns to where the visitor was.
 
+## Forms and leads
+
+The footer newsletter form posts to `POST /v1/public/leads` on `scalric-api` (set `NEXT_PUBLIC_SCALRIC_API_URL`). The API validates the body with zod, limits it to 5 requests a minute per address, ignores repeat sign-ups without revealing whether an address was already subscribed, and stores the row in the Supabase `leads` table together with the cookie-consent record. The form also carries a hidden honeypot field. Without `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` the API keeps leads in memory for local work only, and refuses to start that way in production. The same endpoint will take demo, trial, contact and partner requests.
+
+## Legal pages
+
+`/legal/privacy/`, `/legal/terms/`, `/legal/cookies/` and `/legal/accessibility/` are one template (`app/[country]/legal/[slug]`) fed by `lib/site/legal-content.ts`. The privacy policy changes its law and rights per country. The HTML sitemap is at `/sitemap/`. Replace the placeholder mailboxes in `lib/site/config.ts` (`CONTACT`) and have the wording reviewed by counsel before launch.
+
 ## Design system
 
 Colour, type and spacing tokens are defined once in `app/globals.css`. The shared container width (1280px) is used by the header, hero, sections and footer so edges always align.
