@@ -23,6 +23,7 @@ export function ProductShowcase({ country }: { country: CountryCode }) {
       (kind === 'saas' ? saasOf(industry) : aiOf(industry)).map((p) => ({
         href: localHref(country, productPath(industry, p)),
         name: p.name,
+        summary: p.summary,
         slug: p.slug,
         icon: industry.icon,
         kind,
