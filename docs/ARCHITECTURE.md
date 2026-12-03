@@ -37,7 +37,15 @@ These files mirror the database shape and are replaced by `scalric-api` calls (`
 
 ## Privacy and consent
 
-`lib/consent` sets Consent Mode v2 defaults to denied in an inline script before any tag loads, stores the visitor's choice in a first-party cookie, and updates the tag manager when it changes.
+`lib/consent` and the cookie notice follow the usual industry pattern:
+
+- **Denied by default.** An inline script in `<head>` sets Google Consent Mode v2 to denied for analytics and marketing before any tag can load. Nothing non-essential runs until the visitor agrees.
+- **Equal choices.** The notice always offers Accept all, Reject non-essential and Manage preferences, with Accept and Reject styled identically. US visitors also get "Do not sell or share my personal information".
+- **A provable record.** The choice is saved in a first-party cookie as `v2.a{0|1}.m{0|1}.t{timestamp}`: analytics, marketing, and when. The record is attached to every lead as `cookieConsent`.
+- **Versioned and expiring.** Choices last six months. Raising `CONSENT_VERSION` asks everyone again, for example after adding a new kind of tag.
+- **Withdrawable.** The footer's "Cookie settings" reopens the panel with the saved choices. Turning something off deletes the tracking cookies already set for it.
+- **Tag manager.** `TagManager` loads Google Tag Manager only when `NEXT_PUBLIC_GTM_ID` is a valid `GTM-…` id. Tags react to the `consent_update` event in the data layer.
+- **Accessible.** Labelled dialog, keyboard operable, the result is announced to screen readers, and focus returns to where the visitor was.
 
 ## Design system
 
