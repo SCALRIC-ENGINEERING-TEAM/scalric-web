@@ -1,9 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUp } from 'lucide-react';
-import { COUNTRIES, type CountryCode } from '@/lib/countries';
+import { ArrowRight, ArrowUp } from 'lucide-react';
+import { COUNTRIES, COUNTRY_CODES, type CountryCode } from '@/lib/countries';
 import { localHref } from '@/lib/countries/href';
 import { SITE } from '@/lib/site/config';
+import { INDUSTRIES, PRODUCT_COUNT } from '@/lib/site/catalog';
 import { FINAL_CTA } from '@/lib/site/home-content';
 import { CTA, FOOTER_COLUMNS, LEGAL_LINKS } from '@/lib/site/navigation';
 import { LinkButton } from '@/components/ui/LinkButton';
@@ -13,6 +14,27 @@ import { Logo } from './Logo';
 import { NewsletterForm } from './NewsletterForm';
 import { RegionNotice } from './RegionNotice';
 import { CookieSettingsLink } from './CookieSettingsLink';
+
+const PROOF = [
+  {
+    value: INDUSTRIES.length,
+    label: 'Industries',
+    text: 'Clinics, studios, hotels, restaurants and more',
+    href: '/industries/',
+  },
+  {
+    value: PRODUCT_COUNT,
+    label: 'Products',
+    text: 'SaaS and AI-native, built for one job each',
+    href: '/products/',
+  },
+  {
+    value: COUNTRY_CODES.length,
+    label: 'Countries',
+    text: 'United States, United Kingdom, Australia and India',
+    href: '#country-switcher',
+  },
+] as const;
 
 const SOCIALS = [
   { label: 'Scalric on LinkedIn', href: SITE.social.linkedin, Icon: LinkedInIcon },
@@ -49,28 +71,61 @@ export function Footer({ country }: { country: CountryCode }) {
           className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(10_19_38/0.9)_0%,rgb(17_85_217/0.55)_100%)]"
         />
 
-        <div className="mx-auto max-w-3xl px-4 pb-16 pt-20 text-center sm:pb-20 sm:pt-28">
-          <h2 className="text-3xl font-extrabold !text-white sm:text-5xl">{FINAL_CTA.title}</h2>
-          <p className="mx-auto mt-4 max-w-xl text-base text-white/85 sm:text-lg">
-            {FINAL_CTA.text}
-          </p>
-          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-            <LinkButton href={L(CTA.demo.href)} size="lg" arrow>
-              {CTA.demo.label}
-            </LinkButton>
-            <LinkButton href={L(CTA.trial.href)} variant="outline-light" size="lg">
-              {CTA.trial.label}
-            </LinkButton>
+        {/* Same gutters as the white box below, so the text lines up with the logo */}
+        <div className="mx-auto w-full max-w-site px-3 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-10 px-6 pb-14 pt-16 sm:px-10 sm:pb-16 sm:pt-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16 lg:px-14">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.14em] text-brand-100">
+                Software for service businesses
+              </p>
+              <h2 className="mt-3 max-w-2xl text-3xl font-extrabold !text-white sm:text-5xl">
+                {FINAL_CTA.title}
+              </h2>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+                {FINAL_CTA.text}
+              </p>
+              <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+                <LinkButton href={L(CTA.demo.href)} size="lg" arrow>
+                  {CTA.demo.label}
+                </LinkButton>
+                <LinkButton href={L(CTA.trial.href)} variant="outline-light" size="lg">
+                  {CTA.trial.label}
+                </LinkButton>
+              </div>
+              <p className="mt-5 text-sm text-white/70">
+                Prefer to talk first?{' '}
+                <Link
+                  href={L(CTA.expert.href)}
+                  className="font-semibold text-white underline underline-offset-2"
+                >
+                  Talk to an expert
+                </Link>
+              </p>
+            </div>
+
+            <ul className="grid gap-3">
+              {PROOF.map((p) => (
+                <li key={p.label}>
+                  <Link
+                    href={p.href.startsWith('#') ? p.href : L(p.href)}
+                    className="group flex items-center gap-5 rounded-2xl border border-white/20 bg-white/10 px-5 py-4 backdrop-blur-sm transition-colors hover:bg-white/15"
+                  >
+                    <span className="w-14 text-4xl font-extrabold tabular-nums text-white">
+                      {p.value}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-bold text-white">{p.label}</span>
+                      <span className="block text-sm text-white/75">{p.text}</span>
+                    </span>
+                    <ArrowRight
+                      aria-hidden
+                      className="size-5 shrink-0 text-white/70 transition-transform group-hover:translate-x-0.5 group-hover:text-white"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="mt-5 text-sm text-white/70">
-            Prefer to talk first?{' '}
-            <Link
-              href={L(CTA.expert.href)}
-              className="font-semibold text-white underline underline-offset-2"
-            >
-              Talk to an expert
-            </Link>
-          </p>
         </div>
 
         <div className="mx-auto w-full max-w-site px-3 sm:px-6 lg:px-8">
