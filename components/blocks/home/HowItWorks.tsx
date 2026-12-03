@@ -35,7 +35,7 @@ export function HowItWorks({ country }: { country: CountryCode }) {
               </filter>
             </defs>
             <path
-              d="M0,300 C190,300 220,450 380,450 C540,450 540,330 700,330 C860,330 880,130 1060,130 L1200,130"
+              d="M0,300 C190,300 220,450 380,450 C540,450 540,330 700,330 C830,330 770,128 900,128"
               fill="none"
               stroke="#f5a524"
               strokeWidth="9"
@@ -44,13 +44,19 @@ export function HowItWorks({ country }: { country: CountryCode }) {
               filter="url(#how-glow)"
             />
             <path
-              d="M0,300 C190,300 220,450 380,450 C540,450 540,330 700,330 C860,330 880,130 1060,130 L1200,130"
+              d="M0,300 C190,300 220,450 380,450 C540,450 540,330 700,330 C830,330 770,128 900,128"
               fill="none"
               stroke="#f5a524"
               strokeWidth="3.5"
               strokeLinecap="round"
             />
           </svg>
+
+          {/* Soft disc behind the last step, as on the older site. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-[70.5%] top-[1%] hidden aspect-square w-[29.5%] rounded-full bg-brand-50 lg:block"
+          />
 
           <div className="relative max-w-xl lg:absolute lg:left-0 lg:top-0">
             <p className="text-sm font-bold uppercase tracking-[0.14em] text-ai">
@@ -80,7 +86,7 @@ export function HowItWorks({ country }: { country: CountryCode }) {
                 >
                   <span className="size-3.5 rounded-full bg-brand-600 lg:size-4" />
                 </span>
-                <div className="relative lg:w-[22rem] lg:-translate-x-5 lg:pt-8">
+                <div className="relative lg:-translate-x-5 lg:pt-8 lg:w-[20rem] lg:[li:last-child_&]:w-[16.5rem]">
                   <span
                     aria-hidden
                     className="pointer-events-none absolute -top-2 left-0 -z-0 select-none text-8xl font-extrabold leading-none text-brand-600/10 lg:-top-4 lg:text-9xl"
