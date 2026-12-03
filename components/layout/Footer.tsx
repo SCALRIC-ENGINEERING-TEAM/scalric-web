@@ -11,6 +11,7 @@ import { GitHubIcon, LinkedInIcon, XIcon, YouTubeIcon } from '@/components/ui/So
 import { CountrySwitcher } from './CountrySwitcher';
 import { Logo } from './Logo';
 import { NewsletterForm } from './NewsletterForm';
+import { RegionNotice } from './RegionNotice';
 import { CookieSettingsLink } from './CookieSettingsLink';
 
 const SOCIALS = [
@@ -82,10 +83,7 @@ export function Footer({ country }: { country: CountryCode }) {
                   SaaS and AI-native software for clinics, studios, gyms, hotels, trades and
                   restaurants in the United States, United Kingdom, Australia and India.
                 </p>
-                <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-xs font-bold text-ink-700">
-                  <span aria-hidden className="size-1.5 rounded-full bg-saas" />
-                  {c.name} site · {c.currency}
-                </p>
+                <RegionNotice country={country} />
                 <p className="mt-3 text-xs leading-relaxed text-ink-500">
                   {c.complianceLabel}. Compliance claims are confirmed per product.{' '}
                   <Link
