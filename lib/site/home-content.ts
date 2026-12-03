@@ -210,6 +210,8 @@ export const SERVICES_STRIP = {
 export interface InsightCard {
   type: string;
   title: string;
+  /** One or two sentences shown under the title. */
+  excerpt: string;
   href: string;
   industry: string;
   readTime: string;
@@ -221,6 +223,8 @@ export const LATEST_INSIGHTS: readonly InsightCard[] = [
   {
     type: 'Guide',
     title: 'How to reduce dental no-shows: a practical guide',
+    excerpt:
+      'Reminders, deposits and a waitlist that refills cancelled slots: the steps clinics use to keep chairs full.',
     href: '/insights/guides/reduce-dental-no-shows/',
     industry: 'Healthcare',
     readTime: '9 min read',
@@ -229,6 +233,7 @@ export const LATEST_INSIGHTS: readonly InsightCard[] = [
   {
     type: 'Guide',
     title: 'The complete guide to QR code ordering for restaurants',
+    excerpt: 'How QR menus, table ordering and payment fit together, and what to set up first.',
     href: '/insights/guides/qr-code-ordering-restaurants/',
     industry: 'Restaurants',
     readTime: '11 min read',
@@ -237,6 +242,8 @@ export const LATEST_INSIGHTS: readonly InsightCard[] = [
   {
     type: 'Blog',
     title: 'Why 45% of new gym members quit, and how to keep them',
+    excerpt:
+      'Why new members drift away in the first weeks, and the follow-ups that bring them back.',
     href: '/insights/blog/gym-member-retention/',
     industry: 'Fitness',
     readTime: '7 min read',
