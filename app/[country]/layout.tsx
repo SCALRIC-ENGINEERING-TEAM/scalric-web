@@ -7,6 +7,7 @@ import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CookieConsent } from '@/components/layout/CookieConsent';
+import { TagManager } from '@/components/layout/TagManager';
 import { CONSENT_BOOTSTRAP } from '@/lib/consent/consent';
 import '../globals.css';
 
@@ -57,6 +58,7 @@ export default async function CountryLayout({
         <main id="main">{children}</main>
         <Footer country={country} />
         <CookieConsent country={country} />
+        <TagManager />
       </body>
     </html>
   );

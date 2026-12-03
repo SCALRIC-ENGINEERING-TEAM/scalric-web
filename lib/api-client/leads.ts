@@ -1,3 +1,4 @@
+import { getConsentRecord } from '@/lib/consent/consent';
 import type { CountryCode } from '@/lib/countries';
 
 export interface LeadInput {
@@ -24,7 +25,8 @@ export async function submitLead(input: LeadInput): Promise<LeadResult> {
     const res = await fetch(`${API_URL.replace(/\/$/, '')}/public/leads`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(input),
+      // The cookie-consent record (what was agreed, when) travels with every lead.
+      body: JSON.stringify({ ...input, cookieConsent: getConsentRecord() }),
     });
     if (res.ok) return { ok: true };
     return {
