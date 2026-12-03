@@ -245,6 +245,6 @@ export const LATEST_INSIGHTS: readonly InsightCard[] = [
 ];
 
 export const FINAL_CTA = {
-  title: 'See Scalric on your business',
-  text: 'Book a demo and we will walk you through the products for your industry, using examples from your own business.',
+  title: 'Run your clinic, studio or hotel on one platform',
+  text: 'Appointments, orders and bookings in one place, with AI assistants built for your industry. Book a demo and see the products for your business, set up around how you already work.',
 } as const;
