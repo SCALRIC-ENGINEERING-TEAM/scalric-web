@@ -66,7 +66,7 @@ export default async function LegalPage({ params }: Props) {
         </header>
 
         <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[16rem_minmax(0,1fr)]">
-          <aside className="lg:sticky lg:top-28 lg:self-start">
+          <aside className="lg:sticky lg:top-28 lg:self-start lg:pt-1.5">
             <nav aria-label="On this page">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-700">
                 On this page
@@ -86,7 +86,7 @@ export default async function LegalPage({ params }: Props) {
             </nav>
             <nav aria-label="Legal pages" className="mt-8">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-700">Legal</p>
-              <ul className="mt-3 space-y-2 text-sm">
+              <ul className="mt-3 space-y-2 border-l border-ink-200 text-sm">
                 {LEGAL_SLUGS.map((s) => (
                   <li key={s}>
                     <Link
@@ -94,8 +94,8 @@ export default async function LegalPage({ params }: Props) {
                       aria-current={s === slug ? 'page' : undefined}
                       className={
                         s === slug
-                          ? 'font-bold text-brand-700'
-                          : 'text-ink-700 hover:text-brand-600 hover:underline'
+                          ? '-ml-px block border-l-2 border-brand-600 py-0.5 pl-4 font-bold text-brand-700'
+                          : '-ml-px block border-l-2 border-transparent py-0.5 pl-4 text-ink-700 hover:border-brand-600 hover:text-brand-600'
                       }
                     >
                       {LEGAL_NAV[s]}
@@ -106,7 +106,7 @@ export default async function LegalPage({ params }: Props) {
             </nav>
           </aside>
 
-          <div className="max-w-3xl space-y-10">
+          <div className="max-w-3xl space-y-12">
             {slug === 'cookies' && (
               <div className="rounded-2xl border border-brand-600/20 bg-brand-50 p-5">
                 <p className="font-bold text-ink-950">Change your cookie choices</p>
@@ -122,16 +122,22 @@ export default async function LegalPage({ params }: Props) {
 
             {doc.sections.map((s) => (
               <section key={s.id} id={s.id} className="scroll-mt-28">
-                <h2 className="text-2xl">{s.heading}</h2>
+                <h2 className="text-2xl leading-tight">{s.heading}</h2>
                 {s.paragraphs?.map((p) => (
                   <p key={p} className="mt-3 leading-relaxed text-ink-700">
                     {p}
                   </p>
                 ))}
                 {s.items && (
-                  <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-ink-700 marker:text-brand-600">
+                  <ul className="mt-4 space-y-3 text-ink-700">
                     {s.items.map((i) => (
-                      <li key={i}>{i}</li>
+                      <li key={i} className="flex gap-3.5 leading-relaxed">
+                        <span
+                          aria-hidden
+                          className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-ink-500/70"
+                        />
+                        <span className="min-w-0">{i}</span>
+                      </li>
                     ))}
                   </ul>
                 )}
