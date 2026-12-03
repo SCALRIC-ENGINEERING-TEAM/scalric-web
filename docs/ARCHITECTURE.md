@@ -27,6 +27,15 @@ Visitor ──▶ scalric-web (Vercel, edge cache) ──read──▶ scalric-a
 
 All pages live under `app/[country]/`. `next.config.ts` rewrites root URLs to `/us/…` internally and redirects `/us/…` to the clean root URL, so every page has one canonical address. Visitors are never redirected by IP.
 
+### Country detection
+
+The footer badge shows which country site you are on and its currency. If the visitor appears to be in another country we serve, it offers a one-click switch.
+
+- **Where the country comes from:** `app/api/geo/route.ts` reads the IP country the host already adds at the edge (`x-vercel-ip-country` on Vercel, `cf-ipcountry` on Cloudflare). We never look the IP up ourselves, never send it to a third party and never store it. The answer is `private, no-store`.
+- **Local development:** there are no IP headers, so the browser language region is used (for example `en-IN`). Outside production, `?geo=IN` forces any country for testing.
+- **Suggest, never redirect:** a redirect by IP would stop search engines and visitors reaching other countries, so the notice only suggests. "Switch" and "Stay here" both save the choice in a first-party `scalric_country` cookie, and the notice never asks again.
+- **Countries we do not serve** (for example Germany) get no suggestion.
+
 ## Data
 
 - `lib/site/catalog.ts`: industries, business types and the 48 products.

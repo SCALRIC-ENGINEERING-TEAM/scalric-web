@@ -60,7 +60,7 @@ The site is **server-rendered** for speed and search visibility. It never stores
 
 - **Home page** with a video hero, product showcase, AI Scribe feature, featured products, platform overview, sourced benchmarks, services and insights.
 - **Seven mega-menus** (Products, Industries, Services, Partners, Insights, Events, Company) with hover intent, full keyboard support and a mobile accordion.
-- **Four country versions** with their own canonical URL and `hreflang` tags. Visitors are never redirected by IP.
+- **Four country versions** with their own canonical URL and `hreflang` tags. Visitors are never redirected by IP: the footer detects the country from the host's IP header and offers a one-click switch, remembering the choice.
 - **Privacy first.** A cookie notice with preferences, Consent Mode v2 defaults set to denied, and country-specific wording.
 - **SEO built in.** One `h1` per page, metadata builder for canonical, hreflang and Open Graph, JSON-LD for Organization and WebSite, real `<a href>` links everywhere.
 - **Accessible.** Keyboard navigation, visible focus, reduced-motion support, pause controls on moving content, WCAG 2.2 AA as the target.
