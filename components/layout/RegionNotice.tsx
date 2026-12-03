@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { COUNTRIES, countryPath, type CountryCode } from '@/lib/countries';
 import { stripCountry } from '@/lib/countries/href';
+import { CountryFlag } from '@/components/ui/CountryFlag';
 
 interface GeoResponse {
   country: CountryCode | null;
@@ -61,7 +62,7 @@ export function RegionNotice({ country }: { country: CountryCode }) {
   return (
     <div className="mt-5">
       <p className="inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-xs font-bold text-ink-700">
-        <span aria-hidden className="size-1.5 rounded-full bg-saas" />
+        <CountryFlag code={country} />
         {current.name} site · {current.currency}
       </p>
 
