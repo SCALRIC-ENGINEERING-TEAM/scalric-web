@@ -3,9 +3,10 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Globe } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { COUNTRIES, COUNTRY_CODES, countryPath, type CountryCode } from '@/lib/countries';
 import { stripCountry } from '@/lib/countries/href';
+import { CountryFlag } from '@/components/ui/CountryFlag';
 
 /**
  * Links to the SAME page in the other country folder. Plain links, never an IP redirect,
@@ -56,7 +57,7 @@ export function CountrySwitcher({
               : 'border border-line bg-white px-3 text-ink-700 transition-colors hover:border-ink-500/40 hover:bg-surface hover:text-ink-950'
         }`}
       >
-        <Globe aria-hidden strokeWidth={1.75} className="size-4 opacity-70" />
+        <CountryFlag code={country} />
         <span>{country.toUpperCase()}</span>
         <ChevronDown
           aria-hidden
@@ -85,13 +86,11 @@ export function CountrySwitcher({
                     : 'font-medium text-ink-900'
                 }`}
               >
-                <span
-                  aria-hidden
-                  className="w-7 rounded bg-surface px-1 py-0.5 text-center text-xs font-bold text-ink-700"
-                >
+                <CountryFlag code={code} className="h-[1.125rem] w-7" />
+                <span className="flex-1">{COUNTRIES[code].name}</span>
+                <span aria-hidden className="text-xs font-bold text-ink-500">
                   {code.toUpperCase()}
                 </span>
-                {COUNTRIES[code].name}
               </Link>
             </li>
           ))}
