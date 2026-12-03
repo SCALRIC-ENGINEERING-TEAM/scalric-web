@@ -49,7 +49,7 @@ export function CountrySwitcher({
         aria-expanded={open}
         aria-label={`Country: ${current.name}. Change country`}
         onClick={() => setOpen((v) => !v)}
-        className={`flex h-10 items-center gap-1.5 rounded-lg text-sm font-semibold ${
+        className={`flex h-10 items-center gap-2 rounded-full text-sm font-semibold ${
           tone === 'dark'
             ? 'border border-white/20 bg-white/10 px-3 text-white hover:bg-white/20'
             : tone === 'plain'
@@ -86,7 +86,7 @@ export function CountrySwitcher({
                     : 'font-medium text-ink-900'
                 }`}
               >
-                <CountryFlag code={code} className="h-[1.125rem] w-7" />
+                <CountryFlag code={code} />
                 <span className="flex-1">{COUNTRIES[code].name}</span>
                 <span aria-hidden className="text-xs font-bold text-ink-500">
                   {code.toUpperCase()}

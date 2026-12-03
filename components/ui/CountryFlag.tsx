@@ -91,7 +91,8 @@ export function CountryFlag({ code, className = '' }: { code: CountryCode; class
       aria-hidden
       focusable="false"
       viewBox="0 0 24 16"
-      className={`h-4 w-6 shrink-0 overflow-hidden rounded-[3px] ring-1 ring-inset ring-black/15 ${className}`}
+      preserveAspectRatio="xMidYMid slice"
+      className={`size-5 shrink-0 overflow-hidden rounded-full ring-1 ring-inset ring-black/15 ${className}`}
     >
       <Flag code={code} />
     </svg>
