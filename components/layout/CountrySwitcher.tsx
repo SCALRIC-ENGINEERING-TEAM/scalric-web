@@ -19,7 +19,8 @@ export function CountrySwitcher({
 }: {
   country: CountryCode;
   align?: 'left' | 'right';
-  tone?: 'light' | 'dark';
+  /** light: bordered, for the header. dark: for dark backgrounds. plain: no box, reads like a text link. */
+  tone?: 'light' | 'dark' | 'plain';
   dropUp?: boolean;
 }) {
   const [open, setOpen] = useState(false);
@@ -47,10 +48,12 @@ export function CountrySwitcher({
         aria-expanded={open}
         aria-label={`Country: ${current.name}. Change country`}
         onClick={() => setOpen((v) => !v)}
-        className={`flex h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold ${
+        className={`flex h-10 items-center gap-1.5 rounded-lg text-sm font-semibold ${
           tone === 'dark'
-            ? 'border border-white/20 bg-white/10 text-white hover:bg-white/20'
-            : 'border border-line bg-white text-ink-700 transition-colors hover:border-ink-500/40 hover:bg-surface hover:text-ink-950'
+            ? 'border border-white/20 bg-white/10 px-3 text-white hover:bg-white/20'
+            : tone === 'plain'
+              ? '-ml-1 px-1 text-ink-950 transition-colors hover:text-brand-600'
+              : 'border border-line bg-white px-3 text-ink-700 transition-colors hover:border-ink-500/40 hover:bg-surface hover:text-ink-950'
         }`}
       >
         <Globe aria-hidden strokeWidth={1.75} className="size-4 opacity-70" />
