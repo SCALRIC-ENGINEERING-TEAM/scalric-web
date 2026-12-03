@@ -1,5 +1,13 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUp, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUp,
+  CalendarCheck,
+  PhoneCall,
+  Repeat,
+  Sparkles,
+  type LucideIcon,
+} from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { ProductPreview } from '@/components/ui/ProductPreview';
 import { localHref } from '@/lib/countries/href';
@@ -21,6 +29,7 @@ interface Capability {
   };
   chip: string;
   panel: string;
+  Icon: LucideIcon;
 }
 
 const ROWS: Capability[] = [
@@ -34,6 +43,7 @@ const ROWS: Capability[] = [
     scene: { slug: 'scalric-clinic', industry: 'heart-pulse', kind: 'saas' },
     chip: 'Booking confirmed',
     panel: 'from-teal-50 via-white to-sky-50',
+    Icon: CalendarCheck,
   },
   {
     id: 'grow',
@@ -45,6 +55,7 @@ const ROWS: Capability[] = [
     scene: { slug: 'demand-ai', industry: 'dumbbell', kind: 'ai_native' },
     chip: 'Reminders sent',
     panel: 'from-orange-50 via-white to-amber-50',
+    Icon: Repeat,
   },
   {
     id: 'manage',
@@ -56,21 +67,27 @@ const ROWS: Capability[] = [
     scene: { slug: 'voice-receptionist', industry: 'utensils-crossed', kind: 'ai_native' },
     chip: 'Call answered',
     panel: 'from-rose-50 via-white to-indigo-50',
+    Icon: PhoneCall,
   },
 ];
 
 function Scene({ row }: { row: Capability }) {
   return (
     <div
-      className={`relative rounded-[2rem] bg-gradient-to-br p-6 pb-20 sm:p-10 sm:pb-24 ${row.panel}`}
+      className={`relative rounded-[2rem] bg-gradient-to-br p-6 pb-20 pt-10 sm:p-10 sm:pb-24 sm:pt-14 ${row.panel}`}
     >
-      <div className="overflow-hidden rounded-2xl shadow-[0_24px_60px_-24px_rgb(20_33_61/0.45)] ring-1 ring-black/5">
-        <div className="aspect-[16/10]">
-          <ProductPreview
-            slug={row.scene.slug}
-            industry={row.scene.industry}
-            kind={row.scene.kind}
-          />
+      {/* Two more screens peeking out behind the main one */}
+      <div aria-hidden className="relative">
+        <div className="absolute inset-x-8 -top-5 h-10 rounded-t-2xl bg-white/60 ring-1 ring-black/5" />
+        <div className="absolute inset-x-4 -top-2.5 h-10 rounded-t-2xl bg-white/85 ring-1 ring-black/5" />
+        <div className="relative overflow-hidden rounded-2xl shadow-[0_24px_60px_-24px_rgb(20_33_61/0.45)] ring-1 ring-black/5">
+          <div className="aspect-[16/10]">
+            <ProductPreview
+              slug={row.scene.slug}
+              industry={row.scene.industry}
+              kind={row.scene.kind}
+            />
+          </div>
         </div>
       </div>
 
@@ -132,6 +149,12 @@ export function Capabilities({ country }: { country: CountryCode }) {
                 <Scene row={row} />
               </div>
               <div className={i % 2 === 1 ? 'lg:order-1' : ''}>
+                <span
+                  aria-hidden
+                  className="mb-6 grid size-12 place-items-center rounded-2xl bg-ink-950 text-white"
+                >
+                  <row.Icon className="size-6" strokeWidth={1.75} />
+                </span>
                 <h3 className="text-3xl leading-tight sm:text-4xl">{row.title}</h3>
                 <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-700">{row.text}</p>
                 <Link
