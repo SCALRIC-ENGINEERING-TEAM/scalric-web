@@ -12,7 +12,7 @@ import {
   saasOf,
   verticalPath,
 } from '@/lib/site/catalog';
-import { MAIN_NAV, CTA, type NavLink, demoHref } from '@/lib/site/navigation';
+import { MAIN_NAV, CTA, type NavLink } from '@/lib/site/navigation';
 import { HiringCard } from '@/components/layout/HiringCard';
 import { LATEST_INSIGHTS } from '@/lib/site/home-content';
 import { localHref } from '@/lib/countries/href';
@@ -304,8 +304,8 @@ export function MobileDrawer({ country, open }: { country: CountryCode; open: bo
         <LinkButton href={L(CTA.trial.href)} variant="outline-brand" size="lg">
           {CTA.trial.label}
         </LinkButton>
-        <LinkButton href={L(demoHref('drawer'))} size="lg">
-          {CTA.demo.label}
+        <LinkButton href={L(CTA.contact.href)} size="lg">
+          {CTA.contact.label}
         </LinkButton>
       </div>
     </div>

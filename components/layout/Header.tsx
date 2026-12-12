@@ -3,13 +3,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronDown, Menu, Search, X } from 'lucide-react';
-import { MAIN_NAV, CTA, type NavItem, demoHref } from '@/lib/site/navigation';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { MAIN_NAV, CTA, type NavItem } from '@/lib/site/navigation';
 import { localHref, stripCountry } from '@/lib/countries/href';
 import { trackNavClick } from '@/lib/analytics/track';
 import type { CountryCode } from '@/lib/countries';
 import { Logo } from './Logo';
 import { CountrySwitcher } from './CountrySwitcher';
+import { SiteSearch } from './SiteSearch';
 import { ColumnsMenu, IndustriesMenu, ProductsMenu } from './MegaMenus';
 import { MobileDrawer } from './MobileDrawer';
 import { LinkButton } from '@/components/ui/LinkButton';
@@ -203,13 +204,7 @@ export function Header({ country }: { country: CountryCode }) {
           </nav>
 
           <div className="ml-auto flex items-center gap-1 sm:gap-2 min-[1180px]:ml-0">
-            <Link
-              href={localHref(country, '/insights/search/')}
-              aria-label="Search Scalric"
-              className="grid size-9 place-items-center rounded-lg text-ink-700 sm:size-10 transition-colors hover:bg-surface hover:text-ink-950"
-            >
-              <Search aria-hidden strokeWidth={1.9} className="size-[1.15rem]" />
-            </Link>
+            <SiteSearch country={country} onOpen={close} />
             <div className="hidden sm:block">
               <CountrySwitcher country={country} />
             </div>
@@ -226,11 +221,11 @@ export function Header({ country }: { country: CountryCode }) {
             </div>
             {/* Book a demo is never hidden, on any screen (build brief). */}
             <LinkButton
-              href={localHref(country, demoHref('nav'))}
+              href={localHref(country, CTA.contact.href)}
               size="sm"
               className="max-[359px]:px-2.5 max-[359px]:text-xs"
             >
-              {CTA.demo.label}
+              {CTA.contact.label}
             </LinkButton>
             <button
               type="button"
