@@ -13,20 +13,20 @@ import {
   verticalPath,
   type Industry,
 } from '@/lib/site/catalog';
+import { HiringCard } from '@/components/layout/HiringCard';
 import { LATEST_INSIGHTS } from '@/lib/site/home-content';
-import { PRODUCTS_BAR, type NavColumn, type NavLink } from '@/lib/site/navigation';
+import { PRODUCTS_BAR, type NavColumn, type NavLink, demoHref } from '@/lib/site/navigation';
 import { localHref } from '@/lib/countries/href';
 import { trackNavClick } from '@/lib/analytics/track';
 import { CTA } from '@/lib/site/navigation';
 import type { CountryCode } from '@/lib/countries';
 
 /*
- * One system for all seven menus. Two panel types (see Header.tsx):
- *  - mega (Products, Industries): aligned to the nav container
- *  - flyout (everything else): hangs from its own nav item, 24rem or 40rem wide
+ * One system for all seven menus. Every panel spans the nav container, logo edge to last button,
+ * with a first column, content columns, "Featured reads" and a bar, at one shared minimum height.
  * Inside a panel:
  *  - header: 12px caps, 0.08em tracking, 16px above the first row
- *  - row: fixed 72px, 18px semibold title (one line) + 14px description (max 2 lines)
+ *  - row: at least 72px, 18px semibold title + 14px description (max 2 lines)
  *  - dividers: full height, 24px of space either side (48px column gap)
  *  - optional right zone "Featured reads": horizontal cards after a divider
  *  - bar: equal cells at the bottom
@@ -34,6 +34,8 @@ import type { CountryCode } from '@/lib/countries';
  */
 const PANEL =
   'overflow-hidden rounded-b-xl border border-line bg-white shadow-[0_16px_32px_rgb(16_24_40/0.12)]';
+// Shared height, so the bar sits in the same place whichever menu is open.
+const BODY = 'grid min-h-[34rem] px-8 pt-8';
 // 12px caps, 0.08em tracking, 16px of space before the first row.
 const HEADER =
   'mb-4 flex h-4 items-center text-xs font-medium uppercase tracking-[0.08em] text-ink-500';
@@ -74,13 +76,13 @@ function Row({
         onNavigate();
       }}
       aria-current={active ? 'true' : undefined}
-      className={`group relative -mx-3 flex h-[72px] items-center rounded-lg px-3 transition-colors hover:bg-surface focus-visible:bg-surface ${
+      className={`group relative -mx-3 flex min-h-[72px] items-center py-1.5 rounded-lg px-3 transition-colors hover:bg-surface focus-visible:bg-surface ${
         active ? 'bg-brand-50 hover:bg-brand-50' : ''
       }`}
     >
       <span className={`min-w-0 flex-1 ${arrow ? 'pr-6' : ''}`}>
         <span
-          className={`block truncate text-lg font-semibold leading-snug group-hover:text-brand-700 group-focus-visible:text-brand-700 ${
+          className={`block text-lg font-semibold leading-snug group-hover:text-brand-700 group-focus-visible:text-brand-700 ${
             active ? 'text-brand-700' : 'text-ink-950'
           }`}
         >
@@ -230,7 +232,7 @@ export function ProductsMenu({ country, onNavigate }: MenuProps) {
 
   return (
     <div className={PANEL}>
-      <div className="grid grid-cols-[17.5rem_1fr_1fr_20rem] px-8 pt-8">
+      <div className={`${BODY} grid-cols-[17.5rem_minmax(0,1fr)_minmax(0,1fr)_20rem]`}>
         <div className="pb-6 pr-6">
           <p className={HEADER}>Industries</p>
           {INDUSTRIES.map((i) => (
@@ -316,7 +318,7 @@ export function IndustriesMenu({ country, onNavigate }: MenuProps) {
 
   return (
     <div className={PANEL}>
-      <div className="grid grid-cols-[17.5rem_1fr_20rem] px-8 pt-8">
+      <div className={`${BODY} grid-cols-[17.5rem_minmax(0,1fr)_20rem]`}>
         <div className="pb-6 pr-6">
           <p className={HEADER}>Industries</p>
           {INDUSTRIES.map((i) => (
@@ -364,7 +366,7 @@ export function IndustriesMenu({ country, onNavigate }: MenuProps) {
         links={[
           { label: 'All industries', href: '/industries/' },
           { label: 'Pricing', href: '/pricing/' },
-          { label: CTA.demo.label, href: CTA.demo.href },
+          { label: CTA.demo.label, href: demoHref('menu') },
         ]}
         country={country}
         menu="industries"
@@ -374,38 +376,73 @@ export function IndustriesMenu({ country, onNavigate }: MenuProps) {
   );
 }
 
-/** Services, Partners, Insights, Events, Company: same rows, headers and bar, 1 or 2 columns. */
+/**
+ * Services, Partners, Insights, Events, Company. Same column grid as Products: what the section is,
+ * then two columns of links (a single list flows into both), then featured reads.
+ */
 export function ColumnsMenu({
   id,
+  label,
+  href,
+  intro,
   columns,
   bar,
+  featured,
   country,
   onNavigate,
-}: MenuProps & { id: string; columns: NavColumn[]; bar: NavLink[] }) {
-  const L = (href: string) => localHref(country, href);
-  // Flyout: sized to its content (one column 24rem, two columns 40rem), never past 24px of the screen edge.
-  const width = columns.length > 1 ? 'w-[40rem]' : 'w-[24rem]';
+}: MenuProps & {
+  id: string;
+  label: string;
+  href: string;
+  intro: string;
+  columns: NavColumn[];
+  bar: NavLink[];
+  featured?: 'careers';
+}) {
+  const L = (h: string) => localHref(country, h);
+  const single = columns.length === 1;
   return (
-    <div className={`${PANEL} max-w-[calc(100vw-3rem)] ${width}`}>
-      <div className="flex px-8 pt-8">
-        {columns.map((c, idx) => (
+    <div className={PANEL}>
+      <div className={`${BODY} grid-cols-[17.5rem_minmax(0,1fr)_minmax(0,1fr)_20rem]`}>
+        <div className="pb-6 pr-6">
+          <p className={HEADER}>{label}</p>
+          <p className="text-lg font-semibold leading-snug text-ink-950">{intro}</p>
+          <div className="mt-3">
+            <ViewAll href={L(href)} label={`${label} overview`} menu={id} onNavigate={onNavigate} />
+          </div>
+        </div>
+
+        {columns.map((c) => (
           <div
             key={c.title}
-            className={`min-w-0 flex-1 pb-6 ${idx > 0 ? 'border-l border-line pl-6' : ''} ${idx < columns.length - 1 ? 'pr-6' : ''}`}
+            className={`border-l border-line px-6 pb-6 ${single ? 'col-span-2' : ''}`}
           >
             <p className={HEADER}>{c.title}</p>
-            {c.links.map((l) => (
-              <Row
-                key={l.href}
-                href={L(l.href)}
-                title={l.label}
-                desc={l.description}
-                menu={id}
-                onNavigate={onNavigate}
-              />
-            ))}
+            <div className={single ? 'grid grid-cols-2 content-start gap-x-12' : ''}>
+              {c.links.map((l) => (
+                <Row
+                  key={l.href}
+                  href={L(l.href)}
+                  title={l.label}
+                  desc={l.description}
+                  menu={id}
+                  onNavigate={onNavigate}
+                />
+              ))}
+            </div>
           </div>
         ))}
+
+        {featured === 'careers' ? (
+          <div className="border-l border-line pb-6 pl-6">
+            <p className={HEADER}>Featured</p>
+            <div className="h-[calc(100%-2rem)]">
+              <HiringCard country={country} menu={id} onNavigate={onNavigate} />
+            </div>
+          </div>
+        ) : (
+          <FeaturedReads country={country} menu={id} onNavigate={onNavigate} />
+        )}
       </div>
       <Bar links={bar} country={country} menu={id} onNavigate={onNavigate} />
     </div>

@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, Search, X } from 'lucide-react';
-import { MAIN_NAV, CTA, type NavItem } from '@/lib/site/navigation';
+import { MAIN_NAV, CTA, type NavItem, demoHref } from '@/lib/site/navigation';
 import { localHref, stripCountry } from '@/lib/countries/href';
 import { trackNavClick } from '@/lib/analytics/track';
 import type { CountryCode } from '@/lib/countries';
@@ -38,9 +38,6 @@ export function Header({ country }: { country: CountryCode }) {
   const barRef = useRef<HTMLDivElement>(null);
   const triggers = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  // Flyout flip rule: id of the open flyout that would pass the right screen edge (24px margin).
-  const [flipId, setFlipId] = useState<string | null>(null);
-
   const close = useCallback(() => setOpenState(null), []);
   const openNow = (id: string) => {
     clearTimeout(timer.current);
@@ -56,17 +53,6 @@ export function Header({ country }: { country: CountryCode }) {
     clearTimeout(timer.current);
     timer.current = setTimeout(close, CLOSE_DELAY);
   };
-
-  useLayoutEffect(() => {
-    const panel = openId ? document.getElementById(`menu-${openId}`) : null;
-    const item = panel?.parentElement;
-    const flip =
-      !!panel &&
-      !!item &&
-      item.getBoundingClientRect().left + panel.offsetWidth > window.innerWidth - 24;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- needs the measured DOM, so it cannot be computed during render
-    setFlipId(flip ? openId : null);
-  }, [openId]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -122,20 +108,22 @@ export function Header({ country }: { country: CountryCode }) {
       <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
         <div
           ref={barRef}
-          className="relative mx-auto flex h-16 w-full max-w-site items-center gap-3 px-4 sm:px-6 lg:px-8"
+          className="relative mx-auto flex h-16 w-full max-w-site items-center gap-2 px-3 min-[360px]:px-4 sm:gap-3 sm:px-6 lg:px-8"
         >
           <Logo country={country} priority />
 
-          <nav aria-label="Main" className="ml-3 hidden flex-1 lg:block" onMouseLeave={closeIntent}>
+          <nav
+            aria-label="Main"
+            className="ml-3 hidden flex-1 min-[1180px]:block"
+            onMouseLeave={closeIntent}
+          >
             <ul className="flex items-center">
               {MAIN_NAV.map((item) => {
                 const expanded = openId === item.id;
-                const wide = item.menu.type === 'products' || item.menu.type === 'industries';
                 const active = isActive(item);
                 return (
                   <li
                     key={item.id}
-                    className={wide ? undefined : 'relative'}
                     onMouseEnter={() => openIntent(item.id)}
                     onBlur={(e) => {
                       if (!e.currentTarget.contains(e.relatedTarget as Node | null)) closeIntent();
@@ -185,15 +173,8 @@ export function Header({ country }: { country: CountryCode }) {
                       id={`menu-${item.id}`}
                       hidden={!expanded}
                       onKeyDown={onPanelKeyDown}
-                      // Mega panels span the container (logo edge to last button). Flyouts hang from their own nav
-                      // item, or from its right edge when they would pass the screen edge.
-                      className={`absolute top-full z-10 ${
-                        wide
-                          ? 'left-4 right-4 sm:left-6 sm:right-6 lg:left-8 lg:right-8'
-                          : flipId === item.id
-                            ? 'right-0'
-                            : 'left-0'
-                      }`}
+                      // Every panel spans the container, logo edge to last button.
+                      className="absolute left-4 right-4 top-full z-10 sm:left-6 sm:right-6 lg:left-8 lg:right-8"
                     >
                       {item.menu.type === 'products' && (
                         <ProductsMenu country={country} onNavigate={close} />
@@ -204,10 +185,14 @@ export function Header({ country }: { country: CountryCode }) {
                       {item.menu.type === 'columns' && (
                         <ColumnsMenu
                           id={item.id}
+                          label={item.label}
+                          href={item.href}
+                          intro={item.menu.intro}
                           country={country}
                           onNavigate={close}
                           columns={item.menu.columns}
                           bar={item.menu.bar}
+                          featured={item.menu.featured}
                         />
                       )}
                     </div>
@@ -217,11 +202,11 @@ export function Header({ country }: { country: CountryCode }) {
             </ul>
           </nav>
 
-          <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          <div className="ml-auto flex items-center gap-1 sm:gap-2 min-[1180px]:ml-0">
             <Link
-              href={localHref(country, '/search/')}
+              href={localHref(country, '/insights/search/')}
               aria-label="Search Scalric"
-              className="grid size-10 place-items-center rounded-lg text-ink-700 transition-colors hover:bg-surface hover:text-ink-950"
+              className="grid size-9 place-items-center rounded-lg text-ink-700 sm:size-10 transition-colors hover:bg-surface hover:text-ink-950"
             >
               <Search aria-hidden strokeWidth={1.9} className="size-[1.15rem]" />
             </Link>
@@ -240,7 +225,11 @@ export function Header({ country }: { country: CountryCode }) {
               </LinkButton>
             </div>
             {/* Book a demo is never hidden, on any screen (build brief). */}
-            <LinkButton href={localHref(country, CTA.demo.href)} size="sm">
+            <LinkButton
+              href={localHref(country, demoHref('nav'))}
+              size="sm"
+              className="max-[359px]:px-2.5 max-[359px]:text-xs"
+            >
               {CTA.demo.label}
             </LinkButton>
             <button
@@ -248,7 +237,7 @@ export function Header({ country }: { country: CountryCode }) {
               aria-label={drawer ? 'Close menu' : 'Open menu'}
               aria-expanded={drawer}
               onClick={() => setDrawer(!drawer)}
-              className="grid size-10 place-items-center rounded-lg text-ink-950 hover:bg-surface lg:hidden"
+              className="grid size-9 place-items-center rounded-lg text-ink-950 hover:bg-surface sm:size-10 min-[1180px]:hidden"
             >
               {drawer ? (
                 <X aria-hidden className="size-6" />
@@ -264,7 +253,7 @@ export function Header({ country }: { country: CountryCode }) {
           <div
             aria-hidden
             onClick={close}
-            className="absolute inset-x-0 top-full z-0 hidden h-screen bg-[rgb(10_20_40/0.35)] lg:block"
+            className="absolute inset-x-0 top-full z-0 hidden h-screen bg-[rgb(10_20_40/0.35)] min-[1180px]:block"
           />
         )}
       </header>
