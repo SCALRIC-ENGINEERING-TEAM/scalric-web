@@ -7,14 +7,11 @@ import type { CountryCode } from '@/lib/countries';
  * Moves to the database (pages + page_blocks) once scalric-api exists.
  */
 export const HOME_SEO = {
-  title: 'Scalric: SaaS and AI Software for 6 Industries',
-  primaryKeyword: 'AI and SaaS software for small businesses',
+  title: 'AI & SaaS Business Automation Software | Scalric',
+  primaryKeyword: 'AI and SaaS business automation software',
 } as const;
 
-/**
- * "Trades" means different things in different places, so the last word of the H1 and the meta
- * description is swapped per country. The rest of the sentence, and the keyword, stay the same.
- */
+/** "Trades" means different things in different places, so the meta description swaps it per country. */
 const TRADES_WORD: Record<CountryCode, string> = {
   us: 'trades',
   uk: 'tradespeople',
@@ -25,19 +22,18 @@ const TRADES_WORD: Record<CountryCode, string> = {
 /** The brand line that opens the H1. */
 export const HERO_TAGLINE = 'Engineering the difference';
 
-/** The second half of the H1: what we make and what it does for the owner. */
-export const HERO_OUTCOME = 'AI and SaaS software that runs the busy parts of your business';
+/** The second half of the H1: the brand promise. */
+export const HERO_OUTCOME = 'Think beyond possibilities. Build beyond limits.';
 
 /** The page's single H1. */
 export const heroH1 = () => `${HERO_TAGLINE}. ${HERO_OUTCOME}`;
 
-/** Who it is for, with the last word swapped per country. */
-export const heroSub = (country: CountryCode) =>
-  `Built for clinics, studios, hotels, restaurants and ${TRADES_WORD[country]}. Run appointments, orders and bookings in one platform, with AI assistants for your industry. When you need more, our team builds custom software and advises on AI.`;
+export const HERO_SUB =
+  'Smart automation for 6 industries: AI-powered SaaS for bookings, orders and daily operations, plus custom software when you need it.';
 
 /** Meta description, localised. Stays between 120 and 158 characters for every country. */
 export const homeDescription = (country: CountryCode) =>
-  `SaaS and AI software for clinics, studios, hotels, restaurants and ${TRADES_WORD[country]} in the US, UK, Australia and India. Explore 48 products and book a demo.`;
+  `AI-powered SaaS for bookings, orders and operations across 6 industries, including clinics, hotels and ${TRADES_WORD[country]}. Custom software too. Book a demo.`;
 
 export const HERO = {
   eyebrow: { label: 'SaaS and AI-native products', href: '/products/' },
@@ -230,46 +226,20 @@ export interface InsightCard {
   href: string;
   industry: string;
   readTime: string;
-  /** Cover art in /public, 480x300. */
+  /** Cover in /public. */
   image: string;
 }
 
-/** Planned launch articles. Shown on the home page only once the article itself is published. */
-const PLANNED_INSIGHTS: readonly InsightCard[] = [
-  {
-    type: 'Guide',
-    title: 'How to reduce dental no-shows: a practical guide',
-    excerpt:
-      'Reminders, deposits and a waitlist that refills cancelled slots: the steps clinics use to keep chairs full.',
-    href: '/insights/guides/reduce-dental-no-shows/',
-    industry: 'Healthcare',
-    readTime: '9 min read',
-    image: '/images/insights/reduce-dental-no-shows.svg',
-  },
-  {
-    type: 'Guide',
-    title: 'The complete guide to QR code ordering for restaurants',
-    excerpt: 'How QR menus, table ordering and payment fit together, and what to set up first.',
-    href: '/insights/guides/qr-code-ordering-restaurants/',
-    industry: 'Restaurants',
-    readTime: '11 min read',
-    image: '/images/insights/qr-code-ordering-restaurants.svg',
-  },
-  {
-    type: 'Blog',
-    title: 'Why 45% of new gym members quit, and how to keep them',
-    excerpt:
-      'Why new members drift away in the first weeks, and the follow-ups that bring them back.',
-    href: '/insights/blog/gym-member-retention/',
-    industry: 'Fitness',
-    readTime: '7 min read',
-    image: '/images/insights/gym-member-retention.svg',
-  },
-];
-
-export const LATEST_INSIGHTS: readonly InsightCard[] = PLANNED_INSIGHTS.filter((card) =>
-  ARTICLES.some((a) => articlePath(a) === card.href),
-);
+/** The three newest published articles; the blocks that list them hide while there are none. */
+export const LATEST_INSIGHTS: readonly InsightCard[] = ARTICLES.slice(0, 3).map((a) => ({
+  type: a.kind === 'guide' ? 'Guide' : 'Blog',
+  title: a.title,
+  excerpt: a.excerpt,
+  href: articlePath(a),
+  industry: a.industry,
+  readTime: a.readTime,
+  image: a.image,
+}));
 
 /**
  * Home FAQ. Every answer restates something the site already says; add no price, timeline or

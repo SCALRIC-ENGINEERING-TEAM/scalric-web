@@ -1,3 +1,6 @@
+import { readConsent } from '@/lib/consent/consent';
+import { safeSearchTerm } from '@/lib/search/safe-term';
+
 export interface NavClick {
   menu: string;
   label: string;
@@ -66,4 +69,16 @@ export function trackInsight(
   if (typeof window === 'undefined') return;
   const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
   (w.dataLayer ??= []).push({ event, ...detail });
+}
+
+/**
+ * A search that found nothing, to show which pages are missing. Sent only with analytics consent,
+ * and only when the words pass the personal data filter.
+ */
+export function trackEmptySearch(query: string) {
+  if (typeof window === 'undefined' || !readConsent()?.analytics) return;
+  const term = safeSearchTerm(query);
+  if (!term) return;
+  const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+  (w.dataLayer ??= []).push({ event: 'search_no_results', search_term: term });
 }
