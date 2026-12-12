@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, X } from 'lucide-react';
 import {
   CONSENT_EVENT_OPEN,
   readConsent,
@@ -39,6 +39,8 @@ const CATEGORIES = [
  * Cookie and privacy notice.
  * - Nothing non-essential runs until the visitor chooses (Consent Mode v2 defaults to denied).
  * - Accept all, Reject non-essential and Manage preferences are always offered, with equal weight.
+ * - The cross never counts as consent: on a first visit it keeps non-essential cookies off, and
+ *   after reopening it closes without changing the saved choice.
  * - The choice is saved with a version and a timestamp, lasts six months, and can be changed any time
  *   from the footer ("Cookie settings"). Withdrawing consent deletes tracking cookies already set.
  * - US visitors also get a "Do not sell or share my personal information" opt-out.
@@ -94,6 +96,17 @@ export function CookieConsent({ country }: { country: CountryCode }) {
     returnFocus.current = null;
   };
 
+  const dismiss = () => {
+    if (!reopened) return choose(false, false);
+    setReopened(false);
+    setPrefs(false);
+    returnFocus.current?.focus();
+    returnFocus.current = null;
+  };
+  const dismissLabel = reopened
+    ? 'Close without changing cookie settings'
+    : 'Close and keep non-essential cookies off';
+
   const status = (
     <p role="status" aria-live="polite" className="sr-only">
       {announcement}
@@ -115,7 +128,16 @@ export function CookieConsent({ country }: { country: CountryCode }) {
         }}
         className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-h-[calc(100dvh-1.5rem)] max-w-3xl overflow-y-auto rounded-3xl border border-line bg-surface/95 p-6 shadow-[0_24px_70px_-20px_rgb(10_19_38/0.45)] backdrop-blur sm:bottom-5 sm:p-8"
       >
-        <h2 id={titleId} className="text-xl font-extrabold text-ink-950 sm:text-2xl">
+        <button
+          type="button"
+          aria-label={dismissLabel}
+          title={dismissLabel}
+          onClick={dismiss}
+          className="absolute right-3 top-3 grid size-11 place-items-center rounded-full text-ink-700 transition-colors hover:bg-white hover:text-ink-950 sm:right-4 sm:top-4"
+        >
+          <X aria-hidden className="size-5" strokeWidth={2.25} />
+        </button>
+        <h2 id={titleId} className="pr-10 text-xl font-extrabold text-ink-950 sm:text-2xl">
           This website processes personal data
         </h2>
         <p id={textId} className="mt-2 text-sm leading-relaxed text-ink-700">
