@@ -2,7 +2,7 @@ import { getConsentRecord } from '@/lib/consent/consent';
 import type { CountryCode } from '@/lib/countries';
 
 export interface LeadInput {
-  type: 'newsletter' | 'demo' | 'trial' | 'contact' | 'partner';
+  type: 'newsletter' | 'demo' | 'trial' | 'contact' | 'partner' | 'talent';
   email: string;
   name?: string;
   country: CountryCode;
