@@ -44,6 +44,7 @@ export const CTA = {
   trial: { label: 'Start a trial', href: '/start-a-trial/' },
   pricing: { label: 'See pricing', href: '/pricing/' },
   expert: { label: 'Talk to an expert', href: '/contact/' },
+  contact: { label: 'Contact us', href: '/contact/' },
 } as const;
 
 /** Every Book a demo button says where it sits, so each booking can be traced to it. */
