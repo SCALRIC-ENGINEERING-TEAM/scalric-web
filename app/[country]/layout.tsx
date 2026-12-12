@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Manrope } from 'next/font/google';
+import Script from 'next/script';
 import { notFound } from 'next/navigation';
 import { COUNTRIES, COUNTRY_CODES, isCountryCode } from '@/lib/countries';
 import { SITE } from '@/lib/site/config';
@@ -8,6 +9,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CookieConsent } from '@/components/layout/CookieConsent';
 import { TagManager } from '@/components/layout/TagManager';
+import { HideOnLanding } from '@/components/layout/HideOnLanding';
 import { CONSENT_BOOTSTRAP } from '@/lib/consent/consent';
 import '../globals.css';
 
@@ -42,21 +44,27 @@ export default async function CountryLayout({
 
   return (
     <html lang={COUNTRIES[country].locale} className={manrope.variable}>
-      <head>
-        {/* Consent Mode v2: everything non-essential is denied before any tag can load. */}
-        <script dangerouslySetInnerHTML={{ __html: CONSENT_BOOTSTRAP }} />
-      </head>
       <body>
+        {/* Consent Mode v2: everything non-essential is denied before any tag can load. */}
+        <Script
+          id="consent-bootstrap"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: CONSENT_BOOTSTRAP }}
+        />
         <a
           href="#main"
           className="sr-only z-[100] rounded-lg bg-white px-4 py-2 font-semibold text-brand-700 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           Skip to main content
         </a>
-        <AnnouncementBar country={country} />
-        <Header country={country} />
+        <HideOnLanding>
+          <AnnouncementBar country={country} />
+          <Header country={country} />
+        </HideOnLanding>
         <main id="main">{children}</main>
-        <Footer country={country} />
+        <HideOnLanding>
+          <Footer country={country} />
+        </HideOnLanding>
         <CookieConsent country={country} />
         <TagManager />
       </body>
