@@ -92,7 +92,7 @@ export function CountryFlag({ code, className = '' }: { code: CountryCode; class
       focusable="false"
       viewBox="0 0 24 16"
       preserveAspectRatio="xMidYMid slice"
-      className={`size-5 shrink-0 overflow-hidden rounded-full ring-1 ring-inset ring-black/15 ${className}`}
+      className={`size-5 shrink-0 overflow-hidden rounded-[4px] ring-1 ring-inset ring-black/15 ${className}`}
     >
       <Flag code={code} />
     </svg>
