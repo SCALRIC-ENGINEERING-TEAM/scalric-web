@@ -1,15 +1,16 @@
+import { SectionHeading, SectionWash } from '@/components/ui/SectionHeading';
 import { Container } from '@/components/ui/Container';
 import { LinkButton } from '@/components/ui/LinkButton';
 import { HOW_IT_WORKS } from '@/lib/site/home-content';
 import { localHref } from '@/lib/countries/href';
-import { CTA } from '@/lib/site/navigation';
+import { CTA, demoHref } from '@/lib/site/navigation';
 import type { CountryCode } from '@/lib/countries';
 
 /** Where each step sits on the curve, as a share of the picture's width and height. */
 const POSITIONS = [
-  { x: '31.7%', y: '70%' },
-  { x: '58.3%', y: '51.5%' },
-  { x: '75%', y: '20%' },
+  { x: '31.7%', y: '71.4%' },
+  { x: '58.3%', y: '54.3%' },
+  { x: '75%', y: '15.7%' },
 ] as const;
 
 /**
@@ -19,14 +20,18 @@ const POSITIONS = [
  */
 export function HowItWorks({ country }: { country: CountryCode }) {
   return (
-    <section aria-labelledby="how-h2" className="overflow-hidden bg-white py-20 lg:py-28">
+    <section
+      aria-labelledby="how-h2"
+      className="relative isolate overflow-hidden bg-white py-12 lg:py-16"
+    >
+      <SectionWash />
       <Container>
-        <div className="relative lg:aspect-[1200/640]">
+        <div className="relative lg:aspect-[1200/700]">
           {/* The path. Large screens only; its points match POSITIONS. */}
           <svg
             aria-hidden
             focusable="false"
-            viewBox="0 0 1200 640"
+            viewBox="0 0 1200 700"
             className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
           >
             <defs>
@@ -35,7 +40,7 @@ export function HowItWorks({ country }: { country: CountryCode }) {
               </filter>
             </defs>
             <path
-              d="M0,300 C190,300 220,450 380,450 C540,450 540,330 700,330 C830,330 770,128 900,128"
+              d="M0,400 C190,400 220,500 380,500 C540,500 540,380 700,380 C830,380 770,110 900,110"
               fill="none"
               stroke="#f5a524"
               strokeWidth="9"
@@ -44,7 +49,7 @@ export function HowItWorks({ country }: { country: CountryCode }) {
               filter="url(#how-glow)"
             />
             <path
-              d="M0,300 C190,300 220,450 380,450 C540,450 540,330 700,330 C830,330 770,128 900,128"
+              d="M0,400 C190,400 220,500 380,500 C540,500 540,380 700,380 C830,380 770,110 900,110"
               fill="none"
               stroke="#f5a524"
               strokeWidth="3.5"
@@ -55,19 +60,20 @@ export function HowItWorks({ country }: { country: CountryCode }) {
           {/* Soft disc behind the last step, as on the older site. */}
           <div
             aria-hidden
-            className="pointer-events-none absolute left-[70.5%] top-[1%] hidden aspect-square w-[29.5%] rounded-full bg-brand-50 lg:block"
+            className="pointer-events-none absolute left-[70%] top-0 hidden aspect-square w-[30%] rounded-full bg-brand-50 lg:block"
           />
 
           <div className="relative max-w-xl lg:absolute lg:left-0 lg:top-0">
-            <p className="text-sm font-bold uppercase tracking-[0.14em] text-ai">
-              {HOW_IT_WORKS.eyebrow}
-            </p>
-            <h2 id="how-h2" className="mt-4 text-3xl leading-[1.1] sm:text-5xl">
-              {HOW_IT_WORKS.heading}
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-ink-700">{HOW_IT_WORKS.intro}</p>
+            <SectionHeading
+              id="how-h2"
+              align="stack"
+              eyebrow={HOW_IT_WORKS.eyebrow}
+              title="From first conversation"
+              highlight="to your first booking"
+              intro={HOW_IT_WORKS.intro}
+            />
             <div className="mt-8">
-              <LinkButton href={localHref(country, CTA.demo.href)} size="lg" arrow>
+              <LinkButton href={localHref(country, demoHref('how-it-works'))} size="lg" arrow>
                 {CTA.demo.label}
               </LinkButton>
             </div>

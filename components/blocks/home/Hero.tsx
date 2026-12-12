@@ -3,8 +3,8 @@ import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { LinkButton } from '@/components/ui/LinkButton';
 import { INDUSTRIES, PRODUCT_COUNT } from '@/lib/site/catalog';
-import { HERO, heroH1 } from '@/lib/site/home-content';
-import { CTA } from '@/lib/site/navigation';
+import { HERO, HERO_OUTCOME, HERO_TAGLINE, heroSub } from '@/lib/site/home-content';
+import { CTA, demoHref } from '@/lib/site/navigation';
 import { localHref } from '@/lib/countries/href';
 import { COUNTRY_CODES, type CountryCode } from '@/lib/countries';
 import { HeroVideo } from './HeroVideo';
@@ -17,9 +17,6 @@ import { HeroVideo } from './HeroVideo';
  * - Stats are true catalogue counts. Replace "Countries" with real customer numbers once they exist.
  */
 export function Hero({ country }: { country: CountryCode }) {
-  const heading = heroH1(country);
-  // Longer localised headings (for example India) use a smaller size so they stay within three lines.
-  const longHeading = heading.length > 73;
   const stats = [
     { value: INDUSTRIES.length, label: 'Industries', href: '/industries/' },
     { value: PRODUCT_COUNT, label: 'Products', href: '/products/' },
@@ -50,22 +47,20 @@ export function Hero({ country }: { country: CountryCode }) {
                 <ArrowRight aria-hidden className="size-3.5" />
               </Link>
             </p>
-            <h1
-              id="home-h1"
-              className={`!text-white text-[2.1rem] font-extrabold leading-[1.1] sm:text-5xl ${
-                longHeading
-                  ? 'max-w-[17ch] lg:max-w-[28ch] lg:text-[2.75rem]'
-                  : 'max-w-[17ch] lg:max-w-[20ch] lg:text-[3.75rem]'
-              }`}
-            >
-              {heading}
+            <h1 id="home-h1" className="!text-white">
+              <span className="block max-w-[14ch] text-[2.6rem] font-extrabold leading-[1.05] sm:text-6xl lg:max-w-none lg:text-7xl">
+                {HERO_TAGLINE}
+              </span>
+              <span className="mt-5 block max-w-2xl text-balance text-xl font-semibold leading-snug text-white sm:text-2xl lg:max-w-none lg:whitespace-nowrap lg:text-[1.625rem]">
+                {HERO_OUTCOME}
+              </span>
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-              {HERO.sub}
+            <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-white/85 sm:text-lg lg:max-w-[48rem]">
+              {heroSub(country)}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <LinkButton
-                href={localHref(country, CTA.demo.href)}
+                href={localHref(country, demoHref('home-hero'))}
                 size="lg"
                 arrow
                 className="sm:h-14 sm:px-7"
