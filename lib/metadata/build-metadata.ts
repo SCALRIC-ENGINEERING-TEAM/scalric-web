@@ -16,6 +16,8 @@ interface BuildMetadataInput {
   description: string;
   /** Country versions that really exist. Missing ones get no hreflang (spec rule). */
   availableIn?: CountryCode[];
+  /** For a page repeated across country sites: the one that search engines should keep. */
+  canonicalCountry?: CountryCode;
   noindex?: boolean;
   type?: 'website' | 'article';
 }
@@ -39,7 +41,7 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
     languages['x-default'] = abs(countryPath(DEFAULT_COUNTRY, path));
   }
 
-  const canonical = abs(countryPath(country, path));
+  const canonical = abs(countryPath(input.canonicalCountry ?? country, path));
 
   return {
     metadataBase: new URL(SITE.url),
