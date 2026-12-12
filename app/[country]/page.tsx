@@ -17,6 +17,7 @@ import { Platform } from '@/components/blocks/home/Platform';
 import { Benchmarks } from '@/components/blocks/home/Benchmarks';
 import { ServicesStrip } from '@/components/blocks/home/ServicesStrip';
 import { LatestInsights } from '@/components/blocks/home/LatestInsights';
+import { Faq } from '@/components/blocks/home/Faq';
 
 type Props = { params: Promise<{ country: string }> };
 
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-/** Home: 12 blocks per the Segment 4 blueprint. Header and footer come from the layout; the stats row lives in the hero. */
+/** Home: the blocks of the Segment 4 blueprint. Header and footer come from the layout; the stats row lives in the hero. */
 export default async function HomePage({ params }: Props) {
   const { country } = await params;
   if (!isCountryCode(country)) notFound();
@@ -48,9 +49,10 @@ export default async function HomePage({ params }: Props) {
       <FeaturedProducts country={country} />
       <HowItWorks country={country} />
       <Platform />
-      <Benchmarks />
+      <Benchmarks country={country} />
       <ServicesStrip country={country} />
       <LatestInsights country={country} />
+      <Faq country={country} />
     </>
   );
 }

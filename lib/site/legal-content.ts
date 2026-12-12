@@ -8,6 +8,8 @@ export interface LegalSection {
   heading: string;
   paragraphs?: string[];
   items?: string[];
+  /** A comparison table shown after the paragraphs and items. */
+  table?: { caption: string; head: string[]; rows: string[][] };
 }
 
 export interface LegalDoc {
@@ -69,6 +71,9 @@ const REGIME: Record<CountryCode, { law: string; rights: string[]; regulator: st
   },
 };
 
+/** The privacy law, rights and regulator for one country site, for pages outside /legal/. */
+export const privacyRegime = (country: CountryCode) => REGIME[country];
+
 function privacy(country: CountryCode): LegalDoc {
   const r = REGIME[country];
   return {
@@ -80,6 +85,16 @@ function privacy(country: CountryCode): LegalDoc {
     intro:
       'This policy explains what personal data Scalric collects when you use this website, why we collect it, and the choices you have. It covers scalric.com and its country versions. Our products have their own terms and privacy notices.',
     sections: [
+      {
+        id: 'in-short',
+        heading: 'In short',
+        items: [
+          'We never sell your personal data.',
+          'We collect only what a form needs to do what you asked, such as send a newsletter, answer a request or register you for an event.',
+          'Analytics and marketing cookies stay off until you allow them, and you can change your choice at any time.',
+          `You can ask to see, correct or delete your data by emailing ${CONTACT.privacy}.`,
+        ],
+      },
       {
         id: 'who-we-are',
         heading: 'Who we are',
@@ -94,9 +109,57 @@ function privacy(country: CountryCode): LegalDoc {
         items: [
           'Details you give us: your email address when you subscribe to the newsletter, and your name, company, phone and message when you book a demo, start a trial or contact us.',
           'Technical data: pages visited, device, browser and approximate location from your IP address at the network edge. We do not store your full IP address.',
+          'Event registration details: your name, work email, company and industry when you register for a webinar, workshop or other event, and whether you chose to hear about future events.',
           'Cookie choices: a record of what you agreed to and when, so we can prove consent and respect it.',
           'Analytics and marketing data, only if you allow those cookies. See the cookie policy.',
         ],
+      },
+      {
+        id: 'at-a-glance',
+        heading: 'What we use it for, at a glance',
+        paragraphs: ['The same information in one place, by the thing you did on the site.'],
+        table: {
+          caption: 'Personal data by activity, purpose and how long we keep it',
+          head: ['When you', 'What we collect', 'Why', 'How long'],
+          rows: [
+            [
+              'Subscribe to the newsletter',
+              'Email address',
+              'To send the newsletter, with your consent',
+              'Until you unsubscribe',
+            ],
+            [
+              'Book a demo, start a trial or contact us',
+              'Name, company, phone, message',
+              'To reply and set up what you asked for',
+              'Up to 24 months after our last conversation',
+            ],
+            [
+              'Register for an event',
+              'Name, work email, company, industry',
+              'To run the event and send joining details. Marketing only if you tick the box',
+              'Up to 24 months after the event',
+            ],
+            [
+              'Apply for a role or join the talent network',
+              'Name, email, CV and interview notes',
+              'To consider you for work with us',
+              'Up to 12 months',
+            ],
+            [
+              'Choose your cookie settings',
+              'Your choices and the time you made them',
+              'To respect and prove your consent',
+              '6 months',
+            ],
+            [
+              'Visit the site',
+              'Pages visited, device, browser, approximate location',
+              'To keep the site secure and working. Analytics only with consent',
+              'See the cookie policy',
+            ],
+          ],
+        },
       },
       {
         id: 'why-we-use-it',
@@ -113,7 +176,29 @@ function privacy(country: CountryCode): LegalDoc {
         heading: 'Who sees it',
         paragraphs: [
           'We never sell your personal data. We share it only with service providers who work for us under contract: hosting and content delivery, our database provider, email delivery, and analytics or advertising tools you have allowed. They may only use it to provide their service to us.',
-          'We may also disclose data when the law requires it.',
+          'We may also disclose data when the law requires it, or to protect the rights, safety or property of Scalric and others.',
+          'If Scalric is involved in a merger, acquisition or sale of assets, personal data may transfer to the new owner, who must honour this policy.',
+        ],
+      },
+      {
+        id: 'marketing-choices',
+        heading: 'Marketing choices',
+        paragraphs: [
+          'We email you about our news, events and guides only if you subscribed or ticked a box asking for it. Every email has an unsubscribe link, and you can also write to us to stop. Unsubscribing does not affect messages we need to send about something you asked for, such as event joining details.',
+        ],
+      },
+      {
+        id: 'cookies-and-tracking',
+        heading: 'Cookies and similar technologies',
+        paragraphs: [
+          'Necessary cookies keep the site working and remember your choices. Analytics and marketing cookies are off until you allow them, and no analytics or advertising tag loads before then. The cookie policy lists each cookie, what it does and how long it lasts.',
+        ],
+      },
+      {
+        id: 'automated-decisions',
+        heading: 'Automated decisions and AI',
+        paragraphs: [
+          'We do not make decisions about visitors to this website using automated processing that has legal or similarly significant effects. Our AI products work for our customers under their own terms and privacy notices, and a person reviews what they draft.',
         ],
       },
       {
@@ -122,7 +207,20 @@ function privacy(country: CountryCode): LegalDoc {
         items: [
           'Newsletter subscribers: until you unsubscribe, then only a minimal record so we do not email you again.',
           'Demo, trial and contact requests: up to 24 months after our last conversation.',
+          'Event registrations: up to 24 months after the event, or until you ask us to delete them.',
           'Cookie consent record: 6 months, then we ask again.',
+        ],
+      },
+      {
+        id: 'job-applicants',
+        heading: 'Job applicants and the talent network',
+        paragraphs: [
+          'When you apply for a role or join the talent network, we use what you send, such as your name, email address, CV and our notes from interviews, only to consider you for work with us. We rely on the steps you ask us to take before a contract, and on your consent for the talent network.',
+        ],
+        items: [
+          'Applications: kept for up to 12 months after the role is filled or closed, unless you become an employee or the law requires longer.',
+          'Talent network: kept for up to 12 months, or until you ask us to remove you.',
+          `To withdraw an application or leave the list, email ${CONTACT.careers}.`,
         ],
       },
       {
@@ -135,14 +233,16 @@ function privacy(country: CountryCode): LegalDoc {
         id: 'use-your-rights',
         heading: 'How to use your rights or complain',
         paragraphs: [
-          `Email ${CONTACT.privacy}. We reply within 30 days. If you are not happy with our answer, you can complain to ${r.regulator}.`,
+          `Email ${CONTACT.privacy} and tell us what you would like us to do. We may ask you to confirm who you are so we do not give your data to someone else. We reply within 30 days. If you are not happy with our answer, you can complain to ${r.regulator}.`,
         ],
       },
       {
         id: 'security',
         heading: 'Security and transfers',
         paragraphs: [
-          'Data is encrypted in transit and access is limited to people who need it. Our providers may process data in other countries. Where they do, we rely on contractual safeguards that protect it to the standard required where you live.',
+          'Data is encrypted in transit and access is limited to people who need it. Our forms check what is sent, limit how often they can be used and filter automated spam before anything is stored.',
+          'Our providers may process data in other countries. Where they do, we rely on contractual safeguards that protect it to the standard required where you live.',
+          'If we ever find a breach that puts your data at risk, we will tell you and the regulator where the law requires it.',
         ],
       },
       {

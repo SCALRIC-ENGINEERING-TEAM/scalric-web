@@ -49,7 +49,7 @@ export function CountrySwitcher({
         aria-expanded={open}
         aria-label={`Country: ${current.name}. Change country`}
         onClick={() => setOpen((v) => !v)}
-        className={`flex h-10 items-center gap-2 rounded-full text-sm font-semibold ${
+        className={`flex h-10 items-center gap-2 rounded-lg text-sm font-semibold ${
           tone === 'dark'
             ? 'border border-white/20 bg-white/10 px-3 text-white hover:bg-white/20'
             : tone === 'plain'

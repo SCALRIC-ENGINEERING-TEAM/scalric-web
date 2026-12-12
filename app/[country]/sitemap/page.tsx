@@ -1,3 +1,4 @@
+import { SectionHeading, SectionWash } from '@/components/ui/SectionHeading';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -6,6 +7,8 @@ import { localHref } from '@/lib/countries/href';
 import { buildMetadata } from '@/lib/metadata/build-metadata';
 import { FOOTER_COLUMNS } from '@/lib/site/navigation';
 import { LEGAL_SLUGS } from '@/lib/site/legal-content';
+import { EVENT_SECTIONS } from '@/lib/site/events-facts';
+import { PARTNER_PAGES, partnerPath } from '@/lib/site/partners-content';
 import { Container } from '@/components/ui/Container';
 
 type Props = { params: Promise<{ country: string }> };
@@ -32,6 +35,36 @@ const LEGAL_LABEL: Record<string, string> = {
   accessibility: 'Accessibility statement',
 };
 
+const MORE_COLUMNS = [
+  {
+    title: 'Partners',
+    links: [
+      { label: 'All partners', href: '/partners/' },
+      ...PARTNER_PAGES.map((p) => ({ label: p.label, href: partnerPath(p) })),
+    ],
+  },
+  {
+    title: 'Events',
+    links: [
+      { label: 'All events', href: '/events/' },
+      ...Object.entries(EVENT_SECTIONS).map(([key, value]) => ({
+        label: value.label,
+        href: `/events/${key}/`,
+      })),
+    ],
+  },
+  {
+    title: 'More to read',
+    links: [
+      { label: 'Newsletter', href: '/insights/newsletter/' },
+      { label: 'How we write', href: '/insights/how-we-write/' },
+      { label: 'Search insights', href: '/insights/search/' },
+      { label: 'Book a demo', href: '/book-a-demo/' },
+      { label: 'Start a trial', href: '/start-a-trial/' },
+    ],
+  },
+];
+
 export default async function SitemapPage({ params }: Props) {
   const { country } = await params;
   if (!isCountryCode(country)) notFound();
@@ -39,7 +72,8 @@ export default async function SitemapPage({ params }: Props) {
   const link = 'text-ink-700 hover:text-brand-600 hover:underline';
 
   return (
-    <div className="bg-white pb-20 pt-10 sm:pt-14">
+    <div className="relative isolate bg-white pb-20 pt-10 sm:pt-14">
+      <SectionWash />
       <Container>
         <nav aria-label="Breadcrumb" className="text-sm text-ink-700">
           <ol className="flex items-center gap-2">
@@ -54,13 +88,18 @@ export default async function SitemapPage({ params }: Props) {
             </li>
           </ol>
         </nav>
-        <h1 className="mt-6 text-4xl sm:text-5xl">Sitemap</h1>
-        <p className="mt-4 max-w-2xl text-lg text-ink-700">
-          Every main section of the Scalric website in one place.
-        </p>
+        <div className="mt-6">
+          <SectionHeading
+            as="h1"
+            align="stack"
+            eyebrow="Find a page"
+            title="Sitemap"
+            intro="Every main section of the Scalric website in one place."
+          />
+        </div>
 
         <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          {FOOTER_COLUMNS.map((col) => (
+          {[...FOOTER_COLUMNS, ...MORE_COLUMNS].map((col) => (
             <section key={col.title} aria-labelledby={`sm-${col.title}`}>
               <h2 id={`sm-${col.title}`} className="text-lg">
                 {col.title}

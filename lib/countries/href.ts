@@ -3,10 +3,11 @@ import { COUNTRY_CODES, COUNTRIES, countryPath, type CountryCode } from './index
 /** `/pricing/#compare` + `uk` -> `/uk/pricing/#compare`. External and mailto links pass through. */
 export function localHref(country: CountryCode, href: string): string {
   if (/^(https?:|mailto:|tel:)/.test(href)) return href;
-  const hashAt = href.indexOf('#');
-  const path = hashAt === -1 ? href : href.slice(0, hashAt);
-  const hash = hashAt === -1 ? '' : href.slice(hashAt);
-  return `${countryPath(country, path || '/')}${hash}`;
+  // The query and hash stay exactly as written: only the path takes a country folder and slash.
+  const suffixAt = href.search(/[?#]/);
+  const path = suffixAt === -1 ? href : href.slice(0, suffixAt);
+  const suffix = suffixAt === -1 ? '' : href.slice(suffixAt);
+  return `${countryPath(country, path || '/')}${suffix}`;
 }
 
 /** Removes a leading country folder so the same page can be linked in another country. */

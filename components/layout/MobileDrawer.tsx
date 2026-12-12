@@ -12,12 +12,12 @@ import {
   saasOf,
   verticalPath,
 } from '@/lib/site/catalog';
-import { MAIN_NAV, CTA, type NavLink } from '@/lib/site/navigation';
+import { MAIN_NAV, CTA, type NavLink, demoHref } from '@/lib/site/navigation';
+import { HiringCard } from '@/components/layout/HiringCard';
 import { LATEST_INSIGHTS } from '@/lib/site/home-content';
 import { localHref } from '@/lib/countries/href';
 import { trackNavClick } from '@/lib/analytics/track';
 import type { CountryCode } from '@/lib/countries';
-import { CountrySwitcher } from './CountrySwitcher';
 import { LinkButton } from '@/components/ui/LinkButton';
 
 /** Accordion section. No hover anywhere on mobile: tap to expand. All content stays in the HTML. */
@@ -125,7 +125,7 @@ export function MobileDrawer({ country, open }: { country: CountryCode; open: bo
     <div
       id="mobile-menu"
       style={{ top }}
-      className="fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-hidden bg-white lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-hidden bg-white min-[1180px]:hidden"
     >
       <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-6 py-2">
         <div className="divide-y divide-line">
@@ -250,13 +250,18 @@ export function MobileDrawer({ country, open }: { country: CountryCode; open: bo
                       ))}
                     </div>
                   ))}
+                  {item.menu.featured === 'careers' && (
+                    <div className="pt-4">
+                      <HiringCard country={country} menu={item.id} />
+                    </div>
+                  )}
                 </>
               )}
             </Accordion>
           ))}
         </div>
         {LATEST_INSIGHTS.length > 0 && (
-          <section aria-label="Featured reads" className="pt-6">
+          <section aria-label="Featured reads" className="py-6">
             <p className="pb-3 text-xs font-medium uppercase tracking-[0.2em] text-ink-500">
               Featured reads
             </p>
@@ -294,15 +299,12 @@ export function MobileDrawer({ country, open }: { country: CountryCode; open: bo
             </ul>
           </section>
         )}
-        <div className="py-5">
-          <CountrySwitcher country={country} align="left" />
-        </div>
       </nav>
       <div className="grid grid-cols-2 gap-3 border-t border-line bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <LinkButton href={L(CTA.trial.href)} variant="outline-brand" size="lg">
           {CTA.trial.label}
         </LinkButton>
-        <LinkButton href={L(CTA.demo.href)} size="lg">
+        <LinkButton href={L(demoHref('drawer'))} size="lg">
           {CTA.demo.label}
         </LinkButton>
       </div>

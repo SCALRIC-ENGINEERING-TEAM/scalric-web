@@ -1,181 +1,194 @@
+import { SectionHeading, SectionWash } from '@/components/ui/SectionHeading';
 import Image from 'next/image';
-import { Check, FileText, LayoutTemplate, Mic, PenLine } from 'lucide-react';
+import { Check, Mic, PenLine } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { LinkButton } from '@/components/ui/LinkButton';
+import { PlayOnView } from '@/components/ui/PlayOnView';
 import { FLAGSHIP } from '@/lib/site/home-content';
 import { localHref } from '@/lib/countries/href';
 import type { CountryCode } from '@/lib/countries';
 
-const ICONS = [FileText, LayoutTemplate, PenLine];
-const BARS = [0.5, 0.9, 0.6, 1, 0.7, 0.95, 0.55, 0.8, 0.45];
+const BARS = [0.4, 0.8, 0.55, 1, 0.65, 0.9, 0.5, 0.75, 0.4, 0.85, 0.6, 0.35];
+const NOTE = [
+  ['Subjective', 'Sensitive tooth for three days, no swelling.'],
+  ['Assessment', 'No red flags noted.'],
+  ['Plan', 'Examine today. Review in two weeks.'],
+] as const;
+
+/** Entrance order of each line in the scene, used as the animation delay. */
+const step = (n: number) => ({ '--s': n }) as React.CSSProperties;
+
+function Listen() {
+  return (
+    <div className="space-y-3">
+      <p className="w-fit rounded-full border border-line px-2.5 py-0.5 text-[0.6875rem] font-bold text-ink-700">
+        Template: Dental check-up
+      </p>
+      <div className="flex items-center gap-3 rounded-xl bg-brand-600 px-3 py-2.5 text-white">
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-brand-600">
+          <Mic className="size-4" />
+        </span>
+        <span className="flex h-6 flex-1 items-center justify-between">
+          {BARS.map((h, i) => (
+            <span
+              key={i}
+              className="scribe-bar block w-[3px] rounded-full bg-white"
+              style={{ height: `${h * 100}%`, animationDelay: `${i * 0.1}s` }}
+            />
+          ))}
+        </span>
+      </div>
+      <p
+        style={step(0)}
+        className="scene-line mr-6 rounded-2xl rounded-bl-sm bg-surface px-3 py-2 text-xs font-semibold"
+      >
+        My tooth has been sensitive for three days.
+      </p>
+      <p
+        style={step(1)}
+        className="scene-line ml-6 rounded-2xl rounded-br-sm bg-brand-50 px-3 py-2 text-xs font-semibold"
+      >
+        Any swelling? No? Let us take a look.
+      </p>
+    </div>
+  );
+}
+
+function Draft() {
+  return (
+    <dl className="space-y-2">
+      {NOTE.map(([k, v], i) => (
+        <div key={k} style={step(i + 2)} className="scene-line rounded-xl bg-surface px-3 py-2">
+          <dt className="text-[0.625rem] font-bold uppercase tracking-wider text-brand-700">{k}</dt>
+          <dd className="text-xs font-semibold">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Sign() {
+  return (
+    <div className="flex h-full flex-col justify-center gap-3">
+      <p style={step(5)} className="scene-line flex items-center gap-2 text-xs font-bold">
+        <PenLine className="size-4 text-brand-600" /> Checked and edited by you
+      </p>
+      <div style={step(6)} className="scene-line rounded-xl border border-dashed border-line p-3">
+        <svg viewBox="0 0 160 40" className="h-10 w-full fill-none stroke-ink-950">
+          <path
+            className="scene-ink"
+            pathLength={1}
+            d="M8 28c10-18 18-22 18-12s-8 20 2 12 14-22 20-16-6 20 4 16 12-14 18-8 4 10 14 4 14-12 22-6 18 6 44-6"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
+      <p
+        style={step(8)}
+        className="scene-line flex h-10 items-center justify-center gap-2 rounded-lg bg-brand-600 text-sm font-bold text-white"
+      >
+        <Check className="size-4" strokeWidth={3} /> Signed and saved
+      </p>
+    </div>
+  );
+}
+
+/** Scene order follows a visit: pick a template and talk, read the draft, sign it. */
+const STAGES = [
+  {
+    benefit: 1,
+    Scene: Listen,
+    image: '/images/scribe/listen.webp',
+    alt: 'A clinician treating a patient during a dental visit',
+    focus: 'object-[40%_45%]',
+  },
+  {
+    benefit: 0,
+    Scene: Draft,
+    image: '/images/scribe/draft.webp',
+    alt: 'A clinician reading notes on a tablet in a hospital ward',
+    focus: 'object-[75%_28%]',
+  },
+  {
+    benefit: 2,
+    Scene: Sign,
+    image: '/images/scribe/sign.webp',
+    alt: 'A doctor at a desk with a laptop',
+    focus: 'object-[50%_25%]',
+  },
+] as const;
 
 /**
- * Block 5. Flagship: AI Scribe.
+ * Block 5. Flagship: AI Scribe, shown as one visit moving through three stages, with a benefit under
+ * each. The photos and scenes are labelled illustrative; they are never a clinical claim.
  * TODO(content): add the 10 module names from the product team. They are not in any
  * source document, so none are invented here.
- *
- * Right side: a real clinician photo with two product cards laid over it. The note card sits where
- * the tablet is, so it reads as "what she is looking at". Her face stays clear. Text on the cards is
- * illustrative (labelled), never a clinical claim.
  */
 export function Flagship({ country }: { country: CountryCode }) {
   return (
-    <section
-      aria-labelledby="scribe-h2"
-      className="relative isolate overflow-hidden bg-ink-950 py-20 text-white lg:py-28"
-    >
-      {/* Atmosphere: soft brand glows and a fine grid, no hard shapes. */}
-      <div
-        aria-hidden
-        className="absolute -left-40 top-0 -z-10 size-[34rem] rounded-full bg-brand-600/25 blur-[120px]"
-      />
-      <div
-        aria-hidden
-        className="absolute -right-32 bottom-0 -z-10 size-[30rem] rounded-full bg-saas/20 blur-[120px]"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 opacity-[0.07] [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
-      />
+    <section aria-labelledby="scribe-h2" className="relative isolate bg-surface py-12 lg:py-16">
+      <SectionWash />
+      <Container>
+        <SectionHeading
+          id="scribe-h2"
+          align="center"
+          eyebrow={FLAGSHIP.eyebrow}
+          title={FLAGSHIP.title}
+          highlight={FLAGSHIP.titleHighlight}
+          intro={FLAGSHIP.sub}
+        />
 
-      <Container className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-6">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-brand-100">
-            <span
-              aria-hidden
-              className="size-1.5 rounded-full bg-saas shadow-[0_0_0_4px_rgb(31_158_143/0.25)]"
-            />
-            {FLAGSHIP.eyebrow}
-          </p>
-          <h2
-            id="scribe-h2"
-            className="mt-6 text-4xl font-extrabold leading-[1.1] !text-white sm:text-5xl"
-          >
-            AI Scribe: finish your charting <span className="text-brand-100">in the room</span>, not
-            after hours
-          </h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">{FLAGSHIP.sub}</p>
-
-          <ul className="mt-9 divide-y divide-white/10 border-y border-white/10">
-            {FLAGSHIP.benefits.map((b, i) => {
-              const Icon = ICONS[i % ICONS.length]!;
+        <PlayOnView className="scene mt-12">
+          <ol className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-3">
+            {STAGES.map(({ benefit, Scene, image, alt, focus }, i) => {
+              const b = FLAGSHIP.benefits[benefit];
               return (
-                <li key={b.title} className="flex items-start gap-4 py-4">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-600/25 text-brand-100 ring-1 ring-brand-100/20">
-                    <Icon aria-hidden className="size-[1.1rem]" />
-                  </span>
-                  <div>
-                    <h3 className="text-base font-bold !text-white">{b.title}</h3>
-                    <p className="mt-0.5 text-[0.95rem] text-white/70">{b.text}</p>
+                <li
+                  key={b.title}
+                  className="flex flex-col overflow-hidden rounded-3xl bg-white shadow-card"
+                >
+                  <div className="relative aspect-[16/9]">
+                    <Image
+                      src={image}
+                      alt={alt}
+                      fill
+                      sizes="(min-width: 1024px) 400px, 100vw"
+                      className={`object-cover ${focus}`}
+                    />
+                  </div>
+                  <div aria-hidden className="h-52 p-5 pb-0">
+                    <Scene />
+                  </div>
+                  <div className="mt-4 flex flex-1 gap-3 border-t border-line p-5">
+                    <span
+                      aria-hidden
+                      className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-50 text-sm font-extrabold text-brand-700"
+                    >
+                      {i + 1}
+                    </span>
+                    <div>
+                      <h3 className="text-lg font-bold leading-snug">{b.title}</h3>
+                      <p className="mt-1 text-[0.9375rem] leading-relaxed text-ink-700">{b.text}</p>
+                    </div>
                   </div>
                 </li>
               );
             })}
-          </ul>
+          </ol>
+        </PlayOnView>
 
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <LinkButton
-              href={localHref(country, FLAGSHIP.cta.href)}
-              variant="light"
-              size="lg"
-              arrow
-              className="sm:h-14 sm:px-7"
-            >
-              {FLAGSHIP.cta.label}
-            </LinkButton>
-            <LinkButton
-              href={localHref(country, FLAGSHIP.secondary.href)}
-              variant="text"
-              arrow
-              className="!text-white hover:!text-brand-100"
-            >
-              {FLAGSHIP.secondary.label}
-            </LinkButton>
-          </div>
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
+          <LinkButton href={localHref(country, FLAGSHIP.cta.href)} size="lg" arrow>
+            {FLAGSHIP.cta.label}
+          </LinkButton>
+          <LinkButton href={localHref(country, FLAGSHIP.secondary.href)} variant="text" arrow>
+            {FLAGSHIP.secondary.label}
+          </LinkButton>
         </div>
-
-        <figure
-          role="img"
-          aria-label="A clinician smiling at a tablet. Overlaid product cards show AI Scribe listening to a consultation and a draft visit note ready for the clinician to edit and sign. Illustrative example."
-          className="relative mx-auto w-full max-w-[34rem] lg:col-span-6 lg:max-w-none"
-        >
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] ring-1 ring-white/15 shadow-[0_40px_90px_-30px_rgb(17_85_217/0.6)] sm:aspect-square">
-            <Image
-              src="/images/ai-scribe-clinician.webp"
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 40vw, 90vw"
-              className="object-cover object-[70%_40%]"
-            />
-            <div
-              aria-hidden
-              className="absolute inset-0 bg-gradient-to-t from-ink-950/55 via-transparent to-ink-950/20"
-            />
-
-            {/* Listening pill: over the blurred background, top-left */}
-            <div
-              aria-hidden
-              className="absolute left-4 top-4 flex items-center gap-3 rounded-full border border-white/40 bg-white/85 py-2 pl-2.5 pr-4 text-ink-950 shadow-lg backdrop-blur sm:left-6 sm:top-6"
-            >
-              <span className="grid size-8 place-items-center rounded-full bg-brand-600 text-white">
-                <Mic className="size-4" />
-              </span>
-              <span className="leading-tight">
-                <span className="block text-xs font-bold">AI Scribe is listening</span>
-                <span className="block text-[0.7rem] font-medium tabular-nums text-ink-500">
-                  04:12
-                </span>
-              </span>
-              <span className="flex h-6 items-center gap-[3px]">
-                {BARS.map((h, i) => (
-                  <span
-                    key={i}
-                    className="scribe-bar block w-[3px] rounded-full bg-brand-600"
-                    style={{ height: `${h * 100}%`, animationDelay: `${i * 0.12}s` }}
-                  />
-                ))}
-              </span>
-            </div>
-
-            {/* Draft note: sits over the tablet, bottom-left */}
-            <div
-              aria-hidden
-              className="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/60 bg-white/95 p-4 text-ink-900 shadow-[0_24px_60px_-20px_rgb(10_19_38/0.7)] backdrop-blur sm:bottom-6 sm:left-6 sm:right-auto sm:w-[19rem]"
-            >
-              <div className="mb-3 flex items-center justify-between">
-                <span className="flex items-center gap-2 text-xs font-bold">
-                  <FileText className="size-4 text-brand-600" /> Visit note
-                </span>
-                <span className="rounded-full bg-saas/12 px-2.5 py-0.5 text-[0.65rem] font-bold text-[#116b60]">
-                  Draft ready
-                </span>
-              </div>
-              <dl className="space-y-2 text-[0.78rem] leading-snug">
-                {[
-                  ['Subjective', 'Sore throat for three days, no fever.'],
-                  ['Assessment', 'Likely viral. No red flags noted.'],
-                  ['Plan', 'Rest and fluids. Review in five days.'],
-                ].map(([k, v]) => (
-                  <div key={k} className="grid grid-cols-[5.2rem_1fr] gap-2">
-                    <dt className="font-bold text-ink-500">{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="mt-3.5 flex items-center gap-2">
-                <span className="grid h-8 flex-1 place-items-center rounded-lg border border-line text-xs font-bold">
-                  Edit
-                </span>
-                <span className="flex h-8 flex-[1.4] items-center justify-center gap-1.5 rounded-lg bg-brand-600 text-xs font-bold text-white">
-                  <Check className="size-3.5" /> Sign and save
-                </span>
-              </div>
-            </div>
-          </div>
-          <figcaption className="mt-3 text-center text-xs text-white/50">
-            Illustrative example. You review and sign every note.
-          </figcaption>
-        </figure>
+        <p className="mt-4 text-center text-xs text-ink-500">
+          Illustrative example. You review and sign every note.
+        </p>
       </Container>
     </section>
   );
