@@ -1,13 +1,17 @@
 import Link from 'next/link';
+import { Sora } from 'next/font/google';
 import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { LinkButton } from '@/components/ui/LinkButton';
 import { INDUSTRIES, PRODUCT_COUNT } from '@/lib/site/catalog';
-import { HERO, HERO_OUTCOME, HERO_TAGLINE, heroSub } from '@/lib/site/home-content';
-import { CTA, demoHref } from '@/lib/site/navigation';
+import { HERO, HERO_OUTCOME, HERO_SUB, HERO_TAGLINE } from '@/lib/site/home-content';
+import { CTA } from '@/lib/site/navigation';
 import { localHref } from '@/lib/countries/href';
 import { COUNTRY_CODES, type CountryCode } from '@/lib/countries';
 import { HeroVideo } from './HeroVideo';
+
+/** Headline face for the hero only. Self-hosted by next/font, so no extra request to Google. */
+const display = Sora({ subsets: ['latin'], display: 'swap', weight: ['300', '600'] });
 
 /**
  * Blocks 1 and 2: hero + stats row.
@@ -47,25 +51,25 @@ export function Hero({ country }: { country: CountryCode }) {
                 <ArrowRight aria-hidden className="size-3.5" />
               </Link>
             </p>
-            <h1 id="home-h1" className="!text-white">
-              <span className="block max-w-[14ch] text-[2.6rem] font-extrabold leading-[1.05] sm:text-6xl lg:max-w-none lg:text-7xl">
+            <h1 id="home-h1" className={`!text-white ${display.className}`}>
+              <span className="block max-w-[14ch] text-[2.4rem] font-semibold leading-[1.1] tracking-tight sm:text-[3.5rem] lg:max-w-none lg:text-[4.25rem]">
                 {HERO_TAGLINE}
               </span>
-              <span className="mt-5 block max-w-2xl text-balance text-xl font-semibold leading-snug text-white sm:text-2xl lg:max-w-none lg:whitespace-nowrap lg:text-[1.625rem]">
+              <span className="mt-5 block max-w-2xl text-balance text-lg font-light leading-snug tracking-normal text-white/95 sm:text-2xl lg:max-w-none lg:whitespace-nowrap">
                 {HERO_OUTCOME}
               </span>
             </h1>
             <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-white/85 sm:text-lg lg:max-w-[48rem]">
-              {heroSub(country)}
+              {HERO_SUB}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <LinkButton
-                href={localHref(country, demoHref('home-hero'))}
+                href={localHref(country, CTA.contact.href)}
                 size="lg"
                 arrow
                 className="sm:h-14 sm:px-7"
               >
-                {CTA.demo.label}
+                {CTA.contact.label}
               </LinkButton>
               <LinkButton
                 href={localHref(country, CTA.pricing.href)}
