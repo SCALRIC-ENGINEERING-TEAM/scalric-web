@@ -111,6 +111,7 @@ function privacy(country: CountryCode): LegalDoc {
           'Technical data: pages visited, device, browser and approximate location from your IP address at the network edge. We do not store your full IP address.',
           'Event registration details: your name, work email, company and industry when you register for a webinar, workshop or other event, and whether you chose to hear about future events.',
           'Cookie choices: a record of what you agreed to and when, so we can prove consent and respect it.',
+          'Searches that find nothing: only if you allow analytics cookies, the words typed into the site search when it has no result. We discard entries that look like an email address, link, number or personal description. Please do not type personal or health details into the search box.',
           'Analytics and marketing data, only if you allow those cookies. See the cookie policy.',
         ],
       },
@@ -145,6 +146,12 @@ function privacy(country: CountryCode): LegalDoc {
               'Name, email, CV and interview notes',
               'To consider you for work with us',
               'Up to 12 months',
+            ],
+            [
+              'Search the site and get no result',
+              'The search words, after filtering',
+              'To decide which pages to add. Only with analytics consent',
+              'See the cookie policy',
             ],
             [
               'Choose your cookie settings',

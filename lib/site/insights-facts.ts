@@ -7,6 +7,7 @@
  * Newsroom; Insights links to them and never copies them.
  */
 import { INDUSTRIES } from './catalog';
+import { LAUNCH_ARTICLES } from './insights-articles';
 
 export interface Topic {
   slug: string;
@@ -115,11 +116,22 @@ export interface Author {
   bio: string;
   /** 4:5 portrait. */
   photo: string;
-  linkedin: string;
+  linkedin?: string;
+  /** A team byline rather than a named person. */
+  team?: boolean;
 }
 
-/** Real people only, with a photo and a short bio. Empty until they are confirmed. */
-export const AUTHORS: Author[] = [];
+/** Named people need a photo and a short bio; until they are confirmed, pieces carry the team byline. */
+export const AUTHORS: Author[] = [
+  {
+    slug: 'scalric-editorial-team',
+    name: 'Scalric Editorial Team',
+    role: 'Product and content team',
+    bio: 'The Scalric team writes practical guides on bookings, orders and daily operations for the industries our software serves.',
+    photo: '/images/services-team.webp',
+    team: true,
+  },
+];
 export const getAuthor = (slug: string) => AUTHORS.find((a) => a.slug === slug);
 export const authorPath = (a: Author) => `/insights/authors/${a.slug}/`;
 
@@ -161,7 +173,7 @@ export interface Article {
   internalLinks: string[];
 }
 
-const RAW_ARTICLES: Article[] = [];
+const RAW_ARTICLES: Article[] = LAUNCH_ARTICLES;
 
 export const articlePath = (a: Article) =>
   a.kind === 'report' ? `/insights/reports/${a.slug}/` : `/insights/${a.topic}/${a.slug}/`;
