@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { PackageCheck, UserRound } from 'lucide-react';
+import { SequenceList } from '@/components/blocks/company/SequenceList';
 import { CatalogCta, CatalogHero } from '@/components/blocks/catalog/Catalog';
 import { Section } from '@/components/blocks/company/Blocks';
 import { isCountryCode } from '@/lib/countries';
@@ -49,35 +51,52 @@ export default async function ProcessPage({ params }: Props) {
         title="From first call"
         highlight="to support"
       >
-        <ol className="space-y-4">
+        <SequenceList className="space-y-5">
           {PROCESS_PHASES.map((p, i) => (
             <li
               key={p.title}
-              className="grid gap-4 rounded-xl border border-line bg-white p-6 md:grid-cols-[4rem_minmax(0,1fr)_minmax(0,1fr)]"
+              style={{ '--i': i } as React.CSSProperties}
+              className="relative flex gap-4 sm:gap-6"
             >
+              {i < PROCESS_PHASES.length - 1 && (
+                <span
+                  aria-hidden
+                  className="absolute -bottom-5 left-[1.3125rem] top-12 w-0.5 bg-brand-600/20"
+                >
+                  <span className="seq-line-y absolute inset-0 bg-brand-600" />
+                </span>
+              )}
               <span
                 aria-hidden
-                className="grid size-14 place-items-center rounded-full bg-brand-600 text-lg font-extrabold text-white"
+                className="seq-dot relative grid size-11 shrink-0 place-items-center rounded-xl bg-brand-600 text-sm font-extrabold tabular-nums text-white"
               >
-                {i + 1}
+                {String(i + 1).padStart(2, '0')}
               </span>
-              <div>
-                <h3 className="text-xl font-extrabold text-ink-950">{p.title}</h3>
-                <p className="mt-2 text-ink-700">{p.text}</p>
+              <div className="seq-card grid min-w-0 flex-1 overflow-hidden rounded-xl border border-line bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)_minmax(0,4fr)]">
+                <div className="p-5 sm:p-6">
+                  <h3 className="text-xl font-bold text-ink-950">{p.title}</h3>
+                  <p className="mt-2 leading-relaxed text-ink-700">{p.text}</p>
+                </div>
+                <dl className="contents">
+                  <div className="border-t border-line bg-brand-50/50 p-5 sm:p-6 lg:border-l lg:border-t-0">
+                    <dt className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-brand-700">
+                      <PackageCheck aria-hidden className="size-4" />
+                      You get
+                    </dt>
+                    <dd className="mt-2 font-semibold leading-snug text-ink-950">{p.outcome}</dd>
+                  </div>
+                  <div className="border-t border-line p-5 sm:p-6 lg:border-l lg:border-t-0">
+                    <dt className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-ink-500">
+                      <UserRound aria-hidden className="size-4" />
+                      You do
+                    </dt>
+                    <dd className="mt-2 leading-snug text-ink-900">{p.you}</dd>
+                  </div>
+                </dl>
               </div>
-              <dl className="space-y-3 text-sm">
-                <div>
-                  <dt className="font-extrabold text-brand-700">You get</dt>
-                  <dd className="text-ink-900">{p.outcome}</dd>
-                </div>
-                <div>
-                  <dt className="font-extrabold text-brand-700">You do</dt>
-                  <dd className="text-ink-900">{p.you}</dd>
-                </div>
-              </dl>
             </li>
           ))}
-        </ol>
+        </SequenceList>
       </Section>
       <CatalogCta
         country={country}
