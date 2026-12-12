@@ -35,17 +35,14 @@ export function SectionHeading({
   const dark = tone === 'dark';
   const center = align === 'center';
   const split = align === 'split' && Boolean(intro || children);
-  const rule = `h-1 w-10 rounded-full bg-gradient-to-r ${dark ? 'from-white to-[#8fbcff]' : 'from-brand-600 to-[#6aa8ff]'}`;
 
   const head = (
     <div>
       {eyebrow && (
         <p
-          className={`mb-4 flex items-center gap-3 text-sm font-bold uppercase tracking-[0.14em] ${center ? 'justify-center' : ''} ${dark ? 'text-white' : 'text-brand-600'}`}
+          className={`mb-4 inline-block border-b-2 pb-1.5 text-sm font-bold uppercase tracking-[0.14em] ${dark ? 'border-white/70 text-white' : 'border-brand-600 text-ink-950'}`}
         >
-          <span aria-hidden className={rule} />
           {eyebrow}
-          {center && <span aria-hidden className={`${rule} rotate-180`} />}
         </p>
       )}
       <Tag
