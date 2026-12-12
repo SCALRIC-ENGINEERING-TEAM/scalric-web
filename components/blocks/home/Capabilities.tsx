@@ -1,3 +1,4 @@
+import { SectionHeading, SectionWash } from '@/components/ui/SectionHeading';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -44,23 +45,32 @@ const ROWS: Capability[] = [
       {
         slug: 'scalric-clinic',
         industry: 'heart-pulse',
-        kind: 'saas',
+        photo: 'industries/healthcare-medical',
+        headline: 'Your day, in order',
+        line: 'Every chair, patient and treatment plan on one calendar.',
+        action: 'Open calendar',
         prompt: 'Show me this week’s appointments',
         chip: 'Booking confirmed',
       },
       {
         slug: 'lesson-scheduler',
         industry: 'graduation-cap',
-        kind: 'saas',
+        photo: 'featured/scalric-academy',
+        headline: 'Lessons sorted',
+        line: 'Weekly slots and make-up credits without the phone calls.',
+        action: 'View timetable',
         prompt: 'Move Tuesday’s lessons to the afternoon',
         chip: 'Timetable updated',
       },
       {
-        slug: 'scalric-stay',
-        industry: 'plane',
-        kind: 'saas',
-        prompt: 'Send guests their check-in details',
-        chip: 'Guests notified',
+        slug: 'reservations-and-tables',
+        industry: 'utensils-crossed',
+        photo: 'industries/restaurants-food',
+        headline: 'Table for tonight',
+        line: 'Bookings with deposits that cut no-shows.',
+        action: 'Reserve a table',
+        prompt: 'Hold a table for six at eight tonight',
+        chip: 'Table reserved',
       },
     ],
     panel: 'from-teal-50 via-white to-sky-50',
@@ -81,21 +91,30 @@ const ROWS: Capability[] = [
       {
         slug: 'patient-engage',
         industry: 'heart-pulse',
-        kind: 'saas',
+        photo: 'featured/voice-receptionist',
+        headline: 'Time for a check-up',
+        line: 'Recalls and reminders that keep your chairs full.',
+        action: 'Book a visit',
         prompt: 'Remind everyone who missed a visit this month',
         chip: 'Reminders sent',
       },
       {
-        slug: 'demand-ai',
+        slug: 'retention-ai',
         industry: 'dumbbell',
-        kind: 'ai_native',
-        prompt: 'Which messages brought customers back?',
-        chip: 'Report ready',
+        photo: 'featured/retention-ai',
+        headline: 'We miss you',
+        line: 'At-risk members flagged, with a personal check-in ready.',
+        action: 'Send check-in',
+        prompt: 'Which members have stopped coming?',
+        chip: 'Check-in drafted',
       },
       {
         slug: 'member-app',
         industry: 'dumbbell',
-        kind: 'saas',
+        photo: 'problems/members',
+        headline: 'Your next class',
+        line: 'Booking, check-in and streaks in your own branded app.',
+        action: 'Claim free class',
         prompt: 'Offer a free class to members who left',
         chip: 'Offer scheduled',
       },
@@ -121,21 +140,30 @@ const ROWS: Capability[] = [
       {
         slug: 'voice-receptionist',
         industry: 'heart-pulse',
-        kind: 'ai_native',
+        photo: 'problems/calls',
+        headline: 'Every call answered',
+        line: 'The caller is booked and gets a confirmation text.',
+        action: 'See booking',
         prompt: 'Book the caller in for Thursday at 10',
         chip: 'Call answered',
       },
       {
         slug: 'care-assistant',
         industry: 'heart-pulse',
-        kind: 'ai_native',
+        photo: 'ai-scribe-clinician',
+        headline: 'Aftercare, answered',
+        line: 'Replies from your clinic protocols, with a nurse on call.',
+        action: 'View reply',
         prompt: 'Answer the patient’s aftercare question',
         chip: 'Question answered',
       },
       {
         slug: 'custom-order-ai',
         industry: 'utensils-crossed',
-        kind: 'ai_native',
+        photo: 'featured/order-online',
+        headline: 'Order captured',
+        line: 'Messy messages become clean orders with a deposit.',
+        action: 'Send deposit link',
         prompt: 'Take a catering order by phone',
         chip: 'Order taken',
       },
@@ -158,22 +186,31 @@ const ROWS: Capability[] = [
       {
         slug: 'ai-scribe',
         industry: 'heart-pulse',
-        kind: 'ai_native',
+        photo: 'scribe/listen',
+        headline: 'Visit note ready',
+        line: 'Drafted while you talk. You review and sign.',
+        action: 'Review note',
         prompt: 'Write the visit note from this consultation',
         chip: 'Note drafted',
       },
       {
         slug: 'claims-billing-ai',
         industry: 'heart-pulse',
-        kind: 'ai_native',
+        photo: 'scribe/sign',
+        headline: 'Claim checked',
+        line: 'Possible errors flagged before you submit.',
+        action: 'Fix and submit',
         prompt: 'Check this claim before it is sent',
         chip: 'Claim checked',
       },
       {
         slug: 'class-planner-ai',
-        industry: 'dumbbell',
-        kind: 'ai_native',
-        prompt: 'Plan next week’s classes around demand',
+        industry: 'graduation-cap',
+        photo: 'industries/education-training',
+        headline: 'Lesson plan drafted',
+        line: 'Plans and parent summaries for you to approve.',
+        action: 'Approve plan',
+        prompt: 'Plan next week’s fractions lesson',
         chip: 'Plan ready',
       },
     ],
@@ -185,25 +222,21 @@ const ROWS: Capability[] = [
  * Block 5b. Alternating feature rows under a pill bar (the layout Hostinger and Wix use).
  * Each row is an H3 written for a real search ("online booking software", "AI receptionist"),
  * with a short paragraph, three plain benefits and a link to the matching product page.
- * The picture on the other side cycles through three screens while a sample box types its request.
+ * The picture on the other side rotates three product cards while a sample box types each request.
  */
 export function Capabilities({ country }: { country: CountryCode }) {
   return (
-    <section aria-labelledby="capabilities-h2" className="bg-white py-20 lg:py-28">
+    <section aria-labelledby="capabilities-h2" className="relative isolate bg-white py-12 lg:py-16">
+      <SectionWash />
       <Container>
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.14em] text-brand-600">
-            One platform
-          </p>
-          <h2 id="capabilities-h2" className="mt-3 text-3xl sm:text-5xl">
-            Booking software, reminders and AI assistants in one platform
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-ink-700">
-            Scalric brings appointment scheduling, customer follow-up and AI phone answering
-            together for clinics, studios, gyms, hotels, trades and restaurants. Start with one
-            product and add the next without moving your customers.
-          </p>
-        </div>
+        <SectionHeading
+          id="capabilities-h2"
+          align="center"
+          eyebrow="One platform"
+          title="Booking software, reminders and AI assistants"
+          highlight="in one platform"
+          intro="Scalric brings appointment scheduling, customer follow-up and AI phone answering together for clinics, studios, gyms, hotels, trades and restaurants. Start with one product and add the next without moving your customers."
+        />
 
         <CapabilityTabs tabs={ROWS.map((r) => ({ id: r.id, label: r.tab }))} />
 
@@ -212,7 +245,7 @@ export function Capabilities({ country }: { country: CountryCode }) {
             <div
               key={row.id}
               id={row.id}
-              className="grid scroll-mt-40 items-center gap-10 lg:grid-cols-2 lg:gap-20"
+              className="grid scroll-mt-40 grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[repeat(2,minmax(0,1fr))] lg:gap-20"
             >
               <div className={i % 2 === 1 ? 'lg:order-2' : ''}>
                 <CapabilityScene steps={row.steps} panel={row.panel} />
