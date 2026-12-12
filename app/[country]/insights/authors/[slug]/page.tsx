@@ -38,14 +38,16 @@ export default async function AuthorPage({ params }: Props) {
       <JsonLd
         data={{
           '@context': 'https://schema.org',
-          '@type': 'Person',
+          '@type': author.team ? 'Organization' : 'Person',
           name: author.name,
-          jobTitle: author.role,
+          ...(!author.team && { jobTitle: author.role }),
           description: author.bio,
           url: `${SITE.url}${countryPath(country, authorPath(author))}`,
           image: `${SITE.url}${author.photo}`,
-          worksFor: { '@id': `${SITE.url}/#organization` },
-          sameAs: [author.linkedin],
+          [author.team ? 'parentOrganization' : 'worksFor']: {
+            '@id': `${SITE.url}/#organization`,
+          },
+          ...(author.linkedin && { sameAs: [author.linkedin] }),
         }}
       />
       <CatalogHero
@@ -74,14 +76,16 @@ export default async function AuthorPage({ params }: Props) {
           </span>
         }
       >
-        <a
-          href={author.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-brand-600 px-5 font-semibold text-white hover:bg-brand-700"
-        >
-          <LinkedInIcon className="size-4" /> LinkedIn
-        </a>
+        {author.linkedin && (
+          <a
+            href={author.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-brand-600 px-5 font-semibold text-white hover:bg-brand-700"
+          >
+            <LinkedInIcon className="size-4" /> LinkedIn
+          </a>
+        )}
       </CatalogHero>
       {pieces.length > 0 && (
         <Section id="writing" surface eyebrow="Writing" title="Articles by" highlight={author.name}>

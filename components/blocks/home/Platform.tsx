@@ -9,7 +9,7 @@ export function Platform() {
   return (
     <section
       aria-labelledby="platform-h2"
-      className="relative isolate overflow-hidden py-14 lg:py-20"
+      className="relative isolate overflow-hidden py-8 lg:py-10"
     >
       <Image
         src="/images/platform-core.webp"
@@ -23,11 +23,12 @@ export function Platform() {
         className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0a3a9c]/95 via-[#0f56d6]/80 to-[#1b6ff0]/45"
       />
 
-      <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <Container className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
         <div>
           <SectionHeading
             id="platform-h2"
             align="stack"
+            size="md"
             tone="dark"
             eyebrow="One platform"
             title="One platform"
@@ -36,12 +37,12 @@ export function Platform() {
           />
         </div>
 
-        <ol className="relative space-y-4" aria-label="How the layers stack">
-          <span aria-hidden className="absolute bottom-10 left-[1.65rem] top-10 w-px bg-white/40" />
+        <ol className="relative space-y-2.5" aria-label="How the layers stack">
+          <span aria-hidden className="absolute bottom-8 left-[2.125rem] top-8 w-px bg-white/40" />
           {PLATFORM.layers.map((l, i) => (
             <li
               key={l.title}
-              className={`relative flex items-start gap-5 rounded-2xl p-5 shadow-[0_18px_40px_-20px_rgb(5_20_60/0.7)] sm:p-6 ${
+              className={`relative flex items-center gap-4 rounded-xl px-4 py-3.5 shadow-[0_18px_40px_-20px_rgb(5_20_60/0.7)] ${
                 i === last ? 'bg-white ring-2 ring-white' : 'bg-white/95'
               }`}
             >
@@ -54,8 +55,10 @@ export function Platform() {
                 {PLATFORM.layers.length - i}
               </span>
               <div>
-                <h3 className="text-lg sm:text-xl">{l.title}</h3>
-                <p className="mt-1 leading-relaxed text-ink-700">{l.text}</p>
+                <h3 className="text-base sm:text-lg">{l.title}</h3>
+                <p className="mt-0.5 text-sm leading-snug text-ink-700 sm:text-[0.95rem]">
+                  {l.text}
+                </p>
               </div>
             </li>
           ))}

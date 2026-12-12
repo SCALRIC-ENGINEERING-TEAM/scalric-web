@@ -48,7 +48,7 @@ export function ArticleView({ country, article }: { country: CountryCode; articl
           url,
           mainEntityOfPage: url,
           author: {
-            '@type': 'Person',
+            '@type': author.team ? 'Organization' : 'Person',
             name: author.name,
             url: `${SITE.url}${countryPath(country, authorPath(author))}`,
           },
@@ -75,7 +75,7 @@ export function ArticleView({ country, article }: { country: CountryCode; articl
           <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-white">
             <Image
               src={article.image}
-              alt=""
+              alt={article.imageAlt}
               fill
               priority
               sizes="(min-width: 1024px) 480px, 100vw"
@@ -108,13 +108,13 @@ export function ArticleView({ country, article }: { country: CountryCode; articl
         </p>
       </CatalogHero>
 
-      <div className="mx-auto grid max-w-site gap-10 px-4 py-14 sm:px-6 xl:grid-cols-[14rem_minmax(0,44rem)] xl:justify-center xl:px-8">
+      <div className="mx-auto grid max-w-site grid-cols-[minmax(0,44rem)] justify-center gap-10 px-4 py-12 sm:px-6 lg:py-16 xl:grid-cols-[14rem_minmax(0,44rem)] xl:gap-16 xl:px-8">
         <aside className="xl:sticky xl:top-28 xl:self-start">
           <details
             className="rounded-xl border border-line bg-white p-4 xl:border-0 xl:bg-transparent xl:p-0"
             open
           >
-            <summary className="cursor-pointer text-sm font-extrabold uppercase tracking-[0.12em] text-brand-700 xl:cursor-default">
+            <summary className="cursor-pointer text-xs font-semibold uppercase tracking-[0.14em] text-ink-500 xl:cursor-default">
               In this article
             </summary>
             <ol className="mt-3 space-y-2 text-sm">
@@ -138,28 +138,26 @@ export function ArticleView({ country, article }: { country: CountryCode; articl
           </details>
         </aside>
 
-        <article className="min-w-0 text-lg leading-[1.65] text-ink-900">
-          <p className="rounded-xl bg-brand-50 p-5 font-semibold text-ink-950">{article.answer}</p>
-          <Image
-            src={article.image}
-            alt={article.imageAlt}
-            width={1280}
-            height={720}
-            sizes="(min-width:1280px) 704px, 90vw"
-            priority
-            className="mt-8 aspect-video w-full rounded-xl object-cover"
-          />
+        <article className="min-w-0 text-[1.0625rem] leading-8 text-ink-800">
+          <div className="border-l-2 border-brand-600 pl-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-500">
+              Short answer
+            </p>
+            <p className="mt-2 text-lg font-medium text-ink-950">{article.answer}</p>
+          </div>
           {article.body.map((part) => (
-            <section key={part.id} id={part.id} className="mt-10 scroll-mt-28">
-              <h2 className="text-2xl font-extrabold text-ink-950 sm:text-3xl">{part.heading}</h2>
+            <section key={part.id} id={part.id} className="mt-12 scroll-mt-28">
+              <h2 className="text-2xl font-bold leading-snug tracking-tight text-ink-950">
+                {part.heading}
+              </h2>
               <div className="mt-3 space-y-4">
                 {part.paragraphs.map((p) => (
                   <p key={p.slice(0, 40)}>{p}</p>
                 ))}
               </div>
               {part.inPractice && (
-                <aside className="mt-5 rounded-xl border-l-4 border-brand-600 bg-surface p-5">
-                  <p className="text-sm font-extrabold uppercase tracking-[0.12em] text-brand-700">
+                <aside className="mt-5 border-l-2 border-line pl-5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-500">
                     In practice
                   </p>
                   <p className="mt-1">{part.inPractice}</p>
@@ -170,7 +168,7 @@ export function ArticleView({ country, article }: { country: CountryCode; articl
                   <Link
                     href={L(part.cta.href)}
                     data-insight="inline"
-                    className="inline-flex items-center gap-2 font-bold text-brand-700 hover:underline"
+                    className="inline-flex items-center gap-2 text-base font-semibold text-brand-700 hover:underline"
                   >
                     {part.cta.label} <ArrowRight aria-hidden className="size-4" />
                   </Link>
@@ -181,7 +179,7 @@ export function ArticleView({ country, article }: { country: CountryCode; articl
 
           {article.sources && article.sources.length > 0 && (
             <section className="mt-10" aria-labelledby="sources-h2">
-              <h2 id="sources-h2" className="text-xl font-extrabold text-ink-950">
+              <h2 id="sources-h2" className="text-lg font-bold text-ink-950">
                 Sources
               </h2>
               <ul className="mt-3 space-y-1.5 text-base">
@@ -201,17 +199,14 @@ export function ArticleView({ country, article }: { country: CountryCode; articl
             </section>
           )}
 
-          <section
-            className="mt-12 rounded-xl border border-line bg-white p-6"
-            aria-labelledby="author-h2"
-          >
+          <section className="mt-14 border-t border-line pt-8" aria-labelledby="author-h2">
             <h2
               id="author-h2"
-              className="text-sm font-extrabold uppercase tracking-[0.12em] text-brand-700"
+              className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-500"
             >
               About the author
             </h2>
-            <p className="mt-2 text-xl font-extrabold text-ink-950">
+            <p className="mt-2 text-lg font-bold text-ink-950">
               <Link href={L(authorPath(author))} className="hover:underline">
                 {author.name}
               </Link>
@@ -222,7 +217,7 @@ export function ArticleView({ country, article }: { country: CountryCode; articl
 
           {related.length > 0 && (
             <section className="mt-12" aria-labelledby="related-h2">
-              <h2 id="related-h2" className="text-xl font-extrabold text-ink-950">
+              <h2 id="related-h2" className="text-lg font-bold text-ink-950">
                 Related reading
               </h2>
               <ul className="mt-3 space-y-2 text-base">

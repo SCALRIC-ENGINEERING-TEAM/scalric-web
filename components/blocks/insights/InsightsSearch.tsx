@@ -11,9 +11,14 @@ import {
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { SearchField } from '@/components/ui/SearchField';
+import { loadIndex } from '@/lib/search/load-index';
 import { MAX_QUERY, prepare, search, tokens, type SearchItem } from '@/lib/search/match';
 
 const TYPE_LABEL: Record<SearchItem['type'], string> = {
+  product: 'Product',
+  industry: 'Industry',
+  service: 'Service',
+  page: 'Page',
   guide: 'Guide',
   article: 'Article',
   report: 'Report',
@@ -25,22 +30,6 @@ type Load = { state: 'loading' } | { state: 'error' } | { state: 'ready'; items:
 const noop = () => () => {};
 const urlQuery = () =>
   (new URLSearchParams(window.location.search).get('q') ?? '').slice(0, MAX_QUERY);
-
-const cache = new Map<string, Promise<SearchItem[]>>();
-
-/** One request per visit and per country, shared by every search on the page. */
-function loadIndex(url: string) {
-  let pending = cache.get(url);
-  if (!pending) {
-    pending = fetch(url, { credentials: 'omit' }).then((res) => {
-      if (!res.ok) throw new Error(String(res.status));
-      return res.json() as Promise<SearchItem[]>;
-    });
-    pending.catch(() => cache.delete(url));
-    cache.set(url, pending);
-  }
-  return pending;
-}
 
 interface Props {
   indexUrl: string;

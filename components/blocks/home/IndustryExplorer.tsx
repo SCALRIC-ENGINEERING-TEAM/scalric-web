@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Pause, Play } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { IndustryIcon } from '@/components/ui/IndustryIcon';
 import type { Industry } from '@/lib/site/catalog';
 
@@ -38,19 +38,18 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
  * One tab per industry above a single panel. Every panel is in the server-rendered HTML and
  * only hidden when inactive, so search engines can reach all the industry and business type links.
  * The tabs advance on their own while on screen: the progress bar on the active tab is the timer.
- * Hover, keyboard focus and the pause button stop it, and reduced motion turns it off.
+ * Hover and keyboard focus stop it, and reduced motion turns it off.
  * Panels share one grid cell, so the page never jumps when they change.
  */
 export function IndustryExplorer({ rows }: { rows: ExplorerRow[] }) {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const root = useRef<HTMLDivElement>(null);
-  const [stopped, setStopped] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [inView, setInView] = useState(false);
   const reduced = useSyncExternalStore(subscribeMotion, prefersReducedMotion, () => true);
-  const paused = stopped || hovered || focused || !inView;
+  const paused = hovered || focused || !inView;
 
   useEffect(() => {
     if (!root.current) return;
@@ -84,7 +83,7 @@ export function IndustryExplorer({ rows }: { rows: ExplorerRow[] }) {
         role="tablist"
         aria-label="Industries"
         onKeyDown={onKeyDown}
-        className="grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-white sm:grid-cols-3 lg:grid-cols-6"
+        className="grid grid-cols-2 gap-x-4 sm:grid-cols-3 lg:flex lg:justify-between"
       >
         {rows.map((r, i) => {
           const on = i === active;
@@ -101,8 +100,8 @@ export function IndustryExplorer({ rows }: { rows: ExplorerRow[] }) {
               aria-controls={`industry-panel-${r.slug}`}
               tabIndex={on ? 0 : -1}
               onClick={() => setActive(i)}
-              className={`relative flex min-h-14 items-center gap-2.5 px-3 py-3 text-left text-sm font-semibold leading-snug transition-colors focus-visible:-outline-offset-2 lg:justify-center lg:px-2 ${
-                on ? 'text-brand-700' : 'text-ink-700 hover:bg-surface hover:text-ink-950'
+              className={`relative flex min-h-11 items-center gap-2 px-1 py-2 text-left text-sm font-semibold leading-snug transition-colors focus-visible:-outline-offset-2 ${
+                on ? 'text-brand-700' : 'text-ink-700 hover:text-ink-950'
               }`}
             >
               <IndustryIcon
@@ -111,7 +110,10 @@ export function IndustryExplorer({ rows }: { rows: ExplorerRow[] }) {
               />
               {r.shortName}
               {on && (
-                <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 bg-brand-100">
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 bottom-0 h-0.5 overflow-hidden rounded-full bg-brand-100"
+                >
                   {reduced ? (
                     <span className="block h-full bg-brand-600" />
                   ) : (
@@ -217,24 +219,6 @@ export function IndustryExplorer({ rows }: { rows: ExplorerRow[] }) {
           </div>
         ))}
       </div>
-
-      {!reduced && (
-        <div className="mt-3 flex justify-end">
-          <button
-            type="button"
-            onClick={() => setStopped((v) => !v)}
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-bold text-ink-700 transition-colors hover:text-brand-700"
-          >
-            {stopped ? (
-              <Play aria-hidden className="size-4" />
-            ) : (
-              <Pause aria-hidden className="size-4" />
-            )}
-            {stopped ? 'Play' : 'Pause'}
-            <span className="sr-only"> automatic industry switching</span>
-          </button>
-        </div>
-      )}
     </div>
   );
 }

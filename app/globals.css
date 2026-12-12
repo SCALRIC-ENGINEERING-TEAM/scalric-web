@@ -367,3 +367,46 @@
 p.trail-step {
   transition-delay: 3.2s;
 }
+
+/* Phone alerts: each drops in like a notification, its suggestion follows, then they take turns glowing. */
+.alert-card,
+.alert-fix {
+  transition:
+    opacity 500ms ease,
+    transform 650ms cubic-bezier(0.34, 1.5, 0.64, 1);
+}
+.alert-card {
+  transition-delay: calc(var(--i, 0) * 900ms + 200ms);
+}
+.alert-fix {
+  transition-delay: calc(var(--i, 0) * 900ms + 750ms);
+}
+.seq[data-ready]:not([data-run]) .alert-card {
+  opacity: 0;
+  transform: translateY(-22px) scale(0.94);
+}
+.seq[data-ready]:not([data-run]) .alert-fix {
+  opacity: 0;
+  transform: translateX(-14px);
+}
+@keyframes alert-turn {
+  0%,
+  28%,
+  100% {
+    border-color: var(--color-line);
+    box-shadow: 0 0 0 0 rgb(17 85 217 / 0);
+  }
+  8%,
+  20% {
+    border-color: var(--color-brand-600);
+    box-shadow: 0 14px 28px -18px rgb(17 85 217 / 0.6);
+  }
+}
+.seq[data-run] .alert-card {
+  animation: alert-turn 9s ease-in-out calc(var(--i, 0) * 3s + 3.5s) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .seq .alert-card {
+    animation: none;
+  }
+}
