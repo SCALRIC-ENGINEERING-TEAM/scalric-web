@@ -1,4 +1,7 @@
+import { INSIGHT_TYPES, TOPICS, topicPath } from './insights-facts';
+import { SERVICES, servicePath, type Service } from './services-content';
 import { INDUSTRIES, industryPath } from './catalog';
+import { NEWSROOM_LIVE } from './company-facts';
 
 /**
  * Single source for the header mega-menus, mobile drawer and footer.
@@ -20,9 +23,13 @@ export type NavMenu =
   | { type: 'industries' }
   | {
       type: 'columns';
+      /** One or two sentences for the menu's first column. */
+      intro: string;
       columns: NavColumn[];
       /** Bottom action bar: equal cells, always shown. */
       bar: NavLink[];
+      /** Replaces "Featured reads" in the right-hand zone. */
+      featured?: 'careers';
     };
 
 export interface NavItem {
@@ -39,40 +46,25 @@ export const CTA = {
   expert: { label: 'Talk to an expert', href: '/contact/' },
 } as const;
 
-export const SERVICES_BUILD: NavLink[] = [
-  {
-    label: 'Custom software development',
-    href: '/services/custom-software-development/',
-    description: 'Web platforms and internal tools, built for you',
-  },
-  {
-    label: 'AI agent and automation build',
-    href: '/services/ai-automation-services/',
-    description: 'AI assistants and workflows that take on routine work',
-  },
-  {
-    label: 'Website and app development',
-    href: '/services/web-app-development/',
-    description: 'Fast, search-ready websites and mobile apps',
-  },
-];
-export const SERVICES_ADVISE: NavLink[] = [
-  {
-    label: 'AI consultancy and strategy',
-    href: '/services/ai-consultancy/',
-    description: 'A practical AI plan for a small team',
-  },
-  {
-    label: 'Integration and migration',
-    href: '/services/software-integration/',
-    description: 'Connect your systems and move data safely',
-  },
-  {
-    label: 'Digital transformation',
-    href: '/services/digital-transformation/',
-    description: 'Modernise how your business runs, step by step',
-  },
-];
+/** Every Book a demo button says where it sits, so each booking can be traced to it. */
+export const demoHref = (source: string) => `${CTA.demo.href}?src=${source}`;
+
+const serviceLink = (s: Service): NavLink => ({
+  label: s.label,
+  href: servicePath(s),
+  description: s.navLine,
+});
+export const SERVICES_BUILD: NavLink[] = SERVICES.filter((s) => s.group === 'build').map(
+  serviceLink,
+);
+export const SERVICES_ADVISE: NavLink[] = SERVICES.filter((s) => s.group === 'help').map(
+  serviceLink,
+);
+
+/** Listed only once there is enough news to show. */
+const NEWSROOM_LINK: NavLink[] = NEWSROOM_LIVE
+  ? [{ label: 'Newsroom', href: '/company/newsroom/', description: 'Press releases and news' }]
+  : [];
 
 /** Shared bar link used by menus that end with a demo action. */
 const BAR_DEMO: NavLink = { label: CTA.demo.label, href: CTA.demo.href };
@@ -86,14 +78,16 @@ export const MAIN_NAV: NavItem[] = [
     href: '/services/',
     menu: {
       type: 'columns',
+      intro: 'Engineering, AI, design and support from one team.',
       columns: [
-        { title: 'Build', links: SERVICES_BUILD },
-        { title: 'Advise and run', links: SERVICES_ADVISE },
+        { title: 'What we build', links: SERVICES_BUILD },
+        { title: 'How we help', links: SERVICES_ADVISE },
       ],
       bar: [
         { label: 'All services', href: '/services/' },
-        { label: 'Industries we serve', href: '/industries/' },
-        { label: CTA.expert.label, href: CTA.expert.href },
+        { label: 'Our process', href: '/services/process/' },
+        { label: 'Engagement models', href: '/services/engagement-models/' },
+        { label: 'Case studies', href: '/services/case-studies/' },
       ],
     },
   },
@@ -103,6 +97,7 @@ export const MAIN_NAV: NavItem[] = [
     href: '/partners/',
     menu: {
       type: 'columns',
+      intro: 'Integrate with Scalric, or sell and refer our products.',
       columns: [
         {
           title: 'Partner programme',
@@ -142,49 +137,29 @@ export const MAIN_NAV: NavItem[] = [
     href: '/insights/',
     menu: {
       type: 'columns',
+      intro: 'Guides, reports and plain-English explanations for owners.',
       columns: [
         {
-          title: 'Learn',
-          links: [
-            {
-              label: 'Blog',
-              href: '/insights/blog/',
-              description: 'Practical advice for busy owners',
-            },
-            {
-              label: 'Guides',
-              href: '/insights/guides/',
-              description: 'In-depth how-tos for each industry',
-            },
-            {
-              label: 'Glossary',
-              href: '/insights/glossary/',
-              description: 'Plain-English software and AI terms',
-            },
-          ],
+          title: 'Browse by topic',
+          links: TOPICS.map((t) => ({
+            label: t.name,
+            href: topicPath(t),
+            description: t.intro,
+          })),
         },
         {
-          title: 'Evidence',
-          links: [
-            {
-              label: 'Case studies',
-              href: '/insights/case-studies/',
-              description: 'How businesses use Scalric, with results',
-            },
-            {
-              label: 'Compare',
-              href: '/insights/compare/',
-              description: 'Honest side-by-side software comparisons',
-            },
-            {
-              label: 'Reports and benchmarks',
-              href: '/insights/reports/',
-              description: 'Industry data, with sources',
-            },
-          ],
+          title: 'Browse by type',
+          links: INSIGHT_TYPES.map((t) => ({
+            label: t.label,
+            href: t.href,
+            description: t.text,
+          })),
         },
       ],
-      bar: [{ label: 'All insights', href: '/insights/' }, BAR_DEMO],
+      bar: [
+        { label: 'All insights', href: '/insights/' },
+        { label: 'Subscribe to the newsletter', href: '/insights/newsletter/' },
+      ],
     },
   },
   {
@@ -193,6 +168,7 @@ export const MAIN_NAV: NavItem[] = [
     href: '/events/',
     menu: {
       type: 'columns',
+      intro: 'Live sessions and recordings about running your business.',
       columns: [
         {
           title: 'Join us',
@@ -208,9 +184,9 @@ export const MAIN_NAV: NavItem[] = [
               description: 'Live sessions with product and industry experts',
             },
             {
-              label: 'Past recordings',
-              href: '/events/recordings/',
-              description: 'Watch the sessions you missed',
+              label: 'Watch on demand',
+              href: '/events/on-demand/',
+              description: 'Recordings of sessions you missed',
             },
           ],
         },
@@ -227,41 +203,43 @@ export const MAIN_NAV: NavItem[] = [
     href: '/company/',
     menu: {
       type: 'columns',
+      intro: 'Who we are, how we protect data and how to reach us.',
+      featured: 'careers',
       columns: [
         {
           title: 'Scalric',
           links: [
-            { label: 'About', href: '/company/', description: 'Who we are and what we build' },
+            {
+              label: 'About Scalric',
+              href: '/company/',
+              description: 'Who we are and what we do',
+            },
             {
               label: 'Leadership',
               href: '/company/leadership/',
-              description: 'The people behind Scalric',
+              description: 'Who is accountable at Scalric',
             },
-            {
-              label: 'Trust and security',
-              href: '/company/trust-security/',
-              description: 'How we protect your data',
-            },
+            ...NEWSROOM_LINK,
           ],
         },
         {
           title: 'Connect',
           links: [
             {
-              label: 'Newsroom',
-              href: '/company/newsroom/',
-              description: 'Press releases and company news',
+              label: 'Careers',
+              href: '/careers/',
+              description: 'Open roles, culture, how we hire',
             },
-            { label: 'Contact', href: '/contact/', description: 'Talk to sales or support' },
-            { label: 'Careers', href: '/careers/', description: 'Open roles and life at Scalric' },
+            { label: 'Contact', href: '/contact/', description: 'Sales, support and media' },
+            {
+              label: 'Trust and security',
+              href: '/company/trust/',
+              description: 'Privacy, security and compliance',
+            },
           ],
         },
       ],
-      bar: [
-        { label: 'Contact us', href: '/contact/' },
-        { label: 'Careers', href: '/careers/' },
-        BAR_DEMO,
-      ],
+      bar: [{ label: 'About Scalric', href: '/company/' }, BAR_DEMO],
     },
   },
 ];
@@ -292,17 +270,19 @@ export const FOOTER_COLUMNS: NavColumn[] = [
   },
   {
     title: 'Services',
-    links: [...SERVICES_BUILD, ...SERVICES_ADVISE].map((l) => ({
-      label: l.label.replace(' and ', ' & '),
-      href: l.href,
-    })),
+    links: [
+      { label: 'All services', href: '/services/' },
+      ...[...SERVICES_BUILD, ...SERVICES_ADVISE].slice(0, 6).map((l) => ({
+        label: l.label.replace(' and ', ' & '),
+        href: l.href,
+      })),
+    ],
   },
   {
     title: 'Insights',
     links: [
-      { label: 'Blog', href: '/insights/blog/' },
-      { label: 'Guides', href: '/insights/guides/' },
-      { label: 'Case studies', href: '/insights/case-studies/' },
+      { label: 'All insights', href: '/insights/' },
+      { label: 'Case studies', href: '/services/case-studies/' },
       { label: 'Reports', href: '/insights/reports/' },
       { label: 'Glossary', href: '/insights/glossary/' },
     ],
@@ -310,14 +290,14 @@ export const FOOTER_COLUMNS: NavColumn[] = [
   {
     title: 'Company',
     links: [
-      { label: 'About us', href: '/company/' },
+      { label: 'About Scalric', href: '/company/' },
       { label: 'Leadership', href: '/company/leadership/' },
-      { label: 'Trust and security', href: '/company/trust-security/' },
-      { label: 'Newsroom', href: '/company/newsroom/' },
-      { label: 'Partners', href: '/partners/' },
-      { label: 'Events', href: '/events/' },
+      ...NEWSROOM_LINK.map(({ label, href }) => ({ label, href })),
       { label: 'Careers', href: '/careers/' },
       { label: 'Contact', href: '/contact/' },
+      { label: 'Trust and security', href: '/company/trust/' },
+      { label: 'Partners', href: '/partners/' },
+      { label: 'Events', href: '/events/' },
     ],
   },
 ];
