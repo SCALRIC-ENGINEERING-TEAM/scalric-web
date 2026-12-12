@@ -2,13 +2,21 @@
 
 import { useId, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
+import { trackInsight } from '@/lib/analytics/track';
 import { submitLead } from '@/lib/api-client/leads';
 import type { CountryCode } from '@/lib/countries';
 
 type State =
   { status: 'idle' | 'sending' } | { status: 'done' } | { status: 'error'; message: string };
 
-export function NewsletterForm({ country }: { country: CountryCode }) {
+export function NewsletterForm({
+  country,
+  source = 'footer-newsletter',
+}: {
+  country: CountryCode;
+  /** Where the sign-up happened, for reporting. Lowercase letters, numbers and hyphens. */
+  source?: string;
+}) {
   const [state, setState] = useState<State>({ status: 'idle' });
   const inputId = useId();
 
@@ -21,9 +29,10 @@ export function NewsletterForm({ country }: { country: CountryCode }) {
       type: 'newsletter',
       email: String(form.get('email') ?? '').trim(),
       country,
-      source: 'footer-newsletter',
+      source,
       consent: true,
     });
+    if (result.ok) trackInsight('newsletter_signup', { type: source });
     setState(result.ok ? { status: 'done' } : { status: 'error', message: result.message });
   }
 
@@ -39,7 +48,7 @@ export function NewsletterForm({ country }: { country: CountryCode }) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate={false} className="w-full">
+    <form method="post" onSubmit={onSubmit} className="w-full">
       <label htmlFor={inputId} className="sr-only">
         Work email address
       </label>
