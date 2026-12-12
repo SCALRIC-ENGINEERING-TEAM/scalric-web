@@ -32,15 +32,15 @@ export function CapabilityTabs({ tabs }: { tabs: CapabilityTab[] }) {
   return (
     <nav
       aria-label="Run, grow and manage"
-      className="sticky top-20 z-30 mx-auto mt-10 w-fit rounded-full border border-line bg-white/95 p-1.5 shadow-[0_10px_30px_-14px_rgb(20_33_61/0.35)] backdrop-blur"
+      className="z-40 mx-auto mt-10 rounded-2xl border border-line bg-white p-1.5 shadow-[0_10px_30px_-14px_rgb(20_33_61/0.35)] backdrop-blur md:sticky md:top-20 md:w-fit md:rounded-full"
     >
-      <ul className="flex items-center gap-1">
+      <ul className="grid grid-cols-2 gap-1 md:flex md:items-center">
         {tabs.map((t) => (
           <li key={t.id}>
             <a
               href={`#${t.id}`}
               aria-current={active === t.id ? 'true' : undefined}
-              className={`block rounded-full px-5 py-2.5 text-[0.95rem] font-bold transition-colors sm:px-7 ${
+              className={`block rounded-xl px-3 py-2.5 text-center text-sm font-bold transition-colors md:rounded-full md:px-5 md:text-[0.95rem] lg:px-7 ${
                 active === t.id
                   ? 'bg-ink-950 text-white'
                   : 'text-ink-700 hover:bg-surface hover:text-ink-950'
