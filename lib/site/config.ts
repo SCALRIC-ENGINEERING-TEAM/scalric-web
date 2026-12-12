@@ -13,6 +13,8 @@ export const SITE = {
 
 /** Public contact points used on legal pages. Replace with the real mailboxes before launch. */
 export const CONTACT = {
+  general: 'contact@scalric.com',
+  careers: 'recruiter@scalric.com',
   privacy: 'privacy@scalric.com',
   legal: 'legal@scalric.com',
   accessibility: 'accessibility@scalric.com',

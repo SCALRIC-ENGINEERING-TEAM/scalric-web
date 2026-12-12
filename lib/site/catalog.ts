@@ -339,3 +339,13 @@ export const verticalPath = (industry: Industry, vertical: Vertical) =>
 export const getIndustry = (slug: string) => INDUSTRIES.find((i) => i.slug === slug);
 export const saasOf = (i: Industry) => i.products.filter((p) => p.kind === 'saas');
 export const aiOf = (i: Industry) => i.products.filter((p) => p.kind === 'ai_native');
+
+/** Link wording for each industry hub. */
+export const HUB_LINK: Record<string, string> = {
+  'healthcare-medical': 'Explore healthcare software',
+  'education-training': 'Explore education software',
+  'sports-fitness': 'Explore fitness software',
+  'travel-tourism': 'Explore travel software',
+  'home-property': 'Explore home services software',
+  'restaurants-food': 'Explore restaurant software',
+};
