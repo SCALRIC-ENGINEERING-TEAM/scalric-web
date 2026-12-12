@@ -1,3 +1,4 @@
+import { SectionHeading, SectionWash } from '@/components/ui/SectionHeading';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Clock } from 'lucide-react';
@@ -31,23 +32,23 @@ export function LatestInsights({ country }: { country: CountryCode }) {
   if (LATEST_INSIGHTS.length === 0) return null;
 
   return (
-    <section aria-labelledby="insights-h2" className="bg-white py-20 lg:py-28">
+    <section
+      aria-labelledby="insights-h2"
+      className="relative isolate bg-white pb-12 pt-8 lg:pb-16 lg:pt-10"
+    >
+      <SectionWash />
       <Container>
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div className="max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-[0.14em] text-brand-600">Insights</p>
-            <h2 id="insights-h2" className="mt-3 text-3xl sm:text-4xl">
-              Practical guides for busy owners
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-ink-700">
-              Plain-language advice on bookings, no-shows, orders and retention, written for people
-              who run a business, not a software team.
-            </p>
-          </div>
+        <SectionHeading
+          id="insights-h2"
+          eyebrow="Insights"
+          title="Practical guides"
+          highlight="for busy owners"
+          intro="Plain-language advice on bookings, no-shows, orders and retention, written for people who run a business, not a software team."
+        >
           <LinkButton href={localHref(country, '/insights/')} variant="text" arrow>
             View all insights
           </LinkButton>
-        </div>
+        </SectionHeading>
 
         <ul className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {LATEST_INSIGHTS.map((a) => (
