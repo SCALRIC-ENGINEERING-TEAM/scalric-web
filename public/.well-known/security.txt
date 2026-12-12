@@ -1,0 +1,5 @@
+Contact: mailto:contact@scalric.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://www.scalric.com/.well-known/security.txt
+Policy: https://www.scalric.com/company/trust/

@@ -7,7 +7,7 @@ import type { NextConfig } from 'next';
  * clean root URL (one canonical URL per page, no duplicate content).
  */
 // Folders and files that must never be rewritten: other countries, API, Next internals, static assets.
-const OTHER_ROUTES = 'uk|au|in|ae|us|api|_next|brand|video|images|fonts|sitemap|robots|favicon';
+const OTHER_ROUTES = 'uk|au|in|ae|us|api|_next|brand|video|images|fonts|robots|favicon';
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },

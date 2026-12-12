@@ -34,32 +34,6 @@ export const HERO = {
   sub: 'Run appointments, orders and bookings in one platform, with AI assistants built for your industry. Available in the US, UK, Australia and India.',
 } as const;
 
-export const PRODUCT_TYPES = {
-  heading: 'Two kinds of product. One platform.',
-  intro:
-    'Every Scalric industry pack has software that runs the business and AI that does a job end to end. Use one or both.',
-  saas: {
-    label: 'SaaS',
-    title: 'Software that runs one area of your business',
-    points: [
-      'Calendar, records, orders, billing and reports in one place',
-      'Replaces spreadsheets, paper diaries and a pile of separate tools',
-      'Per location, per month. Start with a trial',
-    ],
-    cta: { label: 'Browse SaaS products', href: '/products/#saas' },
-  },
-  ai: {
-    label: 'AI-native',
-    title: 'An assistant that does one job, end to end',
-    points: [
-      'Answers calls, books slots and drafts notes and quotes',
-      'Hands over to your team when a person is needed',
-      'Add-on or usage-based. See it in a demo',
-    ],
-    cta: { label: 'Browse AI-native products', href: '/products/#ai-native' },
-  },
-} as const;
-
 export const FLAGSHIP = {
   eyebrow: 'Flagship AI product',
   title: 'AI Scribe: finish your charting in the room, not after hours',
@@ -117,22 +91,22 @@ export const FEATURED_PRODUCTS = [
 ] as const;
 
 export const HOW_IT_WORKS = {
-  heading: 'Live in three steps',
+  eyebrow: 'How it works',
+  heading: 'From first conversation to your first booking',
+  intro:
+    'Three steps to move your business onto Scalric, without losing customers, bookings or data on the way.',
   steps: [
     {
-      icon: 'plug',
-      title: 'Connect',
-      text: 'Import your clients, calendar and price list. We help with the move.',
+      title: 'Connect your customers and calendar',
+      text: 'Import your clients, calendar and price list. Our team helps with the move, so you never start from a blank page.',
     },
     {
-      icon: 'settings',
-      title: 'Configure',
-      text: 'Pick your industry pack. Set your services, hours and rules.',
+      title: 'Set up your industry pack',
+      text: 'Choose the pack for your business type, then set your services, opening hours and rules. Templates and terms for your trade are ready to use.',
     },
     {
-      icon: 'rocket',
-      title: 'Go live',
-      text: 'Take bookings and orders, and let the AI handle the busy hours.',
+      title: 'Go live and let AI take the busy hours',
+      text: 'Take bookings and orders online and switch on assistants for calls, reminders and notes. You review what matters, and we keep improving it with you.',
     },
   ],
 } as const;
@@ -210,6 +184,8 @@ export const SERVICES_STRIP = {
 export interface InsightCard {
   type: string;
   title: string;
+  /** One or two sentences shown under the title. */
+  excerpt: string;
   href: string;
   industry: string;
   readTime: string;
@@ -221,6 +197,8 @@ export const LATEST_INSIGHTS: readonly InsightCard[] = [
   {
     type: 'Guide',
     title: 'How to reduce dental no-shows: a practical guide',
+    excerpt:
+      'Reminders, deposits and a waitlist that refills cancelled slots: the steps clinics use to keep chairs full.',
     href: '/insights/guides/reduce-dental-no-shows/',
     industry: 'Healthcare',
     readTime: '9 min read',
@@ -229,6 +207,7 @@ export const LATEST_INSIGHTS: readonly InsightCard[] = [
   {
     type: 'Guide',
     title: 'The complete guide to QR code ordering for restaurants',
+    excerpt: 'How QR menus, table ordering and payment fit together, and what to set up first.',
     href: '/insights/guides/qr-code-ordering-restaurants/',
     industry: 'Restaurants',
     readTime: '11 min read',
@@ -237,6 +216,8 @@ export const LATEST_INSIGHTS: readonly InsightCard[] = [
   {
     type: 'Blog',
     title: 'Why 45% of new gym members quit, and how to keep them',
+    excerpt:
+      'Why new members drift away in the first weeks, and the follow-ups that bring them back.',
     href: '/insights/blog/gym-member-retention/',
     industry: 'Fitness',
     readTime: '7 min read',
@@ -245,6 +226,6 @@ export const LATEST_INSIGHTS: readonly InsightCard[] = [
 ];
 
 export const FINAL_CTA = {
-  title: 'See Scalric on your business',
-  text: 'Book a demo and we will walk you through the products for your industry, using examples from your own business.',
+  title: 'Run your clinic, studio or hotel on one platform',
+  text: 'Appointments, orders and bookings in one place, with AI assistants built for your industry. Book a demo and see the products for your business, set up around how you already work.',
 } as const;

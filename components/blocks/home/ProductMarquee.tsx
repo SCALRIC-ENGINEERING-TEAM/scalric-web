@@ -1,14 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { Layers, Package, Sparkles } from 'lucide-react';
-import { ProductIcon } from '@/components/ui/ProductIcon';
+import { ArrowUpRight, Layers, Sparkles } from 'lucide-react';
+import { ProductPreview } from '@/components/ui/ProductPreview';
 import type { Industry } from '@/lib/site/catalog';
 import { INDUSTRY_COLORS } from '@/lib/site/industry-colors';
 
 export interface MarqueeItem {
   href: string;
   name: string;
+  summary: string;
   /** Product slug, used to pick this product's own icon. */
   slug: string;
   icon: Industry['icon'];
@@ -92,38 +93,37 @@ export function ProductMarquee({
                         style={
                           { '--tile-hue': INDUSTRY_COLORS[item.icon][0] } as React.CSSProperties
                         }
-                        className="ptile flex h-40 w-36 flex-col items-center gap-3 rounded-3xl bg-white px-3 pt-6 text-center shadow-[0_6px_26px_-10px_rgb(20_33_61/0.22)] ring-1 ring-line/50 hover:shadow-[0_14px_32px_-12px_rgb(20_33_61/0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+                        className="ptile group/card flex h-[17.5rem] w-64 flex-col overflow-hidden rounded-3xl bg-white text-left shadow-[0_6px_26px_-10px_rgb(20_33_61/0.22)] ring-1 ring-line/60 hover:shadow-[0_14px_32px_-12px_rgb(20_33_61/0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
                       >
-                        {/* Same top position on every tile. SaaS: solid rounded square. AI-native: circle with a turning ring. */}
-                        <span
-                          className={`relative grid size-[3.75rem] shrink-0 place-items-center ${
-                            item.kind === 'ai_native' ? 'ai-ring rounded-full' : ''
-                          }`}
-                        >
-                          <span
-                            className={`relative z-10 grid place-items-center text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] ${
-                              item.kind === 'ai_native'
-                                ? 'size-[3.35rem] rounded-full'
-                                : 'size-[3.75rem] rounded-2xl'
-                            }`}
-                            style={{
-                              backgroundImage: `linear-gradient(145deg, ${INDUSTRY_COLORS[item.icon][0]}, ${INDUSTRY_COLORS[item.icon][1]})`,
-                            }}
-                          >
-                            <ProductIcon slug={item.slug} fallback={Package} className="size-8" />
-                          </span>
-                          {item.kind === 'ai_native' && (
-                            <Sparkles
-                              aria-hidden
-                              className="ai-spark absolute -right-1.5 -top-1.5 z-20 size-5 rounded-full bg-white p-1 text-[#d97706] shadow"
-                              strokeWidth={2.2}
-                            />
-                          )}
+                        <span className="block h-36 shrink-0 overflow-hidden border-b border-line/60">
+                          <ProductPreview slug={item.slug} industry={item.icon} kind={item.kind} />
                         </span>
-                        {/* Fixed two-line name box, so icons never shift between 1 and 2 line names. */}
-                        <span className="flex h-9 items-start justify-center">
-                          <span className="line-clamp-2 text-[0.9rem] font-semibold leading-[1.15] text-ink-950">
-                            {item.name}
+                        <span className="flex flex-1 flex-col px-4 pb-4 pt-3.5">
+                          <span className="flex items-start justify-between gap-2">
+                            <span className="line-clamp-1 text-base font-bold leading-snug text-ink-950">
+                              {item.name}
+                            </span>
+                            <ArrowUpRight
+                              aria-hidden
+                              className="mt-0.5 size-4 shrink-0 text-ink-500 transition-transform group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5 group-hover/card:text-brand-600"
+                            />
+                          </span>
+                          <span className="mt-1 line-clamp-2 text-[0.8125rem] leading-snug text-ink-500">
+                            {item.summary}
+                          </span>
+                          <span
+                            className={`mt-auto inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-wider ${
+                              item.kind === 'ai_native'
+                                ? 'bg-amber-50 text-amber-700'
+                                : 'bg-teal-50 text-teal-700'
+                            }`}
+                          >
+                            {item.kind === 'ai_native' ? (
+                              <Sparkles aria-hidden className="size-3" />
+                            ) : (
+                              <Layers aria-hidden className="size-3" />
+                            )}
+                            {item.kind === 'ai_native' ? 'AI-native' : 'SaaS'}
                           </span>
                         </span>
                       </Link>

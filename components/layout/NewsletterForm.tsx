@@ -33,7 +33,7 @@ export function NewsletterForm({ country }: { country: CountryCode }) {
         role="status"
         className="flex items-center gap-2 rounded-lg bg-saas/10 px-4 py-3 text-sm font-semibold text-[#116b60]"
       >
-        <Check aria-hidden className="size-4" /> Thanks. Check your inbox to confirm.
+        <Check aria-hidden className="size-4" /> You are subscribed. Thank you.
       </p>
     );
   }

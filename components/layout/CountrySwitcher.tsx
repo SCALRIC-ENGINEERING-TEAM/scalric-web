@@ -3,9 +3,10 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Globe } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { COUNTRIES, COUNTRY_CODES, countryPath, type CountryCode } from '@/lib/countries';
 import { stripCountry } from '@/lib/countries/href';
+import { CountryFlag } from '@/components/ui/CountryFlag';
 
 /**
  * Links to the SAME page in the other country folder. Plain links, never an IP redirect,
@@ -19,7 +20,8 @@ export function CountrySwitcher({
 }: {
   country: CountryCode;
   align?: 'left' | 'right';
-  tone?: 'light' | 'dark';
+  /** light: bordered, for the header. dark: for dark backgrounds. plain: no box, reads like a text link. */
+  tone?: 'light' | 'dark' | 'plain';
   dropUp?: boolean;
 }) {
   const [open, setOpen] = useState(false);
@@ -47,13 +49,15 @@ export function CountrySwitcher({
         aria-expanded={open}
         aria-label={`Country: ${current.name}. Change country`}
         onClick={() => setOpen((v) => !v)}
-        className={`flex h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold ${
+        className={`flex h-10 items-center gap-2 rounded-full text-sm font-semibold ${
           tone === 'dark'
-            ? 'border border-white/20 bg-white/10 text-white hover:bg-white/20'
-            : 'border border-line bg-white text-ink-700 transition-colors hover:border-ink-500/40 hover:bg-surface hover:text-ink-950'
+            ? 'border border-white/20 bg-white/10 px-3 text-white hover:bg-white/20'
+            : tone === 'plain'
+              ? '-ml-1 px-1 text-ink-950 transition-colors hover:text-brand-600'
+              : 'border border-line bg-white px-3 text-ink-700 transition-colors hover:border-ink-500/40 hover:bg-surface hover:text-ink-950'
         }`}
       >
-        <Globe aria-hidden strokeWidth={1.75} className="size-4 opacity-70" />
+        <CountryFlag code={country} />
         <span>{country.toUpperCase()}</span>
         <ChevronDown
           aria-hidden
@@ -82,13 +86,11 @@ export function CountrySwitcher({
                     : 'font-medium text-ink-900'
                 }`}
               >
-                <span
-                  aria-hidden
-                  className="w-7 rounded bg-surface px-1 py-0.5 text-center text-xs font-bold text-ink-700"
-                >
+                <CountryFlag code={code} />
+                <span className="flex-1">{COUNTRIES[code].name}</span>
+                <span aria-hidden className="text-xs font-bold text-ink-500">
                   {code.toUpperCase()}
                 </span>
-                {COUNTRIES[code].name}
               </Link>
             </li>
           ))}

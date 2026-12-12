@@ -1,0 +1,259 @@
+import Link from 'next/link';
+import {
+  ArrowRight,
+  CalendarCheck,
+  Check,
+  FileText,
+  PhoneCall,
+  Repeat,
+  type LucideIcon,
+} from 'lucide-react';
+import { Container } from '@/components/ui/Container';
+import { localHref } from '@/lib/countries/href';
+import type { CountryCode } from '@/lib/countries';
+import { CapabilityScene, type SceneStep } from './CapabilityScene';
+import { CapabilityTabs } from './CapabilityTabs';
+
+interface Capability {
+  id: string;
+  tab: string;
+  Icon: LucideIcon;
+  /** H3. Written around what people search for, in plain words. */
+  title: string;
+  text: string;
+  points: string[];
+  link: { label: string; href: string };
+  steps: SceneStep[];
+  panel: string;
+}
+
+const ROWS: Capability[] = [
+  {
+    id: 'bookings',
+    tab: 'Bookings',
+    Icon: CalendarCheck,
+    title: 'Online booking software that keeps your calendar full',
+    text: 'Take appointments, classes and reservations online, day and night. Customers, payments and messages sit in one record, so there are fewer double bookings and fewer no-shows to chase.',
+    points: [
+      'Online booking and scheduling, 24 hours a day',
+      'Calendar, records and payments in one place',
+      'Built around the terms and workflows of your industry',
+    ],
+    link: { label: 'Explore Scalric Clinic', href: '/products/healthcare-medical/scalric-clinic/' },
+    steps: [
+      {
+        slug: 'scalric-clinic',
+        industry: 'heart-pulse',
+        kind: 'saas',
+        prompt: 'Show me this week’s appointments',
+        chip: 'Booking confirmed',
+      },
+      {
+        slug: 'lesson-scheduler',
+        industry: 'graduation-cap',
+        kind: 'saas',
+        prompt: 'Move Tuesday’s lessons to the afternoon',
+        chip: 'Timetable updated',
+      },
+      {
+        slug: 'scalric-stay',
+        industry: 'plane',
+        kind: 'saas',
+        prompt: 'Send guests their check-in details',
+        chip: 'Guests notified',
+      },
+    ],
+    panel: 'from-teal-50 via-white to-sky-50',
+  },
+  {
+    id: 'retention',
+    tab: 'Reminders',
+    Icon: Repeat,
+    title: 'Automatic appointment reminders that bring customers back',
+    text: 'Send reminders, recalls and follow-ups on schedule by text and email, then see who came back. Customer retention without writing every message by hand.',
+    points: [
+      'Reminders and recalls that run on their own',
+      'A waitlist that refills cancelled slots',
+      'Reports on which messages worked',
+    ],
+    link: { label: 'Explore Patient Engage', href: '/products/healthcare-medical/patient-engage/' },
+    steps: [
+      {
+        slug: 'patient-engage',
+        industry: 'heart-pulse',
+        kind: 'saas',
+        prompt: 'Remind everyone who missed a visit this month',
+        chip: 'Reminders sent',
+      },
+      {
+        slug: 'demand-ai',
+        industry: 'dumbbell',
+        kind: 'ai_native',
+        prompt: 'Which messages brought customers back?',
+        chip: 'Report ready',
+      },
+      {
+        slug: 'member-app',
+        industry: 'dumbbell',
+        kind: 'saas',
+        prompt: 'Offer a free class to members who left',
+        chip: 'Offer scheduled',
+      },
+    ],
+    panel: 'from-orange-50 via-white to-amber-50',
+  },
+  {
+    id: 'calls',
+    tab: 'AI receptionist',
+    Icon: PhoneCall,
+    title: 'An AI receptionist that answers every call, day and night',
+    text: 'Voice Receptionist picks up, answers common questions from your own information and books the appointment. Missed calls stop turning into lost customers, and your team decides what it is allowed to say.',
+    points: [
+      'Answers calls around the clock',
+      'Books straight into your calendar',
+      'Hands over to your team when it should',
+    ],
+    link: {
+      label: 'Explore Voice Receptionist',
+      href: '/products/healthcare-medical/voice-receptionist/',
+    },
+    steps: [
+      {
+        slug: 'voice-receptionist',
+        industry: 'heart-pulse',
+        kind: 'ai_native',
+        prompt: 'Book the caller in for Thursday at 10',
+        chip: 'Call answered',
+      },
+      {
+        slug: 'care-assistant',
+        industry: 'heart-pulse',
+        kind: 'ai_native',
+        prompt: 'Answer the patient’s aftercare question',
+        chip: 'Question answered',
+      },
+      {
+        slug: 'custom-order-ai',
+        industry: 'utensils-crossed',
+        kind: 'ai_native',
+        prompt: 'Take a catering order by phone',
+        chip: 'Order taken',
+      },
+    ],
+    panel: 'from-rose-50 via-white to-indigo-50',
+  },
+  {
+    id: 'paperwork',
+    tab: 'Paperwork',
+    Icon: FileText,
+    title: 'AI scribe and billing assistants that finish the paperwork',
+    text: 'AI Scribe writes the visit note while the clinician talks. Claims and Billing AI suggests codes and flags errors before a claim is sent. A person reviews every draft before it is saved.',
+    points: [
+      'Clinical notes drafted during the visit',
+      'Claim errors caught before submission',
+      'Your team reviews and approves every draft',
+    ],
+    link: { label: 'Explore AI Scribe', href: '/products/healthcare-medical/ai-scribe/' },
+    steps: [
+      {
+        slug: 'ai-scribe',
+        industry: 'heart-pulse',
+        kind: 'ai_native',
+        prompt: 'Write the visit note from this consultation',
+        chip: 'Note drafted',
+      },
+      {
+        slug: 'claims-billing-ai',
+        industry: 'heart-pulse',
+        kind: 'ai_native',
+        prompt: 'Check this claim before it is sent',
+        chip: 'Claim checked',
+      },
+      {
+        slug: 'class-planner-ai',
+        industry: 'dumbbell',
+        kind: 'ai_native',
+        prompt: 'Plan next week’s classes around demand',
+        chip: 'Plan ready',
+      },
+    ],
+    panel: 'from-indigo-50 via-white to-sky-50',
+  },
+];
+
+/**
+ * Block 5b. Alternating feature rows under a pill bar (the layout Hostinger and Wix use).
+ * Each row is an H3 written for a real search ("online booking software", "AI receptionist"),
+ * with a short paragraph, three plain benefits and a link to the matching product page.
+ * The picture on the other side cycles through three screens while a sample box types its request.
+ */
+export function Capabilities({ country }: { country: CountryCode }) {
+  return (
+    <section aria-labelledby="capabilities-h2" className="bg-white py-20 lg:py-28">
+      <Container>
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-sm font-bold uppercase tracking-[0.14em] text-brand-600">
+            One platform
+          </p>
+          <h2 id="capabilities-h2" className="mt-3 text-3xl sm:text-5xl">
+            Booking software, reminders and AI assistants in one platform
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-ink-700">
+            Scalric brings appointment scheduling, customer follow-up and AI phone answering
+            together for clinics, studios, gyms, hotels, trades and restaurants. Start with one
+            product and add the next without moving your customers.
+          </p>
+        </div>
+
+        <CapabilityTabs tabs={ROWS.map((r) => ({ id: r.id, label: r.tab }))} />
+
+        <div className="mt-14 space-y-20 lg:mt-20 lg:space-y-32">
+          {ROWS.map((row, i) => (
+            <div
+              key={row.id}
+              id={row.id}
+              className="grid scroll-mt-40 items-center gap-10 lg:grid-cols-2 lg:gap-20"
+            >
+              <div className={i % 2 === 1 ? 'lg:order-2' : ''}>
+                <CapabilityScene steps={row.steps} panel={row.panel} />
+              </div>
+              <div className={i % 2 === 1 ? 'lg:order-1' : ''}>
+                <span
+                  aria-hidden
+                  className="mb-6 grid size-12 place-items-center rounded-2xl bg-ink-950 text-white"
+                >
+                  <row.Icon className="size-6" strokeWidth={1.75} />
+                </span>
+                <h3 className="text-3xl leading-tight sm:text-4xl">{row.title}</h3>
+                <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-700">{row.text}</p>
+                <ul className="mt-6 max-w-xl space-y-3">
+                  {row.points.map((p) => (
+                    <li key={p} className="flex items-start gap-3 text-ink-900">
+                      <span
+                        aria-hidden
+                        className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600"
+                      >
+                        <Check className="size-3.5" strokeWidth={3} />
+                      </span>
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={localHref(country, row.link.href)}
+                  className="group mt-9 flex max-w-xl items-center justify-between border-b border-ink-950/25 pb-5 text-xl font-semibold text-ink-950 transition-colors hover:border-brand-600 hover:text-brand-700"
+                >
+                  {row.link.label}
+                  <ArrowRight
+                    aria-hidden
+                    className="size-6 transition-transform group-hover:translate-x-1"
+                  />
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}

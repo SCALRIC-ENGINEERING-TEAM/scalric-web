@@ -10,6 +10,7 @@ import { ProductShowcase } from '@/components/blocks/home/ProductShowcase';
 import { IndustryPicker } from '@/components/blocks/home/IndustryPicker';
 import { ProductTypes } from '@/components/blocks/home/ProductTypes';
 import { Flagship } from '@/components/blocks/home/Flagship';
+import { Capabilities } from '@/components/blocks/home/Capabilities';
 import { FeaturedProducts } from '@/components/blocks/home/FeaturedProducts';
 import { HowItWorks } from '@/components/blocks/home/HowItWorks';
 import { Platform } from '@/components/blocks/home/Platform';
@@ -43,8 +44,9 @@ export default async function HomePage({ params }: Props) {
       <IndustryPicker country={country} />
       <ProductTypes country={country} />
       <Flagship country={country} />
+      <Capabilities country={country} />
       <FeaturedProducts country={country} />
-      <HowItWorks />
+      <HowItWorks country={country} />
       <Platform />
       <Benchmarks />
       <ServicesStrip country={country} />

@@ -1,9 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUp } from 'lucide-react';
-import { COUNTRIES, type CountryCode } from '@/lib/countries';
+import { ArrowRight, ArrowUp } from 'lucide-react';
+import { COUNTRIES, COUNTRY_CODES, type CountryCode } from '@/lib/countries';
 import { localHref } from '@/lib/countries/href';
 import { SITE } from '@/lib/site/config';
+import { INDUSTRIES, PRODUCT_COUNT } from '@/lib/site/catalog';
 import { FINAL_CTA } from '@/lib/site/home-content';
 import { CTA, FOOTER_COLUMNS, LEGAL_LINKS } from '@/lib/site/navigation';
 import { LinkButton } from '@/components/ui/LinkButton';
@@ -11,7 +12,29 @@ import { GitHubIcon, LinkedInIcon, XIcon, YouTubeIcon } from '@/components/ui/So
 import { CountrySwitcher } from './CountrySwitcher';
 import { Logo } from './Logo';
 import { NewsletterForm } from './NewsletterForm';
+import { RegionNotice } from './RegionNotice';
 import { CookieSettingsLink } from './CookieSettingsLink';
+
+const PROOF = [
+  {
+    value: INDUSTRIES.length,
+    label: 'Industries',
+    text: 'Clinics, hotels, restaurants and more',
+    href: '/industries/',
+  },
+  {
+    value: PRODUCT_COUNT,
+    label: 'Products',
+    text: 'SaaS and AI-native, one job each',
+    href: '/products/',
+  },
+  {
+    value: COUNTRY_CODES.length,
+    label: 'Countries',
+    text: 'US, UK, Australia and India',
+    href: '#country-switcher',
+  },
+] as const;
 
 const SOCIALS = [
   { label: 'Scalric on LinkedIn', href: SITE.social.linkedin, Icon: LinkedInIcon },
@@ -21,10 +44,10 @@ const SOCIALS = [
 ];
 
 /**
- * Three layers, identical on every page:
+ * Two layers, identical on every page:
  *  1. Closing call to action over the brand imagery (so every page ends with a next step)
- *  2. A rounded panel of real links: 5 link columns, brand + trust notes, newsletter
- *  3. A legal bar: legal links, social icons, a large wordmark, copyright and country switcher
+ *  2. One white box holding everything else: brand and trust notes, 5 link columns, newsletter,
+ *     and a last row with the copyright, legal links, socials, region picker and back to top
  * Server component: all links are in the HTML for crawlers.
  */
 export function Footer({ country }: { country: CountryCode }) {
@@ -48,44 +71,73 @@ export function Footer({ country }: { country: CountryCode }) {
           className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(10_19_38/0.9)_0%,rgb(17_85_217/0.55)_100%)]"
         />
 
-        <div className="mx-auto max-w-3xl px-4 pb-16 pt-20 text-center sm:pb-20 sm:pt-28">
-          <h2 className="text-3xl font-extrabold !text-white sm:text-5xl">{FINAL_CTA.title}</h2>
-          <p className="mx-auto mt-4 max-w-xl text-base text-white/85 sm:text-lg">
-            {FINAL_CTA.text}
-          </p>
-          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-            <LinkButton href={L(CTA.demo.href)} size="lg" arrow>
-              {CTA.demo.label}
-            </LinkButton>
-            <LinkButton href={L(CTA.trial.href)} variant="outline-light" size="lg">
-              {CTA.trial.label}
-            </LinkButton>
+        {/* Same gutters as the white box below, so the text lines up with the logo */}
+        <div className="mx-auto w-full max-w-site px-3 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-10 px-6 pb-14 pt-16 sm:px-10 sm:pb-16 sm:pt-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16 lg:px-14">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.14em] text-brand-100">
+                Software for service businesses
+              </p>
+              <h2 className="mt-3 max-w-2xl text-3xl font-extrabold !text-white sm:text-5xl">
+                {FINAL_CTA.title}
+              </h2>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+                {FINAL_CTA.text}
+              </p>
+              <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+                <LinkButton href={L(CTA.demo.href)} size="lg" arrow>
+                  {CTA.demo.label}
+                </LinkButton>
+                <LinkButton href={L(CTA.trial.href)} variant="outline-light" size="lg">
+                  {CTA.trial.label}
+                </LinkButton>
+              </div>
+              <p className="mt-5 text-sm text-white/70">
+                Prefer to talk first?{' '}
+                <Link
+                  href={L(CTA.expert.href)}
+                  className="font-semibold text-white underline underline-offset-2"
+                >
+                  Talk to an expert
+                </Link>
+              </p>
+            </div>
+
+            <ul className="grid gap-3.5">
+              {PROOF.map((p) => (
+                <li key={p.label}>
+                  <Link
+                    href={p.href.startsWith('#') ? p.href : L(p.href)}
+                    className="group flex min-h-[5.25rem] items-center gap-5 rounded-2xl border border-white/20 bg-white/[0.12] px-5 py-4 backdrop-blur-sm transition-colors hover:border-white/35 hover:bg-white/[0.18]"
+                  >
+                    <span className="w-14 shrink-0 border-r border-white/20 pr-4 text-right text-3xl font-extrabold tabular-nums leading-none text-white">
+                      {p.value}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-base font-bold text-white">{p.label}</span>
+                      <span className="mt-0.5 block text-sm text-white/75">{p.text}</span>
+                    </span>
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/15 text-white transition-colors group-hover:bg-white group-hover:text-brand-700">
+                      <ArrowRight aria-hidden className="size-4" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="mt-5 text-sm text-white/70">
-            Prefer to talk first?{' '}
-            <Link
-              href={L(CTA.expert.href)}
-              className="font-semibold text-white underline underline-offset-2"
-            >
-              Talk to an expert
-            </Link>
-          </p>
         </div>
 
         <div className="mx-auto w-full max-w-site px-3 sm:px-6 lg:px-8">
-          <div className="rounded-t-[1.75rem] bg-white px-6 pb-10 pt-10 text-ink-900 shadow-[0_-20px_60px_-30px_rgb(0_0_0/0.5)] sm:px-10 sm:pt-12 lg:px-14">
+          <div className="rounded-t-[1.75rem] bg-white px-6 pb-8 pt-10 text-ink-900 shadow-[0_-20px_60px_-30px_rgb(0_0_0/0.5)] sm:px-10 sm:pt-12 lg:px-14">
             <div className="grid gap-12 lg:grid-cols-[minmax(0,17rem)_1fr]">
               <div>
                 <Logo country={country} />
-                <p className="mt-4 text-sm font-extrabold text-ink-950">{SITE.tagline}</p>
+                <p className="mt-4 text-base font-extrabold text-ink-950">{SITE.tagline}</p>
                 <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink-500">
                   SaaS and AI-native software for clinics, studios, gyms, hotels, trades and
                   restaurants in the United States, United Kingdom, Australia and India.
                 </p>
-                <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-xs font-bold text-ink-700">
-                  <span aria-hidden className="size-1.5 rounded-full bg-saas" />
-                  {c.name} site · {c.currency}
-                </p>
+                <RegionNotice country={country} />
                 <p className="mt-3 text-xs leading-relaxed text-ink-500">
                   {c.complianceLabel}. Compliance claims are confirmed per product.{' '}
                   <Link
@@ -139,89 +191,62 @@ export function Footer({ country }: { country: CountryCode }) {
                 <NewsletterForm country={country} />
               </div>
             </div>
-          </div>
-        </div>
-      </div>
 
-      {/* 3: legal links, socials and a large wordmark */}
-      <div className="relative overflow-hidden bg-ink-950">
-        <div
-          aria-hidden
-          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-600/70 to-transparent"
-        />
-        <div
-          aria-hidden
-          className="absolute left-1/2 top-0 h-48 w-[40rem] max-w-full -translate-x-1/2 rounded-full bg-brand-600/15 blur-[90px]"
-        />
-
-        <div className="relative mx-auto w-full max-w-site px-4 pt-10 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-            <nav aria-label="Legal">
-              <ul className="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm text-white/70">
-                {LEGAL_LINKS.map((l, i) => (
-                  <li key={l.href} className="flex items-center gap-x-2">
-                    {l.href === '/legal/cookies/' ? (
-                      <CookieSettingsLink
-                        label={l.label}
-                        className="hover:text-white hover:underline"
-                      />
-                    ) : (
-                      <Link href={L(l.href)} className="hover:text-white hover:underline">
-                        {l.label}
-                      </Link>
-                    )}
-                    {i < LEGAL_LINKS.length - 1 && (
-                      <span aria-hidden className="text-white/25">
-                        ·
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <ul className="flex items-center gap-2.5" aria-label="Scalric on social media">
-              {SOCIALS.map(({ label, href, Icon }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer me"
-                    aria-label={label}
-                    className="grid size-10 place-items-center rounded-full border border-white/15 text-white/75 transition-colors hover:border-brand-600 hover:bg-brand-600 hover:text-white focus-visible:border-brand-600 focus-visible:bg-brand-600 focus-visible:text-white"
-                  >
-                    <Icon className="size-[1.1rem]" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Large faded wordmark, cropped at the bottom. Decoration only. */}
-          <div
-            aria-hidden
-            className="pointer-events-none mt-8 select-none overflow-hidden text-center"
-          >
-            <span className="block bg-gradient-to-b from-white/[0.22] via-white/[0.06] to-transparent bg-clip-text font-extrabold leading-[0.8] tracking-[-0.045em] text-transparent [font-size:clamp(4.5rem,21vw,19rem)]">
-              Scalric
-            </span>
-          </div>
-
-          <div className="relative flex flex-col gap-4 border-t border-white/10 py-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-white/55">
-              © {year} {SITE.name}. All rights reserved.
-            </p>
-            <div className="flex items-center gap-3">
-              <div id="country-switcher">
-                <CountrySwitcher country={country} tone="dark" dropUp />
+            {/* Bottom row of the box: copyright and legal links, socials, region, back to top */}
+            <div className="mt-8 flex flex-col gap-5 border-t border-line pt-6 text-sm lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-6">
+                <p className="text-ink-500">
+                  © {year} {SITE.name}. All rights reserved.
+                </p>
+                <nav aria-label="Legal">
+                  <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium text-ink-950">
+                    {LEGAL_LINKS.map((l) => (
+                      <li key={l.href}>
+                        {l.href === '/legal/cookies/' ? (
+                          <CookieSettingsLink
+                            label={l.label}
+                            className="transition-colors hover:text-brand-600 hover:underline"
+                          />
+                        ) : (
+                          <Link
+                            href={L(l.href)}
+                            className="transition-colors hover:text-brand-600 hover:underline"
+                          >
+                            {l.label}
+                          </Link>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
               </div>
-              <a
-                href="#main"
-                aria-label="Back to top"
-                className="grid size-10 place-items-center rounded-full border border-white/20 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
-              >
-                <ArrowUp aria-hidden className="size-4" />
-              </a>
+
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                <ul className="flex items-center gap-4" aria-label="Scalric on social media">
+                  {SOCIALS.map(({ label, href, Icon }) => (
+                    <li key={label}>
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer me"
+                        aria-label={label}
+                        className="block text-ink-950 transition-colors hover:text-brand-600 focus-visible:text-brand-600"
+                      >
+                        <Icon className="size-5" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <div id="country-switcher">
+                  <CountrySwitcher country={country} tone="plain" dropUp />
+                </div>
+                <a
+                  href="#main"
+                  className="inline-flex items-center gap-1.5 font-medium text-ink-950 transition-colors hover:text-brand-600"
+                >
+                  Back to top <ArrowUp aria-hidden className="size-4" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
