@@ -2,15 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-  ArrowRight,
-  Boxes,
-  Building2,
-  CalendarDays,
-  Newspaper,
-  Search,
-  Wrench,
-} from 'lucide-react';
+import { ArrowRight, Boxes, Building2, CalendarDays, Newspaper, Wrench } from 'lucide-react';
 import { SearchField } from '@/components/ui/SearchField';
 import { Container } from '@/components/ui/Container';
 import { LinkButton } from '@/components/ui/LinkButton';
