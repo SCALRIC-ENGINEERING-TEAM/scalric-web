@@ -70,8 +70,7 @@ export function EventAlert({
         />
       </div>
       <div className="flex flex-col p-6 sm:p-8 lg:p-10">
-        <p className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-[0.14em] text-brand-700">
-          <span aria-hidden className="h-0.5 w-8 bg-brand-600" />
+        <p className="inline-block border-b-2 border-brand-600 pb-1.5 text-sm font-bold uppercase tracking-[0.14em] text-ink-950">
           {eyebrow}
         </p>
         <p className="mt-3 text-2xl font-extrabold leading-snug text-ink-950">{message}</p>
